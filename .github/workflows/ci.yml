@@ -36,6 +36,9 @@ jobs:
             node --check "$file"
           done < <(find assets/js -type f -name '*.js' -print0)
 
+      - name: Test editor actions and browser storage
+        run: node scripts/regression.js
+
       - name: Validate release metadata
         shell: bash
         run: |
