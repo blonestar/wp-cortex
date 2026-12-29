@@ -33,6 +33,15 @@ final class Lock {
 	}
 
 	/**
+	 * Detect a reconnect that released the writer lock during a slow batch.
+	 */
+	public static function owns( string $key ): bool {
+		global $wpdb;
+
+		return 1 === (int) $wpdb->get_var( $wpdb->prepare( 'SELECT IS_USED_LOCK(%s) = CONNECTION_ID()', self::name( $key ) ) );
+	}
+
+	/**
 	 * Check whether another operation owns the lock.
 	 */
 	public static function busy( string $key ): bool {

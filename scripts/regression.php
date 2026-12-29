@@ -129,7 +129,9 @@ $broken = static function ( $extractors ) {
 	return $extractors;
 };
 add_filter( 'wp_cortex_extractors', $broken );
-$run = IndexRun::start( 'sync' );
+$run   = IndexRun::start( 'sync' );
+$state = IndexRun::batch( $run['id'] );
+$check( ! empty( $state['retry_ids'] ), 'Failed posts scheduled for a bounded retry' );
 do {
 	$state = IndexRun::batch( $run['id'] );
 } while ( 'running' === $state['status'] );

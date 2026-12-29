@@ -201,14 +201,22 @@ final class IndexRun {
 					throw new \RuntimeException( 'Storage changed after verification. Check the directory before starting a manual sync.' );
 				}
 
-				$ids = Indexer::next_ids( (int) $state['cursor'], max( 1, (int) Settings::get( 'batch_size' ) ) );
+				$retry = ! empty( $state['retry_ids'] );
+				$ids   = $retry ? $state['retry_ids'] : Indexer::next_ids( (int) $state['cursor'], max( 1, (int) Settings::get( 'batch_size' ) ) );
 
 				if ( ! $ids && $state['failed'] ) {
 					throw new \RuntimeException( 'Some posts failed. Stale cleanup was skipped. Fix the errors and run Sync again.' );
 				}
 
 				if ( ! $ids ) {
+					$current = self::state();
+					if ( ! $current || $current['id'] !== $run_id || 'running' !== $current['status'] ) {
+						return $current;
+					}
 					foreach ( Storage::SCOPES as $scope ) {
+						if ( ! Lock::owns( self::LOCK ) ) {
+							throw new \RuntimeException( 'Index lock lost. Cleanup stopped.' );
+						}
 						$state['removed'] += Database::get( $scope )->delete_stale( $state['id'] );
 					}
 					$state['status']      = 'completed';
@@ -216,12 +224,26 @@ final class IndexRun {
 				} else {
 					$result = ( new Indexer() )->index_posts( $ids, $state['id'], 'initial' === $state['mode'] );
 
+					// Persist only the failed IDs of this batch for one extra attempt.
+					if ( $retry ) {
+						unset( $state['retry_ids'] );
+					} else {
+						$state['processed'] += count( $ids );
+						$state['cursor']     = max( $ids );
+						if ( $result['failed'] ) {
+							$failed = array_values( array_unique( array_filter( array_column( $result['errors'], 'post_id' ) ) ) );
+							if ( count( $failed ) === $result['failed'] ) {
+								$state['retry_ids'] = $failed;
+								$result['failed']   = 0;
+								$result['errors']   = array_filter( $result['errors'], static fn( $error ) => ! $error['post_id'] );
+							}
+						}
+					}
+
 					foreach ( array( 'indexed', 'skipped', 'removed', 'failed', 'embedded_chunks', 'tokens' ) as $key ) {
 						$state[ $key ] += $result[ $key ];
 					}
-					$state['processed'] += count( $ids );
-					$state['cursor']     = max( $ids );
-					$state['errors']     = self::merge_errors( $state['errors'], $result['errors'] );
+					$state['errors'] = self::merge_errors( $state['errors'], $result['errors'] );
 				}
 			} catch ( \Throwable $e ) {
 				$state['status']      = 'failed';
@@ -246,11 +268,11 @@ final class IndexRun {
 
 			// Do not overwrite a cancel (or restart) issued while this batch was running.
 			$current = self::state();
-			if ( $current && ( $current['id'] !== $state['id'] || 'running' !== $current['status'] ) ) {
+			if ( ! $current || $current['id'] !== $state['id'] || 'running' !== $current['status'] ) {
 				return $current;
 			}
 
-			if ( ! update_option( self::OPTION, $state, false ) ) {
+			if ( ! Lock::owns( self::LOCK ) || ! update_option( self::OPTION, $state, false ) ) {
 				throw new \RuntimeException( 'Could not persist index progress. Check the WordPress database.' );
 			}
 
