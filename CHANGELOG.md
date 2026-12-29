@@ -4,6 +4,13 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Added
+
+- Visitor chat can reconfigure supported ThemeComplete cart items, split a quantity or combine matching lines with separate confirmations. Optional coupon and shipping controls work in the shopper's browser. A request to open the indexed checkout shows the current cart for review before navigation.
+- Optional product configuration in visitor chat for classic WooCommerce forms. Shoppers can inspect options, select variations or supported ThemeComplete choices, set quantity and review availability and price before a confirmed addition.
+
+- Optional WooCommerce cart cards in visitor chat. Shoppers can review items and totals, add simple products without options, set a line quantity, remove a line or empty the cart. Changes require confirmation in the shopper's browser. Follow-up messages include the outcome of earlier cards on the page. Shoppers can identify a configured line by a visible choice or swatch code. Visitor chat and cart cards load bundled translations for the site locale.
+
 ## [0.17.0] - 2026-12-29
 
 ### Added

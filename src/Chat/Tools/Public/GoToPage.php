@@ -59,7 +59,7 @@ final class GoToPage extends PublicTool {
 	 * @return array<string, mixed>
 	 */
 	public function parameters( ToolContext $context ): ?array {
-		return array(
+		$schema = array(
 			'type'       => 'object',
 			'properties' => array(
 				'post_id' => array(
@@ -76,6 +76,10 @@ final class GoToPage extends PublicTool {
 				),
 			),
 		);
+		if ( $this->visitor( $context )->advanced_cart() ) {
+			$schema['properties']['destination'] = array( 'type' => 'string', 'enum' => array( 'cart', 'checkout' ), 'description' => 'Only on an explicit request for the store cart or checkout. Checkout opens a final review first. Never place orders.' );
+		}
+		return $schema;
 	}
 
 	/**
@@ -85,7 +89,11 @@ final class GoToPage extends PublicTool {
 	 * @return string[]
 	 */
 	public function instructions( ToolContext $context ): array {
-		return array( 'When a page would help the visitor (for example the contact page for someone who wants to get in touch), you may offer to take them there. Call go_to_page only when the visitor explicitly asks to be taken to a page or has confirmed your offer in their last message; never open or reload a page on your own initiative. After calling it, reply with one short sentence.' );
+		$lines = array( 'When a page would help the visitor (for example the contact page for someone who wants to get in touch), you may offer to take them there. Call go_to_page only when the visitor explicitly asks to be taken to a page or has confirmed your offer in their last message; never open or reload a page on your own initiative. After calling it, reply with one short sentence.' );
+		if ( $this->visitor( $context )->advanced_cart() ) {
+			$lines[] = 'Only when the latest message explicitly requests the cart or checkout, use the corresponding destination. Checkout requires a review card. Never place an order or request payment details.';
+		}
+		return $lines;
 	}
 
 	/**
@@ -100,7 +108,13 @@ final class GoToPage extends PublicTool {
 		$post_id = (int) ( $args['post_id'] ?? 0 );
 		$author  = trim( (string) ( $args['author'] ?? '' ) );
 
-		if ( ! empty( $args['reload'] ) ) {
+		if ( isset( $args['destination'] ) ) {
+			if ( ! $visitor->advanced_cart() || ! in_array( $args['destination'], array( 'cart', 'checkout' ), true ) ) {
+				return array( 'error' => 'Unavailable store destination.' );
+			}
+			$post_id = wc_get_page_id( $args['destination'] );
+			$author  = '';
+		} elseif ( ! empty( $args['reload'] ) ) {
 			$visitor->reload();
 
 			return array(
@@ -117,6 +131,13 @@ final class GoToPage extends PublicTool {
 
 		if ( null === $doc || '' === (string) $doc['url'] ) {
 			return array( 'error' => 'No published page with this ID.' );
+		}
+
+		if ( $visitor->advanced_cart() && $post_id === wc_get_page_id( 'checkout' ) ) {
+			if ( ! $visitor->propose_cart_action( array( 'name' => 'checkout_review', 'checkout' => $doc['url'] ) ) ) {
+				return array( 'error' => 'Finish the pending cart request first.' );
+			}
+			return array( 'status' => 'The shopper must review the current cart and open checkout.' );
 		}
 
 		$title = wp_specialchars_decode( (string) $doc['title'], ENT_QUOTES );

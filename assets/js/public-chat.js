@@ -22,6 +22,9 @@
 	'use strict';
 
 	var cfg = window.wpCortexPublicChat || {};
+	var cart = cfg.cart && window.wpCortexCart && window.wpCortexCart( cfg.cart, el, scrollBottom );
+	// Keep only plain outcome text for the lifetime of this page, outside session storage.
+	var cartReplies = new WeakMap();
 	var __ = wp.i18n.__;
 	var STORE_KEY = 'wpCortexPublicChat';
 	var MAX_HISTORY = cfg.history || 50;
@@ -647,15 +650,17 @@
 
 	// Previous user and assistant turns: text, and whether a visitor message had an image.
 	function history() {
-		return state.items.filter( function ( item ) {
+		var turns = state.items.filter( function ( item ) {
 			return item && ( 'user' === item.role || 'assistant' === item.role ) && ( item.text || ( 'user' === item.role && item.image ) );
-		} ).slice( -MAX_HISTORY ).map( function ( item ) {
+		} ).flatMap( function ( item ) {
 			var turn = { role: item.role, text: item.text || '' };
 			if ( 'user' === item.role && item.image ) {
 				turn.image = true;
 			}
-			return turn;
+			var reply = cartReplies.get( item );
+			return reply ? [ turn, { role: 'assistant', text: reply } ] : [ turn ];
 		} );
+		return turns.slice( -MAX_HISTORY );
 	}
 
 	function addItem( item ) {
@@ -666,10 +671,16 @@
 	function send() {
 		var text = input.value.trim();
 		var image = pending;
-		if ( busy || ( ! text && ! image ) ) {
+		if ( busy || ( cart && cart.writing() ) || ( ! text && ! image ) ) {
 			return;
 		}
 		var previous = history();
+		var session = state.session;
+		var url = new URL( window.location.href );
+		url.hash = '';
+		if ( /[?&](cart_item_key|tm_cart_item_key|tc_cart_edit_key|_wpnonce)=/i.test( url.search ) ) {
+			url.search = '';
+		}
 		var item = { role: 'user', text: text };
 		if ( image ) {
 			item.image = image.thumb;
@@ -684,7 +695,7 @@
 			method: 'POST',
 			credentials: 'omit',
 			headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-			body: JSON.stringify( { message: text, image: image ? image.data : '', history: previous, post_id: cfg.postId || 0, session: state.session, page_url: window.location.href.split( '#' )[ 0 ], attribution: attribution() } )
+			body: JSON.stringify( { message: text, image: image ? image.data : '', history: previous, post_id: cfg.postId || 0, session: session, cart_version: cart ? 2 : undefined, product_form: cart && cfg.cart.product && window.wpCortexProduct ? 1 : undefined, cart: cart ? cart.startTurn() : undefined, page_url: url.href, attribution: attribution() } )
 		} ).then( function ( res ) {
 			return res.json().catch( function () {
 				return {};
@@ -697,6 +708,9 @@
 			} );
 		} ).then( function ( body ) {
 			setBusy( false );
+			if ( session !== state.session ) {
+				return;
+			}
 			var target = null;
 			var reload = false;
 			( body.items || [] ).forEach( function ( item ) {
@@ -711,7 +725,11 @@
 			} );
 			saveState();
 			scrollBottom();
-			if ( reload ) {
+			if ( cart && body.cart_action ) {
+				cart.show( body.cart_action, list, function ( outcome ) {
+					cartReplies.set( item, outcome );
+				} );
+			} else if ( reload ) {
 				navigate( null );
 			} else if ( target ) {
 				navigate( target );
@@ -810,11 +828,14 @@
 	}
 
 	function newChat() {
-		if ( busy ) {
+		if ( busy || ( cart && cart.writing() ) ) {
 			return;
 		}
 		// The previous conversation is over: report its window as closed.
 		ping( false );
+		if ( cart ) {
+			cart.reset();
+		}
 		state.items = [];
 		state.session = newSession();
 		setPending( null );

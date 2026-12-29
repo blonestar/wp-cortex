@@ -91,6 +91,12 @@ Settings are stored in the `wp_cortex_settings` option and edited under **Cortex
 | `chat_frontend` | off | Also show the admin chat on the front end to administrators (admin index). |
 | `chat_tools` | all on, no limits | Per chat (`admin`, `public`): `off` (function names of tools switched off) and `limits` (function name => calls per message, 1-20). Settings > Admin chat or Visitor chat > Tools & limits. |
 | `chat_abilities` | none | Abilities of other plugins (and WordPress) the admin chat may use. Abilities not annotated as read-only run only after the user confirms them in the chat. |
+| `public_chat_edit` | off | Edit supported ThemeComplete lines from the public product page. Requires product configuration, navigation and the indexed cart page. |
+| `public_chat_coupons` | off | Apply or remove a coupon locally when WooCommerce coupons are enabled. |
+| `public_chat_shipping` | off | Review current package rates and choose a method when shipping is enabled. |
+| `public_chat_product` | off | Configure the current product. Requires cart assistance and a product in the public index. |
+| `public_chat_product_confirm` | off | Ask before applying choices and quantity on the product page. Cart additions always require a separate click. |
+| `public_chat_cart` | off | WooCommerce cart cards under Visitor chat > Assistant actions. Each change requires confirmation. Individual tools are controlled under Tools & limits. |
 | `public_chat_enabled` | off | Show the visitor chat on the front end (public index only). |
 | `public_chat_title` | "Ask a question" | Visitor chat window title (up to 60 characters). |
 | `public_chat_welcome` | "Hi! Ask me anything about this website." | First message shown to visitors (up to 500 characters). |
@@ -200,6 +206,32 @@ For CRM integrations (the built-in ones under Settings > Leads > Integrations us
 - **Auto-sync**: on save, trash/untrash/delete, status transition, term changes and changes of `_yoast_wpseo_*` or configured meta keys (with media indexing also alt text, attachment metadata, attach/detach, and the media attached to a post whose status or password changes), post IDs are queued (option `wp_cortex_sync_queue`) and processed by a single WP-Cron event ~15 seconds later, 50 posts at a time. It defers work during running or paused scans. Failed jobs get up to three attempts. Newer edits survive an in-flight batch. Renamed terms, direct ACF edits and changes to related posts with matching stored ACF titles also trigger sync. Public reads recheck current post visibility. Run Sync for indirect changes such as pattern updates or custom formatted relationships.
 - Run state is kept in the `wp_cortex_index_run` option and shared by the admin UI, REST and WP-CLI; a site-specific MySQL advisory lock serializes workers and new runs. Workers stop when their run changes.
 - **Background worker**: a run started from the admin is processed by worker requests to `admin-ajax.php` (action `wp_cortex_index_worker`, authorized by a token derived from the run ID and the site salts). Each one processes batches for about 20 seconds and then starts the next one with a non-blocking loopback request. If no batch finishes for 10 seconds, the run is restarted by the `wp_cortex_index_watchdog` WP-Cron event (checked every minute while a run is active; it processes batches in the cron request itself) and by the status requests of the admin page, which also process one batch each when loopback requests are blocked. The admin page polls `GET /index` every 3 seconds while a run is active (every 15 seconds otherwise, paused while the tab is hidden).
+
+### WooCommerce cart in visitor chat
+
+Enable **Visitor chat > Assistant actions > WooCommerce cart** to show the shopper a live cart or totals on request. Under **Tools & limits**, choose which of the [eleven cart tools](docs/chat-tools.md#visitor-cart-cards) to offer. Cart assistance also works with conversation logging off.
+
+To add products, include Products in the public index and sync. The shopper reviews a simple product and quantity before adding it. For products with choices, enable product configuration and open the product page first. For an existing product, shoppers can name a color or another choice when changing a quantity or removing a line. The browser suggests a single match for review when all lines share a product ID. Otherwise it asks the shopper to pick the line. Emptying the cart requires a separate confirmation. Checkout stays with the shopper.
+
+The browser reads the WooCommerce Store API in the shopper's current session. After a cart interaction the next message can carry up to 12 product IDs and quantities for five minutes. The assistant receives public product names, quantities and temporary references. While the page stays open, follow-up messages can include short status text such as “Cart updated” or “Canceled”. The widget keeps the option values from the cart in the browser. Cart keys, credentials, customer addresses and the live cards stay out of the transcript. Anything the shopper types follows the ordinary chat privacy settings. If a change cannot be verified, open the store cart before retrying.
+
+### Product configuration in visitor chat
+
+Enable **Visitor chat > Assistant actions > Product configuration** alongside WooCommerce cart assistance. The [five product tools](docs/chat-tools.md#product-page-tools) use one visible classic WooCommerce form on the current page. The shopper can inspect the choices, change a selection, set the quantity, check availability and see the price before shipping. The optional confirmation applies to visible form changes. Canceling a later cart proposal leaves the page selection in place.
+
+For native variable products, include variations in the public fields. For simple products with ThemeComplete Extra Product Options, include ThemeComplete choices. Review what each field makes public before enabling it and sync after changing the policy. The plugin never changes index permissions automatically. Keep private options on the store form.
+
+For example, ask to select a fabric, a swatch and four units. The widget updates the material first, waits for its colors and checks the price calculated by the store. Adding the selection requires a separate cart confirmation. Ambiguous matches, unsupported forms, file uploads, personalizations and complex pricing require manual selection or submission. A single request can also prepare the selection and offer the add card. No action resumes on page load.
+
+### Cart changes and checkout
+
+Enable individual features under **Visitor chat > Assistant actions > WooCommerce cart**. The cart switch is required for all three.
+
+- **Configured items** require product configuration, public ThemeComplete choices and page navigation. Include the store cart page in the public index. Open the product, ask for the new choices and select the original line. Review the options, quantity and price before confirming. A classic cart with a matching native edit link is required. For a split or an existing matching line, the widget adds and verifies the new units first. The original stays in the cart until a second confirmation. Check the displayed quantities if interrupted.
+- **Coupons** require store coupons. Use the dedicated input to send a code directly to WooCommerce. An ordinary chat message goes to the AI service. The shopper can also select an applied coupon and confirm its removal.
+- **Shipping** shows the rates for each package and lets the shopper select one. Enter or correct the address in WooCommerce. The widget checks for changed totals, rates and destinations before applying a choice.
+
+With cart assistance and page navigation enabled, an explicit request to open checkout shows a final review. Include the configured checkout page in the public index to allow the handoff. The shopper completes the order and payment in WooCommerce.
 
 ### WooCommerce products
 

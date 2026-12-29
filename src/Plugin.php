@@ -123,6 +123,10 @@ final class Plugin {
 
 		$text = '<p>' . esc_html__( 'This site offers a chat assistant that answers questions using an AI service. The messages you send in the chat are sent to that service to generate the answers.', 'wp-cortex' ) . '</p>';
 
+		if ( Settings::get( 'public_chat_cart' ) && function_exists( 'WC' ) ) {
+			$text .= '<p>' . esc_html__( 'Cart actions use your WooCommerce session and require confirmation before changes. During cart assistance, your next message may include public product names, quantities and temporary item numbers for the AI service. Cart session credentials and addresses are never included in this summary. When product configuration is enabled, the browser matches requested choices on the open page. Live form values stay in the browser. The coupon box sends codes directly to the store. Shipping rates and edit links are handled in the browser. Anything typed into the chat itself is part of your message.', 'wp-cortex' ) . '</p>';
+		}
+
 		if ( Settings::get( 'public_chat_reports' ) ) {
 			$text .= '<p>' . esc_html__( 'If you report a problem with the site in the chat (for example a typo or a broken image), the report is stored on this site with the address of the page it is about, so that the site team can fix it.', 'wp-cortex' ) . '</p>';
 		}
