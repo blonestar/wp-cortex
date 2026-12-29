@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WP Cortex 0.16.0\n"
 "Report-Msgid-Bugs-To: https://github.com/blonestar/wp-cortex/issues\n"
-"POT-Creation-Date: 2026-12-29T14:27:07+00:00\n"
-"PO-Revision-Date: 2026-12-29T14:27:07+00:00\n"
+"POT-Creation-Date: 2026-12-29T14:59:06+00:00\n"
+"PO-Revision-Date: 2026-12-29T14:59:06+00:00\n"
 "Last-Translator: WP Cortex\n"
 "Language-Team: Serbian (Latin)\n"
 "Language: sr_RS\n"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: wp-cortex.php src/Abilities/Abilities.php:44 src/Plugin.php:155
+#: wp-cortex.php src/Abilities/Abilities.php:43 src/Plugin.php:155
 msgid "WP Cortex"
 msgstr "WP Cortex"
 
@@ -36,27 +36,27 @@ msgstr "Memorija za WordPress koja indeksira sadržaj sajta u lokalnoj SQLite ba
 msgid "Bojan"
 msgstr "Bojan"
 
-#: src/Abilities/Abilities.php:45
+#: src/Abilities/Abilities.php:44
 msgid "Search and inspect the site content indexed by WP Cortex."
 msgstr "Pretražite i pregledajte sadržaj sajta koji je indeksirao WP Cortex."
 
-#: src/Abilities/Abilities.php:71
+#: src/Abilities/Abilities.php:70
 msgid "Search site content"
 msgstr "Pretraži sadržaj sajta"
 
-#: src/Abilities/Abilities.php:154
+#: src/Abilities/Abilities.php:153
 msgid "Get indexed document"
 msgstr "Preuzmi indeksirani dokument"
 
-#: src/Abilities/Abilities.php:178
+#: src/Abilities/Abilities.php:177
 msgid "Find duplicate content"
 msgstr "Pronađi duplirani sadržaj"
 
-#: src/Abilities/Abilities.php:236
+#: src/Abilities/Abilities.php:235
 msgid "List indexed fields"
 msgstr "Prikaži indeksirana polja"
 
-#: src/Abilities/Abilities.php:335
+#: src/Abilities/Abilities.php:334
 msgid "This post is not in the index."
 msgstr "Ova objava nije u indeksu."
 
@@ -1083,7 +1083,7 @@ msgstr "Generiši vektore za semantičku pretragu"
 msgid "Model"
 msgstr "Model"
 
-#: src/Admin/SettingsPage.php:784
+#: src/Admin/SettingsPage.php:784 src/Indexing/Extractors/WooCommerceExtractor.php:66
 msgid "Dimensions"
 msgstr "Broj dimenzija"
 
@@ -1301,7 +1301,7 @@ msgstr "Podrazumevani model provajdera"
 
 #. translators: %s: model ID.
 #: src/Admin/SettingsPage.php:1089 assets/js/settings.js:120
-#, php-format, js-format
+#, php-format,js-format
 msgid "%s (saved)"
 msgstr "%s (sačuvano)"
 
@@ -2151,47 +2151,47 @@ msgstr "Radnje"
 msgid "Delete conversation"
 msgstr "Izbriši razgovor"
 
-#: src/Chat/ChatAgent.php:144 src/Chat/PublicChatAgent.php:78 src/Rest/PublicChatController.php:157
+#: src/Chat/ChatAgent.php:145 src/Chat/PublicChatAgent.php:78 src/Rest/PublicChatController.php:157
 msgid "The message is empty."
 msgstr "Poruka je prazna."
 
-#: src/Chat/ChatAgent.php:151 src/Chat/ChatAgent.php:200 src/Rest/ChatController.php:213 src/Rest/ChatController.php:272 src/Rest/VisitorChatController.php:407
+#: src/Chat/ChatAgent.php:152 src/Chat/ChatAgent.php:201 src/Rest/ChatController.php:213 src/Rest/ChatController.php:272 src/Rest/VisitorChatController.php:407
 msgid "Conversation not found."
 msgstr "Razgovor nije pronađen."
 
-#: src/Chat/ChatAgent.php:157
+#: src/Chat/ChatAgent.php:158
 msgid "Could not create the conversation."
 msgstr "Nije moguće napraviti razgovor."
 
-#: src/Chat/ChatAgent.php:213
+#: src/Chat/ChatAgent.php:214
 msgid "Action not found."
 msgstr "Radnja nije pronađena."
 
-#: src/Chat/ChatAgent.php:219
+#: src/Chat/ChatAgent.php:220
 msgid "This action was already run or cancelled."
 msgstr "Ova radnja je već izvršena ili otkazana."
 
-#: src/Chat/ChatAgent.php:235
+#: src/Chat/ChatAgent.php:236
 msgid "The action expired. Ask the assistant again."
 msgstr "Radnja je istekla. Ponovo pitajte asistenta."
 
-#: src/Chat/ChatAgent.php:235
+#: src/Chat/ChatAgent.php:236
 msgid "This tool is no longer allowed for the chat."
 msgstr "Ovaj alat više nije dozvoljen u četu."
 
-#: src/Chat/ChatAgent.php:235
+#: src/Chat/ChatAgent.php:236
 msgid "This ability is no longer allowed for the chat."
 msgstr "Ova funkcija više nije dozvoljena u četu."
 
-#: src/Chat/ChatAgent.php:249
+#: src/Chat/ChatAgent.php:250
 msgid "The action could not finish. Check the site before trying again."
 msgstr "Radnja nije dovršena. Proverite sajt pre novog pokušaja."
 
-#: src/Chat/ChatAgent.php:295
+#: src/Chat/ChatAgent.php:296
 msgid "Could not save the conversation. Reload it and check the action status before trying again."
 msgstr "Čuvanje razgovora nije uspelo. Učitajte ga ponovo i proverite status radnje pre novog pokušaja."
 
-#: src/Chat/ChatAgent.php:397 src/Chat/PublicChatAgent.php:122
+#: src/Chat/ChatAgent.php:398 src/Chat/PublicChatAgent.php:122
 msgid "I could not produce an answer. Please try rephrasing your question."
 msgstr "Nisam uspeo da odgovorim. Pokušajte da preformulišete pitanje."
 
@@ -2875,7 +2875,7 @@ msgstr "Dostignut je najveći broj koraka pre završetka zahteva. Zatražite nas
 msgid "The assistant needed too many steps to answer. Please try a more specific question."
 msgstr "Asistentu je bilo potrebno previše koraka za odgovor. Pokušajte sa konkretnijim pitanjem."
 
-#: src/Chat/Tools/Public/GetPage.php:26
+#: src/Chat/Tools/Public/GetPage.php:25
 msgid "Read a page"
 msgstr "Pročitaj stranicu"
 
@@ -3300,19 +3300,19 @@ msgstr "Opis za X (Twitter)"
 msgid "Primary terms"
 msgstr "Primarni termini"
 
-#: src/Indexing/Indexer.php:116
+#: src/Indexing/Indexer.php:120
 msgid "Could not read eligible post IDs. Index cleanup was skipped."
 msgstr "Nije moguće pročitati identifikatore objava za indeksiranje. Čišćenje indeksa je preskočeno."
 
-#: src/Indexing/Indexer.php:149
+#: src/Indexing/Indexer.php:153
 msgid "OpenAI API key is not configured; documents were indexed without embeddings."
 msgstr "OpenAI API ključ nije podešen. Dokumenti su indeksirani bez vektorizacije."
 
-#: src/Indexing/Indexer.php:237
+#: src/Indexing/Indexer.php:241
 msgid "Could not load the post."
 msgstr "Učitavanje objave nije uspelo."
 
-#: src/Indexing/Indexer.php:362
+#: src/Indexing/Indexer.php:366
 msgid "The embedding provider returned an incomplete batch."
 msgstr "Provajder za vektorizaciju vratio je nepotpunu grupu rezultata."
 
@@ -5111,3 +5111,71 @@ msgstr "Izbrisati ovaj razgovor? Ova radnja je nepovratna."
 #: assets/js/visitor-chats.js:1179
 msgid "Conversation deleted."
 msgstr "Razgovor je izbrisan."
+
+#: src/Indexing/Extractors/ThemeCompleteExtractor.php:26
+msgid "ThemeComplete Extra Product Options"
+msgstr "ThemeComplete Extra Product Options"
+
+#: src/Indexing/Extractors/ThemeCompleteExtractor.php:32
+msgid "Product choices, material descriptions and fixed surcharges"
+msgstr "Opcije proizvoda, opisi materijala i fiksne doplate"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:54
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:59
+msgid "SKU"
+msgstr "Šifra proizvoda (SKU)"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:60
+msgid "Current price"
+msgstr "Trenutna cena"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:61
+msgid "Regular price"
+msgstr "Redovna cena"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:62
+msgid "Active sale price"
+msgstr "Aktuelna akcijska cena"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:63
+msgid "Currency"
+msgstr "Valuta"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:64
+msgid "Stock status"
+msgstr "Stanje zaliha"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:65
+msgid "Visible attributes"
+msgstr "Vidljivi atributi"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:67
+msgid "Weight"
+msgstr "Težina"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:68
+msgid "Visible variations with SKU, price and stock status"
+msgstr "Vidljive varijacije sa šifrom proizvoda (SKU), cenom i stanjem zaliha"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:69
+msgid "Average rating"
+msgstr "Prosečna ocena"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:70
+msgid "Review count"
+msgstr "Broj recenzija"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:71
+msgid "Approved reviews, ratings and verified purchase labels"
+msgstr "Odobrene recenzije, ocene i oznake potvrđene kupovine"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:72
+msgid "Review display names"
+msgstr "Prikazana imena autora recenzija"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:75
+msgid "YITH published questions and answers"
+msgstr "Objavljena pitanja i odgovori iz dodatka YITH"
