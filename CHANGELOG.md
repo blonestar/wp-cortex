@@ -28,6 +28,7 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Changed
 
+- Salesforce Web-to-Lead waits five minutes before the first delivery to include additional contact details. Test deliveries remain immediate.
 - Lead exports read batches of 100 and skip transcripts unless a custom payload filter needs the conversation summary.
 
 ## [0.15.0] - 2026-10-15

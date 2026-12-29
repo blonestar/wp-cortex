@@ -94,7 +94,9 @@ final class Dispatcher {
 	private static function schedule( int $id, string $event, array $changes ): void {
 		foreach ( IntegrationRegistry::active() as $integration_id => $active ) {
 			if ( self::subscribed( $active, $event ) ) {
-				wp_schedule_single_event( time(), self::CRON_HOOK, array( $integration_id, $id, $event, array_values( $changes ) ) );
+				// Web-to-Lead cannot update an existing record. Collect follow-up details first.
+				$delay = 'salesforce' === $integration_id && 'created' === $event ? 5 * MINUTE_IN_SECONDS : 0;
+				wp_schedule_single_event( time() + $delay, self::CRON_HOOK, array( $integration_id, $id, $event, array_values( $changes ) ) );
 			}
 		}
 	}
