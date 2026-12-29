@@ -4,6 +4,8 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-29
+
 ### Fixed
 
 - Restrict Cortex administration, private chat, visitor records, leads, issue reports and index access to site administrators with `manage_options`. Granting that capability to another role no longer grants Cortex access.
