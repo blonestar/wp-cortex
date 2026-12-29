@@ -6,6 +6,7 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Fixed
 
+- Background workers and CLI runs stop when replaced. Starts and rebuilds respect the active writer lock.
 - Incomplete scans fail before stale cleanup. A failed SQLite delete rolls back before the next document.
 
 ## [0.15.0] - 2026-10-15

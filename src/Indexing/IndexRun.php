@@ -9,6 +9,7 @@ namespace WPCortex\Indexing;
 
 use WPCortex\Settings;
 use WPCortex\Storage\Database;
+use WPCortex\Storage\Lock;
 use WPCortex\Storage\Storage;
 
 defined( 'ABSPATH' ) || exit;
@@ -20,10 +21,9 @@ defined( 'ABSPATH' ) || exit;
  */
 final class IndexRun {
 
-	public const OPTION      = 'wp_cortex_index_run';
-	public const LOCK_OPTION = 'wp_cortex_index_lock';
+	public const OPTION = 'wp_cortex_index_run';
+	public const LOCK   = 'index';
 
-	private const LOCK_TTL  = 300;
 	private const MAX_ERROR = 50;
 
 	/**
@@ -34,6 +34,7 @@ final class IndexRun {
 	public static function state(): ?array {
 		// Always read from the database: another request (e.g. a cancel) may have changed it.
 		wp_cache_delete( self::OPTION, 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
 
 		$state = get_option( self::OPTION, null );
 
@@ -52,6 +53,25 @@ final class IndexRun {
 			throw new \InvalidArgumentException( "Unknown index run mode: $mode" );
 		}
 
+		if ( ! Lock::acquire( self::LOCK ) ) {
+			throw new \RuntimeException( 'An indexing batch is in progress. Try again when it finishes.' );
+		}
+
+		try {
+			if ( in_array( self::state()['status'] ?? '', array( 'running', 'paused' ), true ) ) {
+				throw new \RuntimeException( 'Resume or cancel the current index run first.' );
+			}
+
+			return self::begin( $mode );
+		} finally {
+			Lock::release( self::LOCK );
+		}
+	}
+
+	/**
+	 * Initialize both indexes while holding the writer lock.
+	 */
+	private static function begin( string $mode ): array {
 		if ( 'rebuild' === $mode ) {
 			foreach ( Storage::SCOPES as $scope ) {
 				Storage::delete_db( $scope );
@@ -79,8 +99,9 @@ final class IndexRun {
 			'finished_at'     => 0,
 		);
 
-		update_option( self::OPTION, $state, false );
-		delete_option( self::LOCK_OPTION );
+		if ( ! update_option( self::OPTION, $state, false ) ) {
+			throw new \RuntimeException( 'Could not save the index run.' );
+		}
 
 		return $state;
 	}
@@ -90,14 +111,14 @@ final class IndexRun {
 	 *
 	 * @return array<string, mixed>|null State; includes "locked" => true when another request holds the lock.
 	 */
-	public static function batch(): ?array {
+	public static function batch( ?string $run_id = null ): ?array {
 		$state = self::state();
 
 		if ( ! $state || 'running' !== $state['status'] ) {
 			return $state;
 		}
 
-		if ( ! self::acquire_lock() ) {
+		if ( ! Lock::acquire( self::LOCK ) ) {
 			$state['locked'] = true;
 			return $state;
 		}
@@ -108,9 +129,10 @@ final class IndexRun {
 				@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 			}
 
+			$run_id ??= $state['id'];
 			// Re-read under the lock: the run may have been cancelled or restarted meanwhile.
 			$state = self::state();
-			if ( ! $state || 'running' !== $state['status'] ) {
+			if ( ! $state || $state['id'] !== $run_id || 'running' !== $state['status'] ) {
 				return $state;
 			}
 
@@ -168,7 +190,7 @@ final class IndexRun {
 
 			return $state;
 		} finally {
-			delete_option( self::LOCK_OPTION );
+			Lock::release( self::LOCK );
 		}
 	}
 
@@ -249,16 +271,10 @@ final class IndexRun {
 	}
 
 	/**
-	 * Whether a batch holds the lock (locks older than the TTL do not count).
+	 * Whether an index writer is active.
 	 */
 	public static function is_locked(): bool {
-		wp_cache_delete( self::LOCK_OPTION, 'options' );
-		wp_cache_delete( 'notoptions', 'options' );
-		wp_cache_delete( 'alloptions', 'options' );
-
-		$taken = (int) get_option( self::LOCK_OPTION, 0 );
-
-		return $taken > 0 && time() - $taken < self::LOCK_TTL;
+		return Lock::busy( self::LOCK );
 	}
 
 	/**
@@ -276,28 +292,5 @@ final class IndexRun {
 		}
 
 		return array_slice( $errors, -self::MAX_ERROR );
-	}
-
-	/**
-	 * Takes the batch lock; locks older than the TTL are considered stale and stolen.
-	 */
-	private static function acquire_lock(): bool {
-		if ( add_option( self::LOCK_OPTION, time(), '', false ) ) {
-			return true;
-		}
-
-		// Read from the database, not the object cache.
-		wp_cache_delete( self::LOCK_OPTION, 'options' );
-		wp_cache_delete( 'notoptions', 'options' );
-		wp_cache_delete( 'alloptions', 'options' );
-
-		$taken = (int) get_option( self::LOCK_OPTION, 0 );
-		if ( $taken > 0 && time() - $taken < self::LOCK_TTL ) {
-			return false;
-		}
-
-		update_option( self::LOCK_OPTION, time(), false );
-
-		return true;
 	}
 }

@@ -84,10 +84,11 @@ final class IndexWorker {
 			return;
 		}
 
+		$run = IndexRun::state()['id'] ?? '';
 		self::dispatch();
 
 		if ( $inline ) {
-			IndexRun::batch();
+			IndexRun::batch( $run );
 		}
 	}
 
@@ -101,7 +102,7 @@ final class IndexWorker {
 		}
 
 		if ( self::is_stalled() ) {
-			self::work();
+			self::work( IndexRun::state()['id'] ?? '' );
 		}
 
 		self::schedule_watchdog();
@@ -124,7 +125,7 @@ final class IndexWorker {
 			fastcgi_finish_request();
 		}
 
-		self::work();
+		self::work( $run );
 
 		wp_die( '', '', array( 'response' => 200 ) );
 	}
@@ -133,13 +134,13 @@ final class IndexWorker {
 	 * Processes batches until the run ends, another request holds the lock or the time budget
 	 * is used, then hands the rest of the run to a new worker request.
 	 */
-	private static function work(): void {
+	private static function work( string $run ): void {
 		$started = time();
 
 		do {
-			$state = IndexRun::batch();
+			$state = IndexRun::batch( $run );
 
-			if ( ! $state || 'running' !== $state['status'] || ! empty( $state['locked'] ) ) {
+			if ( ! $state || 'running' !== $state['status'] || $run !== $state['id'] || ! empty( $state['locked'] ) ) {
 				return;
 			}
 		} while ( time() - $started < self::TIME_BUDGET );

@@ -36,13 +36,21 @@ final class Command {
 	 * @param array $assoc_args Associative arguments.
 	 */
 	public function index( $args, $assoc_args ): void {
-		$state = IndexRun::start( \WP_CLI\Utils\get_flag_value( $assoc_args, 'rebuild', false ) ? 'rebuild' : 'sync' );
+		try {
+			$state = IndexRun::start( \WP_CLI\Utils\get_flag_value( $assoc_args, 'rebuild', false ) ? 'rebuild' : 'sync' );
+		} catch ( \Throwable $e ) {
+			\WP_CLI::error( $e->getMessage() );
+		}
+		$run_id = $state['id'];
 
 		$progress = \WP_CLI\Utils\make_progress_bar( 'Indexing posts', max( 1, (int) $state['total'] ) );
 		$shown    = 0;
 
 		while ( $state && 'running' === $state['status'] ) {
-			$state = IndexRun::batch();
+			$state = IndexRun::batch( $run_id );
+			if ( $state && $state['id'] !== $run_id ) {
+				\WP_CLI::error( 'The index run was replaced.' );
+			}
 
 			if ( ! $state ) {
 				break;
