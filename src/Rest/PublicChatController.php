@@ -183,11 +183,6 @@ final class PublicChatController {
 
 		// Stored before the turn, so issue reports of this turn can refer to the image.
 		$stored = $image && $chat_id > 0 ? VisitorImages::store( $chat_id, $image ) : '';
-		$result = ( new PublicChatAgent() )->respond( $message, is_array( $history ) ? $history : array(), $post_id, $chat_id, $image, (string) $request->get_param( 'page_url' ), $stored );
-
-		if ( is_wp_error( $result ) ) {
-			return $result;
-		}
 
 		if ( $chat_id > 0 ) {
 			$now     = current_time( 'mysql', true );
@@ -203,19 +198,34 @@ final class PublicChatController {
 				$visitor['image'] = $stored;
 			}
 
-			$log = array( array_merge( $visitor, array_filter( $client ) ) );
+			// Persist this visit before a tool can turn the conversation into a lead.
+			$attribution = Attribution::enabled() ? Attribution::from_request( $request->get_param( 'attribution' ) ) : null;
+			if ( ! $store->append( $chat_id, array( array_merge( $visitor, array_filter( $client ) ) ), $client, $attribution ) ) {
+				if ( '' !== $stored ) {
+					$path = VisitorImages::path( $chat_id, $stored );
+					if ( '' !== $path ) {
+						wp_delete_file( $path );
+					}
+				}
+				return new WP_Error( 'wp_cortex_message_failed', __( 'Could not save the message. Please try again.', 'wp-cortex' ), array( 'status' => 503 ) );
+			}
+		}
 
+		$result = ( new PublicChatAgent() )->respond( $message, is_array( $history ) ? $history : array(), $post_id, $chat_id, $image, (string) $request->get_param( 'page_url' ), $stored );
+
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+
+		if ( $chat_id > 0 && $result['items'] ) {
+			$now = current_time( 'mysql', true );
+			$log = array();
 			foreach ( $result['items'] as $item ) {
 				$log[] = array_merge( $item, array( 'at' => $now ) );
 			}
 
-			$store->append( $chat_id, $log, $client );
-
-			$attribution = Attribution::enabled() ? Attribution::from_request( $request->get_param( 'attribution' ) ) : null;
-
-			if ( $attribution ) {
-				$store->save_attribution( $chat_id, $attribution );
-			}
+			// A failed log write must not repeat a completed model turn.
+			$store->append( $chat_id, $log );
 		}
 
 		// Notices are for the log: the assistant confirms in the visitor's language.

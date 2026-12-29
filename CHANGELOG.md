@@ -6,6 +6,7 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Fixed
 
+- Visitor messages and contact changes share a short per-conversation lock. The conversion message contributes its campaign before attribution freezes. Partial contact updates are accepted and failed writes no longer report success.
 - Scheduled posts require confirmation. Scheduling rejects invalid dates and times too close to publication.
 - Incomplete editor changes stop automatic saving, preview and navigation for that reply.
 - Admin action cards require an atomic claim. Decisions survive provider failures and long tool turns retain their initiating message.
