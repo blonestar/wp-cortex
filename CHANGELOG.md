@@ -6,6 +6,7 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Fixed
 
+- Public search, page reads and author results recheck current visibility. Auto-sync refreshes matching ACF labels after a related post changes.
 - Queued edits survive worker interruptions, overlapping saves and paused scans. Changed term labels and direct ACF edits trigger refreshes.
 - Background workers and CLI runs stop when replaced. Starts and rebuilds respect the active writer lock.
 - Incomplete scans fail before stale cleanup. A failed SQLite delete rolls back before the next document.

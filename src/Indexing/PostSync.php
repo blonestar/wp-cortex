@@ -8,7 +8,9 @@
 namespace WPCortex\Indexing;
 
 use WPCortex\Settings;
+use WPCortex\Storage\Database;
 use WPCortex\Storage\Lock;
+use WPCortex\Storage\Storage;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -48,6 +50,8 @@ final class PostSync {
 			return;
 		}
 
+		add_action( 'post_updated', array( $this, 'on_related_change' ), 10, 3 );
+		add_action( 'before_delete_post', array( $this, 'queue_related' ), 10, 2 );
 		add_action( 'save_post', array( $this, 'on_save_post' ), 20, 1 );
 		add_action( 'deleted_post', array( $this, 'on_post_change' ), 10, 1 );
 		add_action( 'trashed_post', array( $this, 'on_post_change' ), 10, 1 );
@@ -61,6 +65,46 @@ final class PostSync {
 		add_action( 'deleted_post_meta', array( $this, 'on_meta_change' ), 10, 3 );
 		add_action( 'wp_media_attach_action', array( $this, 'on_media_attach' ), 10, 2 );
 		add_action( 'shutdown', array( $this, 'flush' ) );
+	}
+
+	/**
+	 * A related post's label can change independently of the post containing it.
+	 */
+	public function on_related_change( $id, $after, $before ): void {
+		if ( $after->post_title !== $before->post_title || $after->post_status !== $before->post_status || $after->post_password !== $before->post_password ) {
+			$this->queue_related( $id, $before );
+		}
+	}
+
+	/**
+	 * Look up existing indexed ACF labels without storing extra relationship data.
+	 */
+	public function queue_related( $id, $before ): void {
+		if ( ! Settings::get( 'index_acf' ) || ! function_exists( 'get_field_objects' ) || wp_is_post_revision( $id ) ) {
+			return;
+		}
+
+		$title = trim( wp_strip_all_tags( html_entity_decode( $before->post_title, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
+		if ( '' === $title ) {
+			return;
+		}
+
+		foreach ( Storage::SCOPES as $scope ) {
+			if ( ! is_file( Storage::db_path( $scope ) ) ) {
+				continue;
+			}
+
+			try {
+				$stmt = Database::get( $scope )->pdo()->prepare( "SELECT DISTINCT d.object_id FROM fields f JOIN documents d ON d.id = f.document_id WHERE f.source = 'acf' AND instr(f.value, ?) > 0" );
+				$stmt->execute( array( $title ) );
+				foreach ( $stmt->fetchAll( \PDO::FETCH_COLUMN ) as $related ) {
+					$this->queue( (int) $related );
+				}
+			} catch ( \Throwable $e ) {
+				// An unavailable index must never block the original WordPress save.
+				continue;
+			}
+		}
 	}
 
 	/**

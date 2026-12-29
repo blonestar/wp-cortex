@@ -11,7 +11,9 @@ use PDO;
 use WPCortex\Embeddings\EmbeddingProvider;
 use WPCortex\Embeddings\OpenAIEmbeddings;
 use WPCortex\Embeddings\VectorCodec;
+use WPCortex\Indexing\Indexer;
 use WPCortex\Settings;
+use WPCortex\Storage\Storage;
 use WPCortex\Storage\Database;
 
 defined( 'ABSPATH' ) || exit;
@@ -55,6 +57,19 @@ final class SearchService {
 		}
 
 		return new self( Database::get( $scope ), $provider );
+	}
+
+	/**
+	 * WordPress can veto stale public results. Content still comes only from SQLite.
+	 */
+	private function visible( array $row ): bool {
+		if ( Storage::SCOPE_PUBLIC !== $this->db->scope() ) {
+			return true;
+		}
+
+		$post = get_post( (int) $row['object_id'] );
+
+		return $post instanceof \WP_Post && $row['subtype'] === $post->post_type && Indexer::public_eligible( $post );
 	}
 
 	/**
@@ -112,7 +127,7 @@ final class SearchService {
 		$stmt->execute( array( $post_id ) );
 		$doc = $stmt->fetch();
 
-		if ( ! $doc ) {
+		if ( ! $doc || ! $this->visible( $doc ) ) {
 			return null;
 		}
 
@@ -152,6 +167,26 @@ final class SearchService {
 		}
 
 		$where = $this->build_where( array_intersect_key( $args, array_flip( array( 'post_types', 'statuses' ) ) ) + array( 'author' => $author ) );
+
+		if ( Storage::SCOPE_PUBLIC === $this->db->scope() ) {
+			$stmt = $this->db->pdo()->prepare( 'SELECT d.object_id, d.subtype, d.author_id, d.author_name FROM documents d WHERE d.author_id > 0' . $where['sql'] );
+			$stmt->execute( $where['params'] );
+			$authors = array();
+			while ( $row = $stmt->fetch() ) {
+				if ( ! $this->visible( $row ) ) {
+					continue;
+				}
+				$id = (int) $row['author_id'];
+				$authors[ $id ] ??= array(
+					'id'    => $id,
+					'name'  => (string) $row['author_name'],
+					'count' => 0,
+				);
+				++$authors[ $id ]['count'];
+			}
+
+			return wp_list_sort( array_values( $authors ), 'count', 'DESC' );
+		}
 
 		$stmt = $this->db->pdo()->prepare( 'SELECT d.author_id, d.author_name, COUNT(*) AS total FROM documents d WHERE d.author_id > 0' . $where['sql'] . ' GROUP BY d.author_id, d.author_name ORDER BY total DESC' );
 		$stmt->execute( $where['params'] );
@@ -329,6 +364,9 @@ final class SearchService {
 
 		$results = array();
 		foreach ( $stmt->fetchAll() as $row ) {
+			if ( ! $this->visible( $row ) ) {
+				continue;
+			}
 			$results[] = $this->result( $row, 0.0, '', $this->excerpt( (string) $row['excerpt'], array() ) );
 		}
 
@@ -535,7 +573,7 @@ final class SearchService {
 
 		$results = array();
 		foreach ( $best as $document_id => $row ) {
-			if ( ! isset( $docs[ $document_id ] ) ) {
+			if ( ! isset( $docs[ $document_id ] ) || ! $this->visible( $docs[ $document_id ] ) ) {
 				continue;
 			}
 

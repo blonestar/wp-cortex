@@ -240,11 +240,7 @@ final class Indexer {
 		$admin_ok  = $post instanceof WP_Post
 			&& in_array( $post->post_type, Settings::post_types( Storage::SCOPE_ADMIN ), true )
 			&& in_array( $status, Settings::admin_statuses(), true );
-		$public_ok = $post instanceof WP_Post
-			&& in_array( $post->post_type, Settings::post_types( Storage::SCOPE_PUBLIC ), true )
-			&& 'publish' === $status
-			&& ! self::is_password_protected( $post )
-			&& is_post_type_viewable( $post->post_type );
+		$public_ok = $post instanceof WP_Post && self::public_eligible( $post );
 
 		$eligible = array(
 			Storage::SCOPE_PUBLIC => $public_ok,
@@ -385,6 +381,16 @@ final class Indexer {
 		foreach ( Storage::SCOPES as $scope ) {
 			Database::get( $scope )->delete_document( 'post', $post_id );
 		}
+	}
+
+	/**
+	 * Also checked at read time while queued changes may still be pending.
+	 */
+	public static function public_eligible( WP_Post $post ): bool {
+		return in_array( $post->post_type, Settings::post_types( Storage::SCOPE_PUBLIC ), true )
+			&& 'publish' === self::effective_status( $post )
+			&& ! self::is_password_protected( $post )
+			&& is_post_type_viewable( $post->post_type );
 	}
 
 	/**
