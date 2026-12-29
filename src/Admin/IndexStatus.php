@@ -8,6 +8,7 @@
 namespace WPCortex\Admin;
 
 use WPCortex\Embeddings\OpenAIEmbeddings;
+use WPCortex\Plugin;
 use WPCortex\Settings;
 use WPCortex\Storage\Storage;
 
@@ -22,7 +23,7 @@ final class IndexStatus {
 	 * Renders the section.
 	 */
 	public function render(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Plugin::can_manage() ) {
 			return;
 		}
 

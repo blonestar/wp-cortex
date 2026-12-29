@@ -6,6 +6,7 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Fixed
 
+- Restrict Cortex administration, private chat, visitor records, leads, issue reports and index access to site administrators with `manage_options`. Granting that capability to another role no longer grants Cortex access.
 - Search fills available slots after rechecking visibility. Title-only documents follow the same chunk size limit as body text.
 - Full scans retry failed posts once without advancing progress twice and verify writer ownership again before cleanup.
 - First-run verification includes live SQLite side files in the Storage report. Setup retries a busy writer, checks the location in each batch and wakes deferred edits.

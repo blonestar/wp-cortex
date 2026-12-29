@@ -5,6 +5,8 @@
  * @package WPCortex
  */
 
+use WPCortex\Abilities\Abilities;
+use WPCortex\Admin\Menu;
 use WPCortex\Admin\SettingsPage;
 use WPCortex\Chat\ConversationStore;
 use WPCortex\Chat\Tools\Admin\PublishPost;
@@ -42,6 +44,37 @@ $check = static function ( bool $ok, string $label ): void {
 
 add_filter( 'pre_http_request', static fn() => new WP_Error( 'offline', 'Offline test' ) );
 add_filter( 'option_' . Settings::OPTION, static fn( $settings ) => array_merge( $settings, array( 'embeddings_enabled' => false ) ) );
+
+// A delegated WordPress capability must not grant access to private Cortex records.
+require_once ABSPATH . 'wp-admin/includes/user.php';
+$original_user = get_current_user_id();
+$test_user     = wp_insert_user(
+	array(
+		'user_login' => 'cortex-access-' . wp_generate_uuid4(),
+		'user_pass'  => wp_generate_password(),
+		'role'       => 'editor',
+	)
+);
+$check( ! is_wp_error( $test_user ), 'Create access test user' );
+try {
+	$user = wp_set_current_user( $test_user );
+	$user->add_cap( 'manage_options' );
+	$check( current_user_can( 'manage_options' ), 'Editor has delegated settings access' );
+	$check( array() === ( new Menu() )->action_links( array() ), 'Hide the Cortex settings link from editors' );
+	$check( ! ( new Abilities() )->permission(), 'Block private index abilities for editors' );
+	foreach ( array( 'chat/conversations', 'visitor-chats', 'issue-reports', 'leads', 'index' ) as $route ) {
+		$response = rest_do_request( '/wp-cortex/v1/' . $route );
+		$check( 403 === $response->get_status(), 'Deny delegated editor access to ' . $route );
+	}
+
+	$user->set_role( 'administrator' );
+	$check( 200 === rest_do_request( '/wp-cortex/v1/visitor-chats' )->get_status(), 'Allow site administrators to read visitor chats' );
+	$user->add_cap( 'manage_options', false );
+	$check( 403 === rest_do_request( '/wp-cortex/v1/visitor-chats' )->get_status(), 'Honor revoked settings access for administrators' );
+} finally {
+	wp_set_current_user( $original_user );
+	wp_delete_user( $test_user );
+}
 
 $screens = array_column( ( new SettingsPage() )->chat_screens(), 'path' );
 foreach ( array( 'chat&section=tools', 'chat&section=abilities', 'chat&section=skills', 'visitors&section=tools', 'visitors&section=appearance' ) as $route ) {

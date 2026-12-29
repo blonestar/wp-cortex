@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Shows one of two chats on the front end:
  *
- * - administrators (manage_options) get the admin chat, backed by the admin index,
+ * - site administrators with manage_options get the admin chat, backed by the admin index,
  *   when "chat_frontend" is on;
  * - everyone else gets the visitor chat, backed by the public index only, when
  *   "public_chat_enabled" is on. Administrators see it too while the front-end admin
@@ -60,7 +60,7 @@ final class FrontendChat {
 			return $this->mode;
 		}
 
-		if ( current_user_can( 'manage_options' ) && Settings::get( 'chat_frontend' ) ) {
+		if ( Plugin::can_manage() && Settings::get( 'chat_frontend' ) ) {
 			$this->mode = self::MODE_ADMIN;
 		} elseif ( Settings::get( 'public_chat_enabled' ) ) {
 			$this->mode = self::MODE_PUBLIC;

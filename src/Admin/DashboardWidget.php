@@ -47,7 +47,7 @@ final class DashboardWidget {
 	 * Adds the widget for administrators.
 	 */
 	public function add_widget(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Plugin::can_manage() ) {
 			return;
 		}
 
@@ -60,7 +60,7 @@ final class DashboardWidget {
 	 * @param string $hook_suffix Current admin page hook suffix.
 	 */
 	public function enqueue( string $hook_suffix ): void {
-		if ( 'index.php' !== $hook_suffix || ! current_user_can( 'manage_options' ) ) {
+		if ( 'index.php' !== $hook_suffix || ! Plugin::can_manage() ) {
 			return;
 		}
 
@@ -71,6 +71,10 @@ final class DashboardWidget {
 	 * Renders the widget.
 	 */
 	public function render(): void {
+		if ( ! Plugin::can_manage() ) {
+			return;
+		}
+
 		echo '<div class="wp-cortex-dash">';
 
 		$this->render_visitor_chats();

@@ -10,6 +10,7 @@ namespace WPCortex\Rest;
 use WPCortex\Indexing\IndexRun;
 use WPCortex\Indexing\IndexWorker;
 use WPCortex\Indexing\Indexer;
+use WPCortex\Plugin;
 use WPCortex\Storage\Database;
 use WPCortex\Storage\Storage;
 use WP_Error;
@@ -120,7 +121,7 @@ final class IndexController {
 	 * Only administrators may see or drive indexing.
 	 */
 	public function permission(): bool {
-		return current_user_can( 'manage_options' );
+		return Plugin::can_manage();
 	}
 
 	/**

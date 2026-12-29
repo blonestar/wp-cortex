@@ -14,6 +14,7 @@ use WPCortex\Chat\RateLimiter;
 use WPCortex\Chat\VisitorChatStore;
 use WPCortex\Chat\VisitorImages;
 use WPCortex\Leads\Attribution;
+use WPCortex\Plugin;
 use WPCortex\Settings;
 use WP_Error;
 use WP_REST_Request;
@@ -160,11 +161,11 @@ final class PublicChatController {
 			return new WP_Error( 'wp_cortex_images_disabled', __( 'Images are not accepted in this chat.', 'wp-cortex' ), array( 'status' => 400 ) );
 		}
 
-		if ( ! current_user_can( 'manage_options' ) && ! RateLimiter::allow( (int) Settings::get( 'public_chat_rate_limit' ) ) ) {
+		if ( ! Plugin::can_manage() && ! RateLimiter::allow( (int) Settings::get( 'public_chat_rate_limit' ) ) ) {
 			return new WP_Error( 'wp_cortex_rate_limited', __( 'You have sent too many messages. Please try again later.', 'wp-cortex' ), array( 'status' => 429 ) );
 		}
 
-		if ( '' !== $data_url && ! current_user_can( 'manage_options' ) && ! RateLimiter::allow( (int) Settings::get( 'public_chat_image_limit' ), 'image' ) ) {
+		if ( '' !== $data_url && ! Plugin::can_manage() && ! RateLimiter::allow( (int) Settings::get( 'public_chat_image_limit' ), 'image' ) ) {
 			return new WP_Error( 'wp_cortex_rate_limited', __( 'You have sent too many images. Please try again later or describe the problem in words.', 'wp-cortex' ), array( 'status' => 429 ) );
 		}
 
