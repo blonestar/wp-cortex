@@ -4,6 +4,8 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-29
+
 ### Added
 
 - Administrators can choose English, Serbian (Latin) or the default WordPress profile language for their own Cortex interface under Cortex > Settings. The Serbian translation ships with the plugin.
