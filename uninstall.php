@@ -35,6 +35,7 @@ wp_clear_scheduled_hook( 'wp_cortex_purge_visitor_chats' );
 wp_unschedule_hook( 'wp_cortex_deliver_lead' );
 
 global $wpdb;
+delete_metadata( 'user', 0, $wpdb->prefix . 'wp_cortex_admin_language', '', true );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}wp_cortex_conversations" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}wp_cortex_skills" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}wp_cortex_visitor_chats" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared

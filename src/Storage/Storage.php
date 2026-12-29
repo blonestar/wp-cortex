@@ -192,7 +192,8 @@ final class Storage {
 		$dir = self::data_dir();
 
 		if ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) {
-			throw new \RuntimeException( sprintf( 'WP Cortex could not create its data directory: %s', $dir ) );
+			/* translators: %s: data directory path. */
+			throw new \RuntimeException( sprintf( __( 'WP Cortex could not create its data directory: %s', 'wp-cortex' ), $dir ) );
 		}
 
 		$files = array(

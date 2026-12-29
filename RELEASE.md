@@ -8,6 +8,20 @@ WP Cortex releases are published from `main` through the GitHub Actions workflow
 2. Keep the working tree clean and merge all intended feature pull requests into `main`.
 3. Choose the next stable semantic version. The release helper accepts only `A.B.C` versions greater than the current version.
 
+### Interface translations
+
+When UI strings change, run the following from the plugin root with WP-CLI. Update the Serbian Latin translations in the PO file after the second command, including all three plural forms. Keep placeholders unchanged.
+
+```sh
+wp i18n make-pot . languages/wp-cortex.pot --slug=wp-cortex --exclude=scripts,languages --headers='{"Report-Msgid-Bugs-To":"https://github.com/blonestar/wp-cortex/issues"}'
+wp i18n update-po languages/wp-cortex.pot languages/wp-cortex-sr_RS.po
+# Translate new entries and review fuzzy entries before compiling.
+wp i18n make-mo languages
+wp i18n make-json languages --no-purge
+```
+
+Check for untranslated or fuzzy entries and include the POT, PO, MO and per-script JSON files in the feature commit. Run the disposable WordPress regression checks in `scripts/TESTING.md` and confirm the settings page in both languages.
+
 ## Prepare the release
 
 1. Open **Actions > Prepare release** in GitHub.

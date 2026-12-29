@@ -10,6 +10,7 @@ namespace WPCortex;
 use WPCortex\Abilities\Abilities;
 use WPCortex\Admin\ChatPanel;
 use WPCortex\Admin\DashboardWidget;
+use WPCortex\Admin\InterfaceLanguage;
 use WPCortex\Admin\Menu;
 use WPCortex\Chat\ConversationStore;
 use WPCortex\Chat\IssueReportStore;
@@ -44,6 +45,7 @@ final class Plugin {
 	 * Registers all hooks. Runs on plugins_loaded.
 	 */
 	public static function boot(): void {
+		InterfaceLanguage::register();
 		( new PostSync() )->register();
 		( new IndexWorker() )->register();
 		( new IndexController() )->register();
