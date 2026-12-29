@@ -4,6 +4,15 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Added
+
+- WooCommerce product indexing and automatic updates for prices, availability, attributes, variations, approved reviews and reviewer names. Products can also include YITH questions and answers and ThemeComplete material choices with fixed surcharges. Review text, names, variation details and the two optional integrations start in the admin index only.
+
+### Changed
+
+- Exact product and variation SKU searches prioritize the product. Keyword searches in product indexes rank attachments after other matches. Public reads check guest visibility for both catalog and search listings. Stock and ratings use product data instead of cached visibility terms.
+- Shared ThemeComplete template changes refresh the catalog. Product previews prioritize essential fields and the beginning of the description, preserve complete prices and flag omitted content. Fixed surcharges support decimal commas and use the shop tax display. Variable charges are labeled separately.
+
 ## [0.16.0] - 2026-12-29
 
 ### Fixed

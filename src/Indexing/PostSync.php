@@ -39,6 +39,9 @@ final class PostSync {
 	 */
 	private array $pending = array();
 
+	/** A global form or shared template can affect multiple product assignments. */
+	private bool $refresh_forms = false;
+
 	/**
 	 * Registers hooks.
 	 */
@@ -64,6 +67,15 @@ final class PostSync {
 		add_action( 'updated_post_meta', array( $this, 'on_meta_change' ), 10, 3 );
 		add_action( 'deleted_post_meta', array( $this, 'on_meta_change' ), 10, 3 );
 		add_action( 'wp_media_attach_action', array( $this, 'on_media_attach' ), 10, 2 );
+		if ( function_exists( 'wc_get_product' ) ) {
+			add_action( 'wp_update_comment_count', array( $this, 'queue_product' ) );
+			add_action( 'added_comment_meta', array( $this, 'on_review_meta' ), 10, 3 );
+			add_action( 'updated_comment_meta', array( $this, 'on_review_meta' ), 10, 3 );
+			add_action( 'deleted_comment_meta', array( $this, 'on_review_meta' ), 10, 3 );
+			add_action( 'woocommerce_product_set_stock_status', array( $this, 'on_post_change' ) );
+			add_action( 'woocommerce_variation_set_stock_status', array( $this, 'on_post_change' ) );
+			add_action( 'before_delete_post', array( $this, 'on_post_change' ) );
+		}
 		add_action( 'shutdown', array( $this, 'flush' ) );
 	}
 
@@ -71,6 +83,9 @@ final class PostSync {
 	 * A related post's label can change independently of the post containing it.
 	 */
 	public function on_related_change( $id, $after, $before ): void {
+		if ( $after->post_parent !== $before->post_parent && in_array( $before->post_type, array( 'product_variation', 'question_answer', 'tm_product_cp' ), true ) ) {
+			$this->queue_product( $before->post_parent );
+		}
 		if ( $after->post_title !== $before->post_title || $after->post_status !== $before->post_status || $after->post_password !== $before->post_password ) {
 			$this->queue_related( $id, $before );
 		}
@@ -163,8 +178,7 @@ final class PostSync {
 	}
 
 	/**
-	 * Post meta hook; only Yoast keys, configured meta keys and (with media indexing)
-	 * attachment meta keys matter.
+	 * Refresh indexed post fields and product dependencies.
 	 *
 	 * @param int|int[] $meta_id Meta ID(s).
 	 * @param int       $post_id Post ID.
@@ -173,10 +187,41 @@ final class PostSync {
 	public function on_meta_change( $meta_id, $post_id, $key ): void {
 		if ( str_starts_with( (string) $key, '_yoast_wpseo_' )
 			|| in_array( $key, (array) Settings::get( 'meta_keys' ), true )
+			|| ( function_exists( 'wc_get_product' ) && (
+				in_array( $key, array( '_sku', '_price', '_regular_price', '_sale_price', '_stock_status', '_weight', '_length', '_width', '_height', '_product_attributes', '_ywqa_type', '_tax_class', '_tax_status' ), true )
+				|| str_starts_with( $key, 'attribute_' ) || str_starts_with( $key, 'tm_meta' )
+			) )
 			|| $this->is_acf_meta( (int) $post_id, (string) $key )
 			|| ( Settings::index_media() && in_array( $key, self::MEDIA_META_KEYS, true ) )
 		) {
 			$this->queue( (int) $post_id );
+		}
+	}
+
+	/**
+	 * Refresh the product for comment recounts and changes to child objects.
+	 */
+	public function queue_product( $post_id ): void {
+		// A YITH answer points to a question, which points to the product.
+		if ( $post_id && 'question_answer' === get_post_type( $post_id ) ) {
+			$post_id = wp_get_post_parent_id( $post_id );
+		}
+		if ( $post_id && 'product' === get_post_type( $post_id ) ) {
+			$this->queue( (int) $post_id );
+		}
+	}
+
+	/**
+	 * Ratings and verified purchase labels can change independently of the text.
+	 */
+	public function on_review_meta( $meta_id, $comment_id, $key ): void {
+		if ( ! in_array( $key, array( 'rating', 'verified' ), true ) ) {
+			return;
+		}
+
+		$comment = get_comment( $comment_id );
+		if ( $comment ) {
+			$this->queue_product( $comment->comment_post_ID );
 		}
 	}
 
@@ -231,6 +276,11 @@ final class PostSync {
 
 		// Deleted posts no longer have a type; they are queued so index_posts can remove them.
 		$type = get_post_type( $post_id );
+		if ( in_array( $type, array( 'product_variation', 'tm_product_cp', 'question_answer' ), true ) ) {
+			$this->queue_product( wp_get_post_parent_id( $post_id ) );
+		} elseif ( in_array( $type, array( 'tm_global_cp', 'tm_template_cp' ), true ) && function_exists( 'THEMECOMPLETE_EPO' ) ) {
+			$this->refresh_forms = true;
+		}
 		if ( false !== $type && ! in_array( $type, Settings::post_types(), true ) ) {
 			return;
 		}
@@ -242,6 +292,20 @@ final class PostSync {
 	 * Persists pending IDs and schedules the background job. Runs on shutdown.
 	 */
 	public function flush(): void {
+		if ( $this->refresh_forms && in_array( 'product', Settings::post_types(), true ) ) {
+			$this->refresh_forms = false;
+			$ids = get_posts(
+				array(
+					'post_type'      => 'product',
+					'post_status'    => Settings::admin_statuses(),
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+				)
+			);
+			foreach ( $ids as $id ) {
+				$this->pending[ $id ] = $id;
+			}
+		}
 		if ( ! $this->pending ) {
 			return;
 		}
