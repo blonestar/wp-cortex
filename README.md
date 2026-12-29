@@ -15,7 +15,7 @@ WP Cortex is a memory layer for WordPress. It indexes site content into a local 
   - `public.sqlite` holds only published, non-password-protected content of viewable post types, and only the fields chosen for the public index.
   - `admin.sqlite` holds the chosen statuses (drafts, pending, scheduled and private posts are configurable) and the fields chosen for the admin index.
   - Each index has its own post types (`admin_post_types`, `public_post_types`; media is the `attachment` type) and its own fields (`field_scopes`), configured under Settings > Indexing > Admin index and Public index. A post type or field can be in one index, both or neither; posts are extracted once and written to every index they belong to.
-- **Extractors**: core post data, taxonomies, Yoast SEO, ACF, custom meta keys, media library files. Extensible through a filter.
+- **Extractors**: core post data, taxonomies, Yoast SEO, ACF, custom meta keys, media library files, [WooCommerce products and options](#woocommerce-products). Extensible through a filter.
 - **Media indexing** (optional): attachments are indexed as post type `attachment` with title, caption, alt text, description, file URL and `media` fields (MIME type, file name and size, dimensions, audio/video duration, artist, album, EXIF credit, copyright and camera; by default only the file type, alt text and caption go into the public index). Media inherit the status and password protection of the post they are attached to; unattached media count as published. Image `alt_text` is stored even when empty. Yoast fields are not indexed for media.
 - **Front-end-equivalent content**: blocks (including dynamic ones) are rendered as an anonymous visitor, so the index matches what the public sees and logged-in-only content never leaks into it. Forms, navigation, scripts and styles are stripped.
 - **Heading-aware chunking**: HTML is split at headings; consecutive short sections are packed together and long ones split at paragraph/sentence boundaries into chunks of roughly N characters with configurable overlap.
@@ -201,6 +201,17 @@ For CRM integrations (the built-in ones under Settings > Leads > Integrations us
 - Run state is kept in the `wp_cortex_index_run` option and shared by the admin UI, REST and WP-CLI; a site-specific MySQL advisory lock serializes workers and new runs. Workers stop when their run changes.
 - **Background worker**: a run started from the admin is processed by worker requests to `admin-ajax.php` (action `wp_cortex_index_worker`, authorized by a token derived from the run ID and the site salts). Each one processes batches for about 20 seconds and then starts the next one with a non-blocking loopback request. If no batch finishes for 10 seconds, the run is restarted by the `wp_cortex_index_watchdog` WP-Cron event (checked every minute while a run is active; it processes batches in the cron request itself) and by the status requests of the admin page, which also process one batch each when loopback requests are blocked. The admin page polls `GET /index` every 3 seconds while a run is active (every 15 seconds otherwise, paused while the tab is hidden).
 
+### WooCommerce products
+
+With WooCommerce active, select **Products** in each desired index under **Cortex > Settings > Indexing** and save. Choose the product fields separately for each index, save again and run **Sync**. Orders, customer accounts and checkout data are outside the product extractor.
+
+- The default product fields include SKU, current and regular prices, active sale price, currency, stock status, visible attributes, dimensions, weight, review count and average rating. Prices reflect the shop display tax setting at indexing time. Variable products use the visible price range. Public reads allow catalog-only and search-only items and recheck guest visibility, including the shop setting for out-of-stock products.
+- Search for the SKU alone for an exact match. Keyword and hybrid searches prioritize a matching product SKU, even when media files have the same name. An exact variation SKU finds the parent product in indexes that include variation details (admin only by default). For structured filters use source `woocommerce` and field names such as `sku`, `stock_status` or `price`.
+- Variation details, approved review text and reviewer display names have separate controls and start in the admin index only. Review numbers connect the text and author. Only top-level reviews and rated legacy comments count. The extractor does not read email, IP or order records. Review text and names may contain personal information. Check these fields before enabling public access or external embeddings.
+- **YITH WooCommerce Questions and Answers** groups published replies with their published question, including when the question moves to another product. **ThemeComplete Extra Product Options** resolves guest forms for the specific product and indexes selectable options, material descriptions, simple same-section conditions and fixed surcharges. Fixed surcharges follow the same shop tax display as the product. Complex conditions are skipped. Variable charges are labeled as dependent on configuration. Both integrations start in the admin index only. Select `woocommerce:question_answer` and `themecomplete:options` in the public index to share them.
+- Product previews in visitor `get_page` and admin `get-document` prioritize core facts and the first complete content chunk that fits before optional fields, with up to 80 fields and at most 10 entries each for reviews, reviewer names and discussions. A `truncated` response may omit choices or discussions. The full index remains searchable.
+- Enable **Auto-sync** for changes to product details, variations, review moderation, ratings and linked discussions. Global form and shared template edits queue the catalog because a change can remove previous assignments. Run **Sync** after changing store-wide settings, plugin availability or field selection. The index is a snapshot and does not calculate a personalized checkout total.
+
 ## WP-CLI
 
 ```
@@ -289,7 +300,7 @@ src/
     Indexer.php          Pipeline: extract, chunk, embed, write
     IndexRun.php         Resumable batch run state machine
     PostSync.php         Auto-sync queue and WP-Cron worker
-    Extractors/          Core, Taxonomy, Yoast, Acf, Meta, Media extractors
+    Extractors/          Core, Taxonomy, Yoast, Acf, Meta, Media, WooCommerce, ThemeComplete
   Embeddings/
     EmbeddingProvider.php  Provider interface
     OpenAIEmbeddings.php   OpenAI client

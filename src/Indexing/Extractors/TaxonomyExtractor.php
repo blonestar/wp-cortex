@@ -51,6 +51,10 @@ final class TaxonomyExtractor implements Extractor, DescribesFields {
 			}
 
 			foreach ( $terms as $term ) {
+				// WooCommerce lookup flags can disagree with current inventory and ratings.
+				if ( 'product' === $post->post_type && 'product_visibility' === $taxonomy->name && ( 'outofstock' === $term->slug || str_starts_with( $term->slug, 'rated-' ) ) ) {
+					continue;
+				}
 				$doc->add_field( 'taxonomy', $taxonomy->name, html_entity_decode( $term->name, ENT_QUOTES | ENT_HTML5, 'UTF-8' ), (bool) $taxonomy->public );
 			}
 		}

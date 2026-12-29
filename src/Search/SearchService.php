@@ -76,6 +76,41 @@ final class SearchService {
 	}
 
 	/**
+	 * Load posts in batches. Only WooCommerce visibility needs terms and metadata.
+	 */
+	private function prime_visibility( array $rows ): void {
+		if ( ! $rows || Storage::SCOPE_PUBLIC !== $this->db->scope() ) {
+			return;
+		}
+
+		_prime_post_caches( array_column( $rows, 'object_id' ), false, false );
+		$products = array_filter( $rows, static fn( $row ) => 'product' === $row['subtype'] );
+		if ( $products && function_exists( 'wc_get_product' ) ) {
+			$ids = array_column( $products, 'object_id' );
+			update_postmeta_cache( $ids );
+			update_object_term_cache( $ids, 'product' );
+		}
+	}
+
+	/**
+	 * Stream visible rows without loading every matching product at once.
+	 */
+	private function visible_rows( \PDOStatement $stmt, int $size ): \Generator {
+		do {
+			$rows = array();
+			while ( count( $rows ) < $size && ( $row = $stmt->fetch() ) ) {
+				$rows[] = $row;
+			}
+			$this->prime_visibility( $rows );
+			foreach ( $rows as $row ) {
+				if ( $this->visible( $row ) ) {
+					yield $row;
+				}
+			}
+		} while ( count( $rows ) === $size );
+	}
+
+	/**
 	 * Searches the index.
 	 *
 	 * Scores: keyword = negated BM25, semantic = cosine similarity, hybrid = RRF score,
@@ -112,6 +147,24 @@ final class SearchService {
 				$ranked = $semantic;
 			} else {
 				$ranked = $this->fuse( $keyword, $semantic );
+			}
+		}
+
+		if ( 'semantic' !== $mode && function_exists( 'wc_get_product' ) ) {
+			// A short SKU can fall outside the entire BM25 pool of matching media titles.
+			$stmt = $this->db->pdo()->prepare(
+				"SELECT d.id AS document_id, c.id AS chunk_id, c.heading, c.content
+				FROM fields sku JOIN documents d ON d.id = sku.document_id
+				JOIN chunks c ON c.document_id = d.id AND c.position = 0
+				WHERE d.subtype = 'product' AND sku.source = 'woocommerce' AND sku.name IN ('sku', 'variations.sku')
+				AND sku.value = ? COLLATE NOCASE" . $where['sql']
+			);
+			$stmt->execute( array_merge( array( $query ), $where['params'] ) );
+			$match = $stmt->fetch();
+			if ( $match ) {
+				$match['score']   = 1.0 + ( $ranked[0]['score'] ?? 0.0 );
+				$match['snippet'] = $this->excerpt( $match['content'], $terms );
+				$ranked           = array_values( array( $match['document_id'] => $match ) + array_column( $ranked, null, 'document_id' ) );
 			}
 		}
 
@@ -175,10 +228,7 @@ final class SearchService {
 			$stmt = $this->db->pdo()->prepare( 'SELECT d.object_id, d.subtype, d.author_id, d.author_name FROM documents d WHERE d.author_id > 0' . $where['sql'] );
 			$stmt->execute( $where['params'] );
 			$authors = array();
-			while ( $row = $stmt->fetch() ) {
-				if ( ! $this->visible( $row ) ) {
-					continue;
-				}
+			foreach ( $this->visible_rows( $stmt, 50 ) as $row ) {
 				$id = (int) $row['author_id'];
 				$authors[ $id ] ??= array(
 					'id'    => $id,
@@ -366,10 +416,7 @@ final class SearchService {
 		$stmt->execute( $where['params'] );
 
 		$results = array();
-		while ( $row = $stmt->fetch() ) {
-			if ( ! $this->visible( $row ) ) {
-				continue;
-			}
+		foreach ( $this->visible_rows( $stmt, $limit ) as $row ) {
 			$results[] = $this->result( $row, 0.0, '', $this->excerpt( (string) $row['excerpt'], array() ) );
 			if ( count( $results ) >= $limit ) {
 				break;
@@ -389,12 +436,15 @@ final class SearchService {
 	 */
 	private function keyword( array $terms, array $where, int $pool ): array {
 		$quoted = array_map( static fn( string $t ) => '"' . str_replace( '"', '""', $t ) . '"', $terms );
+		// Keep normal FTS ranking among products and pages, ahead of matching media.
+		$order  = function_exists( 'wc_get_product' ) && in_array( 'product', Settings::post_types( $this->db->scope() ), true )
+			? "(d.subtype = 'attachment'), bm25" : 'bm25';
 		$sql    = "SELECT c.id AS chunk_id, c.document_id, c.heading, snippet(chunks_fts, 2, '', '', '...', 48) AS snippet, bm25(chunks_fts, 5.0, 3.0, 1.0) AS bm25
 			FROM chunks_fts
 			JOIN chunks c ON c.id = chunks_fts.rowid
 			JOIN documents d ON d.id = c.document_id
-			WHERE chunks_fts MATCH ?" . $where['sql'] . '
-			ORDER BY bm25';
+			WHERE chunks_fts MATCH ?" . $where['sql'] . "
+			ORDER BY $order";
 		$stmt   = $this->db->pdo()->prepare( $sql );
 
 		foreach ( array( ' AND ', ' OR ' ) as $i => $glue ) {
@@ -566,9 +616,7 @@ final class SearchService {
 			$stmt        = $pdo->prepare( "SELECT * FROM documents WHERE id IN ($placeholder)" );
 			$stmt->execute( array_column( $batch, 'document_id' ) );
 			$rows = array_column( $stmt->fetchAll(), null, 'id' );
-			if ( Storage::SCOPE_PUBLIC === $this->db->scope() && $rows ) {
-				_prime_post_caches( array_column( $rows, 'object_id' ), false, false );
-			}
+			$this->prime_visibility( $rows );
 
 			foreach ( $batch as $row ) {
 				$id = $row['document_id'];

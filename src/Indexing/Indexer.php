@@ -17,6 +17,8 @@ use WPCortex\Indexing\Extractors\Extractor;
 use WPCortex\Indexing\Extractors\MediaExtractor;
 use WPCortex\Indexing\Extractors\MetaExtractor;
 use WPCortex\Indexing\Extractors\TaxonomyExtractor;
+use WPCortex\Indexing\Extractors\ThemeCompleteExtractor;
+use WPCortex\Indexing\Extractors\WooCommerceExtractor;
 use WPCortex\Indexing\Extractors\YoastExtractor;
 use WPCortex\Settings;
 use WPCortex\Storage\Database;
@@ -70,6 +72,8 @@ final class Indexer {
 			new AcfExtractor(),
 			new MetaExtractor(),
 			new MediaExtractor(),
+			new WooCommerceExtractor(),
+			new ThemeCompleteExtractor(),
 		);
 
 		/**
@@ -385,7 +389,8 @@ final class Indexer {
 		return in_array( $post->post_type, Settings::post_types( Storage::SCOPE_PUBLIC ), true )
 			&& 'publish' === self::effective_status( $post )
 			&& ! self::is_password_protected( $post )
-			&& is_post_type_viewable( $post->post_type );
+			&& is_post_type_viewable( $post->post_type )
+			&& ( 'product' !== $post->post_type || WooCommerceExtractor::visible( $post->ID ) );
 	}
 
 	/**

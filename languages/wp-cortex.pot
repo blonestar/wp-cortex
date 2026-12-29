@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T14:27:07+00:00\n"
+"POT-Creation-Date: 2026-12-29T14:59:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-cortex\n"
 
 #. Plugin Name of the plugin
 #: wp-cortex.php
-#: src/Abilities/Abilities.php:44
+#: src/Abilities/Abilities.php:43
 #: src/Plugin.php:155
 msgid "WP Cortex"
 msgstr ""
@@ -36,27 +36,27 @@ msgstr ""
 msgid "Bojan"
 msgstr ""
 
-#: src/Abilities/Abilities.php:45
+#: src/Abilities/Abilities.php:44
 msgid "Search and inspect the site content indexed by WP Cortex."
 msgstr ""
 
-#: src/Abilities/Abilities.php:71
+#: src/Abilities/Abilities.php:70
 msgid "Search site content"
 msgstr ""
 
-#: src/Abilities/Abilities.php:154
+#: src/Abilities/Abilities.php:153
 msgid "Get indexed document"
 msgstr ""
 
-#: src/Abilities/Abilities.php:178
+#: src/Abilities/Abilities.php:177
 msgid "Find duplicate content"
 msgstr ""
 
-#: src/Abilities/Abilities.php:236
+#: src/Abilities/Abilities.php:235
 msgid "List indexed fields"
 msgstr ""
 
-#: src/Abilities/Abilities.php:335
+#: src/Abilities/Abilities.php:334
 msgid "This post is not in the index."
 msgstr ""
 
@@ -1202,6 +1202,7 @@ msgid "Model"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:784
+#: src/Indexing/Extractors/WooCommerceExtractor.php:66
 msgid "Dimensions"
 msgstr ""
 
@@ -2322,53 +2323,53 @@ msgstr ""
 msgid "Delete conversation"
 msgstr ""
 
-#: src/Chat/ChatAgent.php:144
+#: src/Chat/ChatAgent.php:145
 #: src/Chat/PublicChatAgent.php:78
 #: src/Rest/PublicChatController.php:157
 msgid "The message is empty."
 msgstr ""
 
-#: src/Chat/ChatAgent.php:151
-#: src/Chat/ChatAgent.php:200
+#: src/Chat/ChatAgent.php:152
+#: src/Chat/ChatAgent.php:201
 #: src/Rest/ChatController.php:213
 #: src/Rest/ChatController.php:272
 #: src/Rest/VisitorChatController.php:407
 msgid "Conversation not found."
 msgstr ""
 
-#: src/Chat/ChatAgent.php:157
+#: src/Chat/ChatAgent.php:158
 msgid "Could not create the conversation."
 msgstr ""
 
-#: src/Chat/ChatAgent.php:213
+#: src/Chat/ChatAgent.php:214
 msgid "Action not found."
 msgstr ""
 
-#: src/Chat/ChatAgent.php:219
+#: src/Chat/ChatAgent.php:220
 msgid "This action was already run or cancelled."
 msgstr ""
 
-#: src/Chat/ChatAgent.php:235
+#: src/Chat/ChatAgent.php:236
 msgid "The action expired. Ask the assistant again."
 msgstr ""
 
-#: src/Chat/ChatAgent.php:235
+#: src/Chat/ChatAgent.php:236
 msgid "This tool is no longer allowed for the chat."
 msgstr ""
 
-#: src/Chat/ChatAgent.php:235
+#: src/Chat/ChatAgent.php:236
 msgid "This ability is no longer allowed for the chat."
 msgstr ""
 
-#: src/Chat/ChatAgent.php:249
+#: src/Chat/ChatAgent.php:250
 msgid "The action could not finish. Check the site before trying again."
 msgstr ""
 
-#: src/Chat/ChatAgent.php:295
+#: src/Chat/ChatAgent.php:296
 msgid "Could not save the conversation. Reload it and check the action status before trying again."
 msgstr ""
 
-#: src/Chat/ChatAgent.php:397
+#: src/Chat/ChatAgent.php:398
 #: src/Chat/PublicChatAgent.php:122
 msgid "I could not produce an answer. Please try rephrasing your question."
 msgstr ""
@@ -3068,7 +3069,7 @@ msgstr ""
 msgid "The assistant needed too many steps to answer. Please try a more specific question."
 msgstr ""
 
-#: src/Chat/Tools/Public/GetPage.php:26
+#: src/Chat/Tools/Public/GetPage.php:25
 msgid "Read a page"
 msgstr ""
 
@@ -3453,6 +3454,74 @@ msgstr ""
 msgid "Taxonomies"
 msgstr ""
 
+#: src/Indexing/Extractors/ThemeCompleteExtractor.php:26
+msgid "ThemeComplete Extra Product Options"
+msgstr ""
+
+#: src/Indexing/Extractors/ThemeCompleteExtractor.php:32
+msgid "Product choices, material descriptions and fixed surcharges"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:54
+msgid "WooCommerce"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:59
+msgid "SKU"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:60
+msgid "Current price"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:61
+msgid "Regular price"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:62
+msgid "Active sale price"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:63
+msgid "Currency"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:64
+msgid "Stock status"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:65
+msgid "Visible attributes"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:67
+msgid "Weight"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:68
+msgid "Visible variations with SKU, price and stock status"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:69
+msgid "Average rating"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:70
+msgid "Review count"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:71
+msgid "Approved reviews, ratings and verified purchase labels"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:72
+msgid "Review display names"
+msgstr ""
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:75
+msgid "YITH published questions and answers"
+msgstr ""
+
 #: src/Indexing/Extractors/YoastExtractor.php:61
 msgid "Meta description"
 msgstr ""
@@ -3517,19 +3586,19 @@ msgstr ""
 msgid "Primary terms"
 msgstr ""
 
-#: src/Indexing/Indexer.php:116
+#: src/Indexing/Indexer.php:120
 msgid "Could not read eligible post IDs. Index cleanup was skipped."
 msgstr ""
 
-#: src/Indexing/Indexer.php:149
+#: src/Indexing/Indexer.php:153
 msgid "OpenAI API key is not configured; documents were indexed without embeddings."
 msgstr ""
 
-#: src/Indexing/Indexer.php:237
+#: src/Indexing/Indexer.php:241
 msgid "Could not load the post."
 msgstr ""
 
-#: src/Indexing/Indexer.php:362
+#: src/Indexing/Indexer.php:366
 msgid "The embedding provider returned an incomplete batch."
 msgstr ""
 
