@@ -57,3 +57,35 @@ Object.defineProperty( storage.window, 'sessionStorage', { value: { getItem: () 
 storage.trackVisit();
 assert.equal( storage.visit.pages[0].path, '/' );
 console.log( 'Editor and browser storage regressions passed.' );
+
+const listeners = {};
+const sendLabel = { value: '  Ask us  ', placeholder: 'Send' };
+const attach = {};
+const toggle = { classList: { toggle: () => {} }, querySelector: () => ( {} ) };
+const send = { getAttribute: () => 'public_chat_send_label' };
+const images = { checked: false };
+const form = {
+	elements: {
+		'wp_cortex_settings[public_chat_send_label]': sendLabel,
+		'wp_cortex_settings[public_chat_images]': images,
+		'wp_cortex_settings[public_chat_attach_icon]': { checked: true }
+	},
+	addEventListener: ( name, handler ) => { listeners[ name ] = handler; }
+};
+const preview = {
+	closest: () => form,
+	classList: toggle.classList,
+	dataset: { imagesSupported: '1' },
+	querySelector: selector => selector.endsWith( '-attach' ) ? attach : toggle,
+	querySelectorAll: () => [ send ]
+};
+load( 'settings', [ 'initChatPreview' ], { document: { getElementById: () => preview } } ).initChatPreview();
+assert.equal( send.textContent, 'Ask us' );
+assert.equal( attach.hidden, true );
+sendLabel.value = ' ';
+listeners.input();
+assert.equal( send.textContent, 'Send' );
+images.checked = true;
+listeners.change();
+assert.equal( attach.hidden, false );
+console.log( 'Visitor chat preview regressions passed.' );

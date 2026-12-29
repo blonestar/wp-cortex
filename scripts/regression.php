@@ -5,11 +5,13 @@
  * @package WPCortex
  */
 
+use WPCortex\Admin\SettingsPage;
 use WPCortex\Chat\ConversationStore;
 use WPCortex\Chat\Tools\Admin\PublishPost;
 use WPCortex\Chat\VisitorChatStore;
 use WPCortex\Chat\VisitorImages;
 use WPCortex\Embeddings\EmbeddingProvider;
+use WPCortex\Frontend\ChatAppearance;
 use WPCortex\Indexing\Chunker;
 use WPCortex\Indexing\Document;
 use WPCortex\Indexing\Extractors\Extractor;
@@ -40,6 +42,20 @@ $check = static function ( bool $ok, string $label ): void {
 
 add_filter( 'pre_http_request', static fn() => new WP_Error( 'offline', 'Offline test' ) );
 add_filter( 'option_' . Settings::OPTION, static fn( $settings ) => array_merge( $settings, array( 'embeddings_enabled' => false ) ) );
+
+$screens = array_column( ( new SettingsPage() )->chat_screens(), 'path' );
+foreach ( array( 'chat&section=tools', 'chat&section=abilities', 'chat&section=skills', 'visitors&section=tools', 'visitors&section=appearance' ) as $route ) {
+	$check( in_array( 'admin.php?page=wp-cortex&tab=' . $route, $screens, true ), 'Chat can open ' . $route );
+}
+
+$clean = Settings::sanitize( array( 'public_chat_send_label' => '  <b>Ask us</b>  ' ) );
+$check( 'Ask us' === $clean['public_chat_send_label'], 'Send label is plain text' );
+$clean = Settings::sanitize( array( 'public_chat_send_label' => str_repeat( 'É', 35 ) ) );
+$check( str_repeat( 'É', Settings::PUBLIC_CHAT_LABEL_MAX ) === $clean['public_chat_send_label'], 'Send label respects character limit' );
+$blank_label = static fn( $settings ) => array_merge( $settings, array( 'public_chat_send_label' => '' ) );
+add_filter( 'option_' . Settings::OPTION, $blank_label );
+$check( __( 'Send', 'wp-cortex' ) === ChatAppearance::text()['public_chat_send_label'], 'Empty send label uses the translated default' );
+remove_filter( 'option_' . Settings::OPTION, $blank_label );
 
 $document            = new Document();
 $document->body_html = str_repeat( 'x', 2400 );
