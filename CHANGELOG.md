@@ -6,6 +6,7 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Fixed
 
+- Conversion rates use conversations started in each group and converted by period end. Lead totals still use the conversion date. Adjacent reporting periods no longer overlap.
 - The visitor widget starts even when the browser blocks storage or a saved marketing visit is malformed.
 - Conversation deletion removes attachments only after a confirmed database deletion. Retention rechecks recent activity and scans in batches.
 - Failed lead rating and status writes no longer trigger CRM updates. Bulk rating stops on a failed write or a repeated lead.

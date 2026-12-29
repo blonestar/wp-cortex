@@ -375,7 +375,7 @@
 				{ text: title },
 				{ text: sprintf( __( 'Conversations: %s', 'wp-cortex' ), number.format( p.conversations ) ), color: COLORS.conversations },
 				{ text: sprintf( __( 'Leads: %s', 'wp-cortex' ), number.format( p.leads ) ), color: COLORS.leads },
-				{ text: sprintf( __( 'Chat to lead rate: %s', 'wp-cortex' ), p.conversations ? fmtPercent( Math.round( 1000 * Math.min( p.leads, p.conversations ) / p.conversations ) / 10 ) : '–' ) }
+				{ text: sprintf( __( 'Chat to lead rate: %s', 'wp-cortex' ), p.conversations ? fmtPercent( Math.round( 1000 * p.converted / p.conversations ) / 10 ) : '–' ) }
 			] );
 		} );
 		hit.addEventListener( 'mouseleave', function () {
@@ -477,7 +477,7 @@
 				]
 			};
 		} ), {} ) );
-		els.channels.appendChild( el( 'p', 'description', __( 'Leads per channel, with the share of conversations that became leads.', 'wp-cortex' ) ) );
+		els.channels.appendChild( el( 'p', 'description', __( 'Lead counts use the conversion date. Rates show the share of conversations started in each group that converted by the end of the report period.', 'wp-cortex' ) ) );
 	}
 
 	function renderQuality() {
