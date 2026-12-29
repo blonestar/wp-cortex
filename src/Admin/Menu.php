@@ -74,7 +74,9 @@ final class Menu {
 	 * Adds the top-level menu and its submenus.
 	 */
 	public function add_menu(): void {
-		$can = current_user_can( 'manage_options' );
+		if ( ! Plugin::can_manage() ) {
+			return;
+		}
 
 		// Visitor chats is the landing screen; Settings is listed last.
 		$this->visitors_hook = (string) add_menu_page(
@@ -92,7 +94,7 @@ final class Menu {
 		add_submenu_page(
 			self::SLUG_VISITORS,
 			__( 'Cortex Visitor Chats', 'wp-cortex' ),
-			self::count_label( __( 'Visitor chats', 'wp-cortex' ), $can ? ( new VisitorChatStore() )->unread_count() : 0 ),
+			self::count_label( __( 'Visitor chats', 'wp-cortex' ), ( new VisitorChatStore() )->unread_count() ),
 			'manage_options',
 			self::SLUG_VISITORS
 		);
@@ -101,7 +103,7 @@ final class Menu {
 			$this->leads_hook = (string) add_submenu_page(
 				self::SLUG_VISITORS,
 				__( 'Cortex Leads', 'wp-cortex' ),
-				self::count_label( __( 'Leads', 'wp-cortex' ), $can ? ( new VisitorChatStore() )->lead_status_counts()['new'] : 0 ),
+				self::count_label( __( 'Leads', 'wp-cortex' ), ( new VisitorChatStore() )->lead_status_counts()['new'] ),
 				'manage_options',
 				self::SLUG_LEADS,
 				array( new LeadsPage(), 'render' )
@@ -111,7 +113,7 @@ final class Menu {
 		$this->reports_hook = (string) add_submenu_page(
 			self::SLUG_VISITORS,
 			__( 'Cortex Issue Reports', 'wp-cortex' ),
-			self::count_label( __( 'Issue reports', 'wp-cortex' ), $can ? ( new IssueReportStore() )->open_count() : 0 ),
+			self::count_label( __( 'Issue reports', 'wp-cortex' ), ( new IssueReportStore() )->open_count() ),
 			'manage_options',
 			self::SLUG_REPORTS,
 			array( new IssueReportsPage(), 'render' )
@@ -133,7 +135,7 @@ final class Menu {
 	public function redirect_legacy(): void {
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only redirects to another screen.
 
-		if ( self::LEGACY_SLUG_INDEXING === $page && current_user_can( 'manage_options' ) ) {
+		if ( self::LEGACY_SLUG_INDEXING === $page && Plugin::can_manage() ) {
 			wp_safe_redirect( SettingsPage::status_url() );
 			exit;
 		}
@@ -279,6 +281,10 @@ final class Menu {
 	 * @return array
 	 */
 	public function action_links( array $links ): array {
+		if ( ! Plugin::can_manage() ) {
+			return $links;
+		}
+
 		$url = admin_url( 'admin.php?page=' . self::SLUG_SETTINGS );
 
 		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'wp-cortex' ) . '</a>' );

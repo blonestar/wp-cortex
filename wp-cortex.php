@@ -49,6 +49,10 @@ if ( ! extension_loaded( 'pdo_sqlite' ) ) {
 	add_action(
 		'admin_notices',
 		static function (): void {
+			if ( ! WPCortex\Plugin::can_manage() ) {
+				return;
+			}
+
 			printf(
 				'<div class="notice notice-error"><p>%s</p></div>',
 				esc_html__( 'WP Cortex requires the pdo_sqlite PHP extension. The plugin is inactive until it is available.', 'wp-cortex' )

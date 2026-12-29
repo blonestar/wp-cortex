@@ -8,6 +8,7 @@
 namespace WPCortex\Rest;
 
 use WPCortex\Chat\SkillStore;
+use WPCortex\Plugin;
 use WPCortex\Settings;
 use WP_Error;
 use WP_REST_Request;
@@ -108,7 +109,7 @@ final class SkillController {
 	 * @return bool|WP_Error
 	 */
 	public function permission() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Plugin::can_manage() ) {
 			return false;
 		}
 

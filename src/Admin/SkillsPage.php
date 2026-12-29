@@ -8,6 +8,7 @@
 namespace WPCortex\Admin;
 
 use WPCortex\Chat\SkillStore;
+use WPCortex\Plugin;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,7 +29,7 @@ final class SkillsPage {
 	 * fields point to a separate form (`form` attribute) printed by render_form().
 	 */
 	public function render(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Plugin::can_manage() ) {
 			return;
 		}
 

@@ -13,6 +13,7 @@ use WPCortex\Chat\ConversationStore;
 use WPCortex\Chat\ModelCatalog;
 use WPCortex\Chat\SkillStore;
 use WPCortex\Chat\Tools\Admin\EditorState;
+use WPCortex\Plugin;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -185,7 +186,7 @@ final class ChatController {
 	 * Only administrators may use the chat.
 	 */
 	public function permission(): bool {
-		return current_user_can( 'manage_options' );
+		return Plugin::can_manage();
 	}
 
 	/**

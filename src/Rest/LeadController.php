@@ -11,6 +11,7 @@ use WPCortex\Chat\VisitorChatStore;
 use WPCortex\Leads\Attribution;
 use WPCortex\Leads\LeadQualifier;
 use WPCortex\Leads\LeadReport;
+use WPCortex\Plugin;
 use WPCortex\Settings;
 use WP_Error;
 use WP_REST_Request;
@@ -163,7 +164,7 @@ final class LeadController {
 	 * @return bool|WP_Error
 	 */
 	public function permission() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Plugin::can_manage() ) {
 			return false;
 		}
 

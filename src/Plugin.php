@@ -86,6 +86,13 @@ final class Plugin {
 	}
 
 	/**
+	 * Only site administrators who can manage options may access private Cortex data.
+	 */
+	public static function can_manage(): bool {
+		return current_user_can( 'manage_options' ) && in_array( 'administrator', wp_get_current_user()->roles, true );
+	}
+
+	/**
 	 * Asset version for cache busting: the plugin version plus the file's modification
 	 * time, so changed JS/CSS is reloaded between releases.
 	 *
@@ -151,7 +158,7 @@ final class Plugin {
 	 * administrator opens the admin.
 	 */
 	public static function relocate_data_dir(): void {
-		if ( current_user_can( 'manage_options' ) && ! wp_doing_ajax() ) {
+		if ( self::can_manage() && ! wp_doing_ajax() ) {
 			Storage::maybe_relocate();
 		}
 	}
@@ -160,7 +167,7 @@ final class Plugin {
 	 * Explain a skipped first run without silently enabling later writes.
 	 */
 	public static function initial_notice(): void {
-		if ( current_user_can( 'manage_options' ) && 'blocked' === get_option( IndexRun::INITIAL_OPTION ) ) {
+		if ( self::can_manage() && 'blocked' === get_option( IndexRun::INITIAL_OPTION ) ) {
 			printf(
 				'<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
 				esc_html__( 'WP Cortex paused automatic indexing because it could not verify private, writable storage. Check storage again or run Sync manually after verifying the directory.', 'wp-cortex' ),

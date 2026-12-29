@@ -11,6 +11,7 @@ use WPCortex\Chat\VisitorChatMailer;
 use WPCortex\Chat\VisitorChatStore;
 use WPCortex\Chat\VisitorChatSummarizer;
 use WPCortex\Chat\VisitorImages;
+use WPCortex\Plugin;
 use WPCortex\Settings;
 use WP_Error;
 use WP_REST_Request;
@@ -187,7 +188,7 @@ final class VisitorChatController {
 	 * Only administrators may read visitor chats.
 	 */
 	public function permission(): bool {
-		return current_user_can( 'manage_options' );
+		return Plugin::can_manage();
 	}
 
 	/**

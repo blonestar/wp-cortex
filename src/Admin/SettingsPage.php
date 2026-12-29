@@ -23,6 +23,7 @@ use WPCortex\Integrations\Dispatcher;
 use WPCortex\Integrations\Integration;
 use WPCortex\Integrations\IntegrationRegistry;
 use WPCortex\Leads\Attribution;
+use WPCortex\Plugin;
 use WPCortex\Settings;
 use WPCortex\Storage\Storage;
 
@@ -44,6 +45,14 @@ final class SettingsPage {
 	 * Registers the setting. Hooked to admin_init.
 	 */
 	public static function register_settings(): void {
+		if ( ! Plugin::can_manage() ) {
+			// The core All Settings form can also submit unregistered options.
+			if ( 'options.php' === ( $GLOBALS['pagenow'] ?? '' ) ) {
+				add_filter( 'pre_update_option_' . Settings::OPTION, static fn( $value, $old_value ) => $old_value, 10, 2 );
+			}
+			return;
+		}
+
 		register_setting(
 			self::GROUP,
 			Settings::OPTION,
@@ -217,7 +226,7 @@ final class SettingsPage {
 	 * Renders the page.
 	 */
 	public function render(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Plugin::can_manage() ) {
 			return;
 		}
 

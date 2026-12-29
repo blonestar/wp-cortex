@@ -45,7 +45,7 @@ final class ChatPanel {
 	 * @return bool
 	 */
 	private function should_load(): bool {
-		return current_user_can( 'manage_options' ) && self::is_enabled();
+		return Plugin::can_manage() && self::is_enabled();
 	}
 
 	/**
@@ -95,7 +95,7 @@ final class ChatPanel {
 	private static function admin_pages(): array {
 		$pages = AdminPages::from_menu();
 
-		if ( current_user_can( 'manage_options' ) ) {
+		if ( Plugin::can_manage() ) {
 			$pages = AdminPages::sanitize( array_merge( $pages, ( new SettingsPage() )->chat_screens() ) );
 		}
 

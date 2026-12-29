@@ -7,6 +7,7 @@
 
 namespace WPCortex\Admin;
 
+use WPCortex\Plugin;
 use WPCortex\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -38,7 +39,7 @@ final class LeadsPage {
 	 * Renders the page.
 	 */
 	public function render(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Plugin::can_manage() ) {
 			return;
 		}
 

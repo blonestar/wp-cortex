@@ -8,6 +8,7 @@
 namespace WPCortex\Rest;
 
 use WPCortex\Chat\IssueReportStore;
+use WPCortex\Plugin;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -128,7 +129,7 @@ final class IssueReportController {
 	 * Only administrators may read issue reports.
 	 */
 	public function permission(): bool {
-		return current_user_can( 'manage_options' );
+		return Plugin::can_manage();
 	}
 
 	/**

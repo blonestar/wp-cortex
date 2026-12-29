@@ -7,6 +7,7 @@
 
 namespace WPCortex\Abilities;
 
+use WPCortex\Plugin;
 use WPCortex\Search\SearchService;
 use WP_Error;
 
@@ -257,7 +258,7 @@ final class Abilities {
 	 * @return bool
 	 */
 	public function permission(): bool {
-		return current_user_can( 'manage_options' );
+		return Plugin::can_manage();
 	}
 
 	/**

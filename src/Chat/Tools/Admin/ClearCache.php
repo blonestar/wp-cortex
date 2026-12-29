@@ -8,6 +8,7 @@
 namespace WPCortex\Chat\Tools\Admin;
 
 use WPCortex\Chat\Tools\ToolContext;
+use WPCortex\Plugin;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -127,7 +128,7 @@ final class ClearCache extends AdminTool implements ConfirmableTool {
 			);
 		}
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Plugin::can_manage() ) {
 			return array(
 				'ok'    => false,
 				'error' => 'The current user cannot clear the site cache.',
@@ -170,7 +171,7 @@ final class ClearCache extends AdminTool implements ConfirmableTool {
 	 * @return array<string, mixed>|\WP_Error
 	 */
 	public function run_confirmed( array $input ) {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Plugin::can_manage() ) {
 			return new \WP_Error( 'wp_cortex_forbidden', __( 'You are not allowed to clear the site cache.', 'wp-cortex' ) );
 		}
 

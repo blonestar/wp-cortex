@@ -9,6 +9,7 @@ namespace WPCortex\Rest;
 
 use WPCortex\Integrations\Dispatcher;
 use WPCortex\Integrations\IntegrationRegistry;
+use WPCortex\Plugin;
 use WPCortex\Settings;
 use WP_Error;
 use WP_REST_Request;
@@ -59,7 +60,7 @@ final class IntegrationController {
 	 * @return bool|WP_Error
 	 */
 	public function permission() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Plugin::can_manage() ) {
 			return false;
 		}
 
