@@ -111,7 +111,12 @@ final class Indexer {
 
 		$sql = $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE $where AND ID > %d ORDER BY ID ASC LIMIT %d", $after_id, $limit ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
-		return array_map( 'intval', (array) $wpdb->get_col( $sql ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		$ids = $wpdb->get_col( $sql );
+		if ( $wpdb->last_error ) {
+			throw new \RuntimeException( 'Could not read eligible post IDs. Index cleanup was skipped.' );
+		}
+
+		return array_map( 'intval', (array) $ids ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 	}
 
 	/**
@@ -224,7 +229,12 @@ final class Indexer {
 	 * @return array<string, array{doc: Document, hash: string, chunks: array<int, array{heading: string, content: string, hash: string}>}> Writes by scope.
 	 */
 	private function prepare_post( int $post_id, ?string $run_id, bool $active, string $signature, array &$result ): array {
-		$post   = get_post( $post_id );
+		global $wpdb;
+
+		$post = get_post( $post_id );
+		if ( ! $post && $wpdb->last_error ) {
+			throw new \RuntimeException( 'Could not load the post.' );
+		}
 		$status = $post instanceof WP_Post ? self::effective_status( $post ) : '';
 
 		$admin_ok  = $post instanceof WP_Post

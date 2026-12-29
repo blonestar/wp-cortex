@@ -117,6 +117,10 @@ final class IndexRun {
 			try {
 				$ids = Indexer::next_ids( (int) $state['cursor'], max( 1, (int) Settings::get( 'batch_size' ) ) );
 
+				if ( ! $ids && $state['failed'] ) {
+					throw new \RuntimeException( 'Some posts failed. Stale cleanup was skipped. Fix the errors and run Sync again.' );
+				}
+
 				if ( ! $ids ) {
 					foreach ( Storage::SCOPES as $scope ) {
 						$state['removed'] += Database::get( $scope )->delete_stale( $state['id'] );

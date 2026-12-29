@@ -235,9 +235,7 @@ final class Database {
 			return false;
 		}
 
-		$this->pdo->beginTransaction();
-		$this->delete_rows( $existing['id'] );
-		$this->pdo->commit();
+		$this->delete_documents( array( $existing['id'] ) );
 
 		return true;
 	}
@@ -254,11 +252,7 @@ final class Database {
 		$ids = array_map( 'intval', $stmt->fetchAll( PDO::FETCH_COLUMN ) );
 
 		if ( $ids ) {
-			$this->pdo->beginTransaction();
-			foreach ( $ids as $id ) {
-				$this->delete_rows( $id );
-			}
-			$this->pdo->commit();
+			$this->delete_documents( $ids );
 		}
 
 		return count( $ids );
@@ -292,6 +286,25 @@ final class Database {
 			'last_update' => (string) $q( 'SELECT MAX(indexed_at) FROM documents' )->fetchColumn(),
 			'size'        => $size,
 		);
+	}
+
+	/**
+	 * Removes document IDs and their search entries atomically.
+	 */
+	private function delete_documents( array $ids ): void {
+		$this->pdo->beginTransaction();
+
+		try {
+			foreach ( $ids as $id ) {
+				$this->delete_rows( $id );
+			}
+			$this->pdo->commit();
+		} catch ( \Throwable $e ) {
+			if ( $this->pdo->inTransaction() ) {
+				$this->pdo->rollBack();
+			}
+			throw $e;
+		}
 	}
 
 	/**
