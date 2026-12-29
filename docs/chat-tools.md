@@ -5,7 +5,7 @@ The admin chat and the visitor chat answer by calling **tools** (functions the m
 | Chat | Built-in tools | Classes | Theme folder | Filter |
 |---|---|---|---|---|
 | Admin | the `wp-cortex/*` abilities, `open_post`, `open_admin_page`, `select_tab`, `reload_page`, `create_post`, the editor tools `edit_post`, `create_terms`, `edit_seo`, `edit_fields`, `get_editor_content`, `list_block_types`, `edit_content`, `save_post`, `publish_post`, `set_post_status`, `preview_post`, `clear_cache`, `propose_skill`, `use_skill` | `src/Chat/Tools/Admin/` | `wp-cortex/tools/admin/` | `wp_cortex_admin_chat_tools` |
-| Visitor | `search_site`, `get_page`, `go_to_page`, `save_contact_details`, `report_issue` | `src/Chat/Tools/Public/` | `wp-cortex/tools/public/` | `wp_cortex_public_chat_tools` |
+| Visitor | `search_site`, `get_page`, `go_to_page`, `save_contact_details`, `report_issue`, [eleven WooCommerce cart tools](#visitor-cart-cards), [five product tools](#product-page-tools) | `src/Chat/Tools/Public/` | `wp-cortex/tools/public/` | `wp_cortex_public_chat_tools` |
 
 A theme or a plugin can add tools, change parts of a built-in tool (for example its description or its system prompt lines) or remove a tool.
 
@@ -245,6 +245,48 @@ Settings > Admin chat > WordPress abilities lists every ability registered with 
 Abilities annotated as read-only (`meta.annotations.readonly = true`) run when the model calls them. **Every other ability may change the site and never runs on the model's call**: `AbilityTool` validates the input and the permissions, then adds an action card (transcript item `ability_action`, with the ability, its input and `status: pending`) and tells the model to ask the user. The card shows the ability and its arguments with **Run** and **Cancel** buttons (destructive abilities are marked). The ability runs only when the user clicks Run (`POST /wp-cortex/v1/chat/conversations/<id>/actions/<action>`, `ChatAgent::resolve_action()`), with the input stored with the card (never values sent by the browser), if the ability is still allowed, within an hour of the proposal and only once; the assistant then answers with the outcome.
 
 The visitor chat never gets abilities.
+
+## Visitor cart cards
+
+Enable WooCommerce, visitor chat and its **Assistant actions > WooCommerce cart** setting. Each operation is a public tool with the existing per-message limits. An old widget that omits the `cart` parameter receives no cart tools. A compatible widget initially sends an empty list.
+
+| Tool | Input and result |
+|---|---|
+| `get_cart` | Render the current shopper's items, choices, quantities and totals locally. |
+| `get_cart_totals` | Show the breakdown, including unavailable shipping when applicable. |
+| `add_to_cart` | A public product `post_id` seen in this turn and the positive integer `quantity` to add. For a supported current product, optional `choices` configure the page and omitting quantity uses the current form quantity. Otherwise require a plain product and explicit quantity. |
+| `update_cart_quantity` | An absolute positive integer `quantity` and an optional temporary `line` or choice label `option`. |
+| `remove_cart_item` | An optional temporary `line` or choice label `option`. A missing reference opens a local picker. |
+| `clear_cart` | Review all lines and explicitly confirm clearing the cart. |
+| `edit_cart_item` | New `choices`, optional original `option` or `line`, and either a new whole-line `quantity` or the `split_quantity` to move. Omitting both keeps the quantity. |
+| `apply_coupon` | No arguments. A local code input posts to `cart/apply-coupon`. |
+| `remove_coupon` | No arguments. Pick an applied coupon locally and confirm `cart/remove-coupon`. |
+| `get_shipping_methods` | No arguments. Show current rates including tax and the selected method per package. |
+| `select_shipping_method` | No arguments. Choose a live package rate locally and confirm `cart/select-shipping-rate`. |
+
+These five operations require `cart_version` 2 and their respective edit, coupon or shipping switch. Coupon attempts are limited to five per minute per loaded widget. The store's response supplies the discount, totals and any error. The browser keeps the code, error, destination and rate references out of chat history. A free pickup label can come from the indexed cart page when the package and rate match.
+
+An edit requires a matching public product with public ThemeComplete options, page navigation and a classic cart. The widget validates the signed same-origin link, product, hidden edit key, quantity and preselected values. It supports select and radio changes. It submits one native edit after confirmation and checks the resulting line, including options, subtotal and unrelated quantities. Unsupported forms require manual review. A split requires add and quantity tools. Combining with an existing configuration requires add and removal tools. Both flows first add the replacement units, then offer a separate confirmed reduction or removal. An unchanged cart after a failed second write can be reviewed and corrected. No automatic rollback or retry runs.
+
+With the same widget version, `go_to_page` accepts a `destination` of `cart` or `checkout` on explicit request. WooCommerce supplies page IDs. The public index supplies URLs. Both the checkout ID and the checkout destination yield a `checkout_review` card. The shopper confirms navigation after reviewing the current items, discount, shipping and taxes. There is no order or payment tool.
+
+The message endpoint only returns a proposal in `cart_action`. The widget maps temporary references to keys in memory. For updates and removals, a short option label from the request takes precedence over a line number. The browser checks visible choice labels and swatch codes. Only a unique match within a cart containing one product ID can open a confirmation directly. Mixed products, ambiguous labels and missing matches open the picker.
+
+For follow-ups on the same page the widget inserts a plain assistant status after the corresponding visitor message in the outgoing history. The status stays in memory and conveys no executable action, item details or credentials. It cannot authorize a change. A new turn, reset or navigation discards the card. Proposals expire after five minutes. The widget checks the cart again before submitting, verifies the resulting quantities, and reads back after an uncertain response without replaying a write. Concurrent external changes between the check and submission remain possible. A new turn uses current tool settings. Reload existing pages after disabling the feature to discard previously issued proposals.
+
+## Product page tools
+
+The widget advertises `product_form` version 1 alongside cart support. The current product must be in the public index. The server checks the current field policy for variations and ThemeComplete with each proposal. It sends only allowed operations to the browser. The model supplies requested labels, never form names, selectors, prices or submission values. Page reads and selections use the same transient card as cart tools. Only the browser sees the live list and the price. The shopper can choose manually if the model cannot express a selection.
+
+| Tool | Behavior |
+|---|---|
+| `get_product_options` | Display current selections and visible choices. Optional `group` filters by label. An asterisk marks a required group. |
+| `select_product_options` | Apply up to twelve `choices` in dependency order and optionally set `quantity`. Confirm page changes first if configured. |
+| `set_product_quantity` | Set a positive whole `quantity` within form limits. Leaves the cart alone. |
+| `get_product_price` | Display the current unit price, known surcharge, tax basis and subtotal before shipping. |
+| `check_availability` | Check the current selection and quantity against the product and form. |
+
+Native attributes resolve through WooCommerce. ThemeComplete forms use enabled select, radio and checkbox groups with supported fixed prices. For a checkbox group the labels specify the desired set. A configured add rechecks the form, store price and cart before a single Store API submission. ThemeComplete receives form-encoded fields from active controls. Variation forms use the resolved variation and its attributes. A changed or uncertain result requires review. Mixed variation and add-on forms, multiple active forms for the product, unsupported controls and missing totals require the native store.
 
 ## Rules for visitor tools
 

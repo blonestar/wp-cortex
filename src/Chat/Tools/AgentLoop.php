@@ -39,6 +39,7 @@ final class AgentLoop {
 	 * @param int           $max_iterations Maximum number of model calls, the last of which only answers.
 	 * @param callable|null $on_response    Optional; gets the function name and the response of
 	 *                                      an available tool and returns the response sent to the model.
+	 *                                      A null result ends a visitor turn with a browser card.
 	 * @return array{messages: Message[], text: string}|WP_Error All messages including the final model message, and its text.
 	 */
 	public static function run( array $messages, string $system, ToolRegistry $tools, string $chat, int $max_iterations, ?callable $on_response = null ) {
@@ -93,6 +94,9 @@ final class AgentLoop {
 					$payload = array( 'error' => 'Unknown function.' );
 				} elseif ( $on_response ) {
 					$payload = $on_response( $name, $payload );
+					if ( ToolContext::PUBLIC === $chat && null === $payload ) {
+						return array( 'messages' => $messages, 'text' => '' );
+					}
 				}
 
 				// One message per response: OpenAI-compatible providers map a message to a

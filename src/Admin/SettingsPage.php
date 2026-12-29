@@ -1304,6 +1304,22 @@ final class SettingsPage {
 		$this->checkbox( 'public_chat_contact', __( 'Collect contact details from visitors who want to be contacted', 'wp-cortex' ), (bool) Settings::get( 'public_chat_contact' ) );
 		$this->row_end( __( 'The assistant may offer to open a published page (for example the contact page) and opens it only after the visitor agrees. Contact details (name, email, phone, website URL(s), address, company and the request) are saved as soon as the visitor gives them, and the assistant repeats an email or phone number so the visitor can correct it; they require the conversation log.', 'wp-cortex' ) );
 
+		$this->row_start( __( 'WooCommerce cart', 'wp-cortex' ) );
+		$this->checkbox( 'public_chat_cart', __( 'Let visitors view and manage their cart in chat', 'wp-cortex' ), (bool) Settings::get( 'public_chat_cart' ) );
+		echo '<br />';
+		$this->checkbox( 'public_chat_edit', __( 'Allow changes to configured cart items from the open product page', 'wp-cortex' ), (bool) Settings::get( 'public_chat_edit' ) );
+		echo '<br />';
+		$this->checkbox( 'public_chat_coupons', __( 'Let visitors apply and remove coupons in the cart widget', 'wp-cortex' ), (bool) Settings::get( 'public_chat_coupons' ) );
+		echo '<br />';
+		$this->checkbox( 'public_chat_shipping', __( 'Show delivery options and let visitors choose a shipping method', 'wp-cortex' ), (bool) Settings::get( 'public_chat_shipping' ) );
+		$this->row_end( __( 'Enable cart assistance first. Editing requires product configuration and public ThemeComplete choices. Coupon tools require store coupons. Visitors confirm each change.', 'wp-cortex' ) );
+
+		$this->row_start( __( 'Product configuration', 'wp-cortex' ) );
+		$this->checkbox( 'public_chat_product', __( 'Let visitors configure the current product in chat', 'wp-cortex' ), (bool) Settings::get( 'public_chat_product' ) );
+		echo '<br />';
+		$this->checkbox( 'public_chat_product_confirm', __( 'Ask before changing product options or quantity on the page', 'wp-cortex' ), (bool) Settings::get( 'public_chat_product_confirm' ) );
+		$this->row_end( __( 'Requires cart assistance and a publicly indexed product. Enable variations or ThemeComplete options in the public field settings to use them. Adding to the cart always requires confirmation.', 'wp-cortex' ) );
+
 		$this->row_start( __( 'Issue reports', 'wp-cortex' ) );
 		$this->checkbox( 'public_chat_reports', __( 'Let visitors report problems on the site', 'wp-cortex' ), (bool) Settings::get( 'public_chat_reports' ) );
 		$this->row_end(
@@ -1654,6 +1670,22 @@ final class SettingsPage {
 			'clear_cache'                      => __( 'Clear cached data for one post or the entire site.', 'wp-cortex' ),
 			'propose_skill'                    => __( 'Suggest a procedure to save for future conversations.', 'wp-cortex' ),
 			'use_skill'                        => __( 'Load instructions from a saved skill for the current task.', 'wp-cortex' ),
+			'get_product_options'              => __( 'Show available choices and the current selection on the open product page.', 'wp-cortex' ),
+			'select_product_options'           => __( 'Select choices on the product page without adding to the cart.', 'wp-cortex' ),
+			'set_product_quantity'             => __( 'Set the quantity on the product page without changing the cart.', 'wp-cortex' ),
+			'get_product_price'                => __( 'Show the current configuration price before shipping.', 'wp-cortex' ),
+			'check_availability'               => __( 'Check availability of the current configuration on the product page.', 'wp-cortex' ),
+			'apply_coupon'                     => __( 'Enter a coupon directly in the browser.', 'wp-cortex' ),
+			'remove_coupon'                    => __( 'Choose a coupon to remove.', 'wp-cortex' ),
+			'get_shipping_methods'             => __( 'Show current shipping packages and rates.', 'wp-cortex' ),
+			'select_shipping_method'           => __( 'Choose a shipping rate for one package.', 'wp-cortex' ),
+			'edit_cart_item'                   => __( 'Review a configuration change or split one cart line.', 'wp-cortex' ),
+			'get_cart'                         => __( 'Show items, selected options and totals in the visitor’s browser.', 'wp-cortex' ),
+			'get_cart_totals'                  => __( 'Show the current cost breakdown, including tax and shipping.', 'wp-cortex' ),
+			'add_to_cart'                      => __( 'Offer to add a simple product or the configuration on the current page.', 'wp-cortex' ),
+			'update_cart_quantity'             => __( 'Ask the visitor to confirm a new quantity for one item.', 'wp-cortex' ),
+			'remove_cart_item'                 => __( 'Ask the visitor to confirm removal of one item.', 'wp-cortex' ),
+			'clear_cart'                       => __( 'Show the entire cart and ask before removing all items.', 'wp-cortex' ),
 			'search_site'                      => __( 'Search published content in the public index.', 'wp-cortex' ),
 			'get_page'                         => __( 'Read a published page from the public index.', 'wp-cortex' ),
 			'go_to_page'                       => __( 'Open a public page or author archive for the visitor.', 'wp-cortex' ),

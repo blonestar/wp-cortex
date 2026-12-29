@@ -174,3 +174,52 @@
 .wp-cortex-pchat-note { align-self: center; max-width: 100%; padding: 3px 12px; border: 1px solid var(--wp-cortex-border); border-radius: 12px; font-size: calc(var(--wp-cortex-font-size) - 2px); color: var(--wp-cortex-text-muted); overflow-wrap: anywhere; }
 .wp-cortex-pchat-note a { color: var(--wp-cortex-accent); font-weight: 600; text-decoration: none; }
 .wp-cortex-pchat-note a:hover { text-decoration: underline; }
+
+/* Live cart cards are never restored from the chat history. */
+#wp-cortex-public-chat-root .wp-cortex-pchat-cart {
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	padding: 14px;
+	border: 1px solid var(--wp-cortex-border);
+	border-radius: var(--wp-cortex-radius-sm);
+	background: var(--wp-cortex-surface);
+	color: var(--wp-cortex-text);
+	overflow-wrap: anywhere;
+}
+#wp-cortex-public-chat-root .wp-cortex-pchat-cart-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+}
+#wp-cortex-public-chat-root .wp-cortex-pchat-cart-code {
+	color: var(--wp-cortex-text);
+	background: var(--wp-cortex-surface);
+	border: 1px solid var(--wp-cortex-border);
+	border-radius: var(--wp-cortex-radius-sm);
+	font: inherit;
+	padding: 8px;
+	min-width: 0;
+}
+#wp-cortex-public-chat-root .wp-cortex-pchat-cart-button {
+	background: var(--wp-cortex-muted);
+	color: var(--wp-cortex-text);
+	border: 1px solid var(--wp-cortex-border);
+	border-radius: var(--wp-cortex-radius-sm);
+	cursor: pointer;
+	font: inherit;
+	text-transform: none;
+	white-space: normal;
+	height: auto;
+	min-height: 42px;
+	padding: 8px;
+}
+#wp-cortex-public-chat-root .wp-cortex-pchat-cart-button:last-child {
+	background: var(--wp-cortex-accent);
+	color: var(--wp-cortex-accent-text);
+}
+#wp-cortex-public-chat-root .wp-cortex-pchat-cart-button:focus-visible {
+	outline: 2px solid var(--wp-cortex-text);
+	outline-offset: 2px;
+}

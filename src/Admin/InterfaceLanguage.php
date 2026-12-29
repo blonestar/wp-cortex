@@ -77,7 +77,7 @@ final class InterfaceLanguage {
 	 * @return string|false
 	 */
 	public static function script_file( $file, string $handle, string $domain ) {
-		if ( 'wp-cortex' !== $domain || 'wp-cortex-public-chat' === $handle ) {
+		if ( 'wp-cortex' !== $domain || in_array( $handle, array( 'wp-cortex-public-chat', 'wp-cortex-cart' ), true ) ) {
 			return $file;
 		}
 

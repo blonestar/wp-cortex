@@ -42,19 +42,70 @@ final class PublicContext extends ToolContext {
 	private $current = false;
 
 	/**
+	 * One browser operation per turn, separate from the logged transcript.
+	 *
+	 * @var array|null
+	 */
+	private ?array $cart_action = null;
+
+	/**
+	 * Reserve the cart card for the first valid tool call.
+	 *
+	 * @param array $action Validated action and arguments.
+	 */
+	public function propose_cart_action( array $action ): bool {
+		if ( null !== $this->cart_action || null === $this->cart ) {
+			return false;
+		}
+
+		$this->cart_action = $action;
+		return true;
+	}
+
+	/**
+	 * Pending browser operation, if any.
+	 */
+	public function cart_action(): ?array {
+		return $this->cart_action;
+	}
+
+	/**
+	 * Numeric hints from the widget. Null for a client without cart support.
+	 */
+	public function cart(): ?array {
+		return $this->cart;
+	}
+
+	/**
 	 * Constructor.
 	 *
-	 * @param int    $chat_id    Stored conversation of this visitor, 0 when the log is off.
-	 * @param int    $post_id    Post the visitor is viewing according to the browser, 0 for none.
-	 * @param string $page_url   URL of the page the visitor is viewing, already sanitized.
-	 * @param string $image_name Image of this message stored with the conversation, "" for none.
+	 * @param int        $chat_id    Stored conversation of this visitor, 0 when the log is off.
+	 * @param int        $post_id    Post the visitor is viewing according to the browser, 0 for none.
+	 * @param string     $page_url   URL of the page the visitor is viewing, already sanitized.
+	 * @param string     $image_name Image of this message stored with the conversation, "" for none.
+	 * @param array|null $cart       Optional temporary cart references for follow-up messages.
+	 * @param bool       $product_form Product form support in this widget.
+	 * @param bool       $advanced_cart Support for advanced shopping cards.
 	 */
-	public function __construct( private int $chat_id, private int $post_id, private string $page_url, private string $image_name ) {
+	public function __construct( private int $chat_id, private int $post_id, private string $page_url, private string $image_name, private ?array $cart = null, private bool $product_form = false, private bool $advanced_cart = false ) {
 		$current = $this->current();
 
 		if ( $current ) {
 			$this->seen[ $current['id'] ] = $current;
 		}
+	}
+
+	/**
+	 * Whether this turn has a compatible form and a public product.
+	 */
+	public function has_product_form(): bool {
+		return $this->product_form && null !== $this->cart && Settings::get( 'public_chat_product' ) && Settings::get( 'public_chat_cart' )
+			&& function_exists( 'WC' );
+	}
+
+	/** Whether the client can handle edit, coupon, shipping and checkout cards. */
+	public function advanced_cart(): bool {
+		return $this->advanced_cart && null !== $this->cart;
 	}
 
 	public function scope(): string {
@@ -96,8 +147,9 @@ final class PublicContext extends ToolContext {
 	 */
 	public function current(): ?array {
 		if ( false === $this->current ) {
-			$doc           = $this->get_public_document( $this->post_id );
-			$this->current = null === $doc ? null : array(
+			$doc                = $this->get_public_document( $this->post_id );
+			$this->product_form = $this->product_form && 'product' === ( $doc['subtype'] ?? '' );
+			$this->current      = null === $doc ? null : array(
 				'id'      => $this->post_id,
 				'title'   => (string) $doc['title'],
 				'url'     => (string) $doc['url'],

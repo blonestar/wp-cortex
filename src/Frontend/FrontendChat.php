@@ -102,14 +102,33 @@ final class FrontendChat {
 		wp_enqueue_style( 'wp-cortex-public-chat', WP_CORTEX_URL . 'assets/css/public-chat.css', array(), Plugin::asset_version( 'assets/css/public-chat.css' ) );
 		wp_add_inline_style( 'wp-cortex-public-chat', '#wp-cortex-public-chat-root{' . ChatAppearance::declarations() . '}' );
 		wp_enqueue_script( 'wp-cortex-markdown', WP_CORTEX_URL . 'assets/js/chat-markdown.js', array(), Plugin::asset_version( 'assets/js/chat-markdown.js' ), true );
-		wp_enqueue_script( 'wp-cortex-public-chat', WP_CORTEX_URL . 'assets/js/public-chat.js', array( 'wp-i18n', 'wp-cortex-markdown' ), Plugin::asset_version( 'assets/js/public-chat.js' ), true );
-		wp_set_script_translations( 'wp-cortex-public-chat', 'wp-cortex' );
+		$deps = array( 'wp-i18n', 'wp-cortex-markdown' );
+		$cart = null;
+		if ( Settings::get( 'public_chat_cart' ) && function_exists( 'WC' ) ) {
+			$cart = array(
+				'api'         => rest_url( 'wc/store/v1/' ),
+				'fragments'   => \WC_AJAX::get_endpoint( 'get_refreshed_fragments' ),
+				'taxIncluded' => 'incl' === get_option( 'woocommerce_tax_display_shop' ),
+				'summary'     => Settings::tool_enabled( 'public', 'get_cart' ),
+			);
+			if ( Settings::get( 'public_chat_product' ) && is_singular( 'product' ) ) {
+				$cart['product'] = get_queried_object_id();
+				wp_enqueue_script( 'wp-cortex-product', WP_CORTEX_URL . 'assets/js/public-product.js', array( 'wp-i18n' ), Plugin::asset_version( 'assets/js/public-product.js' ), true );
+				$deps[] = 'wp-cortex-product';
+			}
+			wp_enqueue_script( 'wp-cortex-cart', WP_CORTEX_URL . 'assets/js/public-commerce.js', array( 'wp-i18n' ), Plugin::asset_version( 'assets/js/public-commerce.js' ), true );
+			wp_set_script_translations( 'wp-cortex-cart', 'wp-cortex', WP_CORTEX_DIR . 'languages' );
+			$deps[] = 'wp-cortex-cart';
+		}
+		wp_enqueue_script( 'wp-cortex-public-chat', WP_CORTEX_URL . 'assets/js/public-chat.js', $deps, Plugin::asset_version( 'assets/js/public-chat.js' ), true );
+		wp_set_script_translations( 'wp-cortex-public-chat', 'wp-cortex', WP_CORTEX_DIR . 'languages' );
 
 		// No nonce and no user data: the markup is the same for every visitor, so pages stay cacheable.
 		wp_add_inline_script(
 			'wp-cortex-public-chat',
 			'window.wpCortexPublicChat = ' . wp_json_encode(
 				array(
+					'cart'        => $cart,
 					'endpoint'    => rest_url( 'wp-cortex/v1/public-chat/message' ),
 					'presence'    => Settings::get( 'public_chat_log' ) ? rest_url( 'wp-cortex/v1/public-chat/presence' ) : '',
 					'postId'      => $this->current_post_id(),

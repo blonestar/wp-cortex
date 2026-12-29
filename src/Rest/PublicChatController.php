@@ -57,6 +57,21 @@ final class PublicChatController {
 				'callback'            => array( $this, 'message' ),
 				'permission_callback' => array( $this, 'permission' ),
 				'args'                => array(
+					'cart_version' => array( 'type' => 'integer', 'enum' => array( 2 ) ),
+					'product_form' => array( 'type' => 'integer', 'enum' => array( 1 ) ),
+					'cart'        => array(
+						'type'     => 'array',
+						'maxItems' => 12,
+						'items'    => array(
+							'type'                 => 'object',
+							'additionalProperties' => false,
+							'required'             => array( 'id', 'quantity' ),
+							'properties'           => array(
+								'id'       => array( 'type' => 'integer', 'minimum' => 1 ),
+								'quantity' => array( 'type' => 'integer', 'minimum' => 1 ),
+							),
+						),
+					),
 					'message'     => array(
 						'type'      => 'string',
 						'default'   => '',
@@ -212,7 +227,7 @@ final class PublicChatController {
 			}
 		}
 
-		$result = ( new PublicChatAgent() )->respond( $message, is_array( $history ) ? $history : array(), $post_id, $chat_id, $image, (string) $request->get_param( 'page_url' ), $stored );
+		$result = ( new PublicChatAgent() )->respond( $message, is_array( $history ) ? $history : array(), $post_id, $chat_id, $image, (string) $request->get_param( 'page_url' ), $stored, $request->get_param( 'cart' ), 1 === $request->get_param( 'product_form' ), 2 === $request->get_param( 'cart_version' ) );
 
 		if ( is_wp_error( $result ) ) {
 			return $result;

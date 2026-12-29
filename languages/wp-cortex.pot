@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Cortex 0.16.0\n"
+"Project-Id-Version: WP Cortex 0.17.0\n"
 "Report-Msgid-Bugs-To: https://github.com/blonestar/wp-cortex/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T14:59:06+00:00\n"
+"POT-Creation-Date: 2026-12-29T17:50:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-cortex\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: wp-cortex.php
 #: src/Abilities/Abilities.php:43
-#: src/Plugin.php:155
+#: src/Plugin.php:159
 msgid "WP Cortex"
 msgstr ""
 
@@ -117,7 +117,7 @@ msgstr ""
 #: src/Admin/Menu.php:83
 #: src/Admin/Menu.php:84
 #: src/Admin/SettingsPage.php:201
-#: src/Admin/SettingsPage.php:1675
+#: src/Admin/SettingsPage.php:1707
 #: assets/js/chat.js:1970
 msgid "Cortex"
 msgstr ""
@@ -143,7 +143,7 @@ msgstr ""
 #: src/Admin/DashboardWidget.php:94
 #: src/Admin/DashboardWidget.php:214
 #: src/Admin/Menu.php:116
-#: src/Admin/SettingsPage.php:1307
+#: src/Admin/SettingsPage.php:1323
 msgid "Issue reports"
 msgstr ""
 
@@ -155,6 +155,7 @@ msgstr ""
 
 #: src/Admin/DashboardWidget.php:121
 #: src/Admin/DashboardWidget.php:220
+#: assets/js/public-commerce.js:208
 msgid "Total"
 msgstr ""
 
@@ -234,13 +235,13 @@ msgid "Chat availability"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:306
-#: src/Admin/SettingsPage.php:1681
-#: src/Admin/SettingsPage.php:1776
+#: src/Admin/SettingsPage.php:1713
+#: src/Admin/SettingsPage.php:1808
 msgid "On"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:306
-#: src/Admin/SettingsPage.php:1452
+#: src/Admin/SettingsPage.php:1468
 msgid "Off"
 msgstr ""
 
@@ -386,7 +387,7 @@ msgid "Skipped"
 msgstr ""
 
 #: src/Admin/IndexStatus.php:115
-#: src/Admin/SettingsPage.php:1588
+#: src/Admin/SettingsPage.php:1604
 #: assets/js/indexing.js:151
 msgid "Failed"
 msgstr ""
@@ -428,6 +429,15 @@ msgstr ""
 #: src/Admin/SkillsPage.php:77
 #: assets/js/chat.js:1448
 #: assets/js/issue-reports.js:262
+#: assets/js/public-commerce.js:563
+#: assets/js/public-commerce.js:569
+#: assets/js/public-commerce.js:612
+#: assets/js/public-commerce.js:624
+#: assets/js/public-commerce.js:685
+#: assets/js/public-commerce.js:775
+#: assets/js/public-commerce.js:791
+#: assets/js/public-commerce.js:850
+#: assets/js/public-commerce.js:888
 msgid "Cancel"
 msgstr ""
 
@@ -562,7 +572,7 @@ msgid "Reported"
 msgstr ""
 
 #: src/Admin/IssueReportsPage.php:97
-#: src/Admin/SettingsPage.php:1472
+#: src/Admin/SettingsPage.php:1488
 #: src/Admin/SkillsPage.php:70
 #: src/Admin/SkillsPage.php:88
 #: src/Admin/VisitorChatsPage.php:92
@@ -687,7 +697,7 @@ msgstr ""
 #: src/Admin/LeadsPage.php:131
 #: src/Admin/Menu.php:106
 #: src/Admin/SettingsPage.php:115
-#: src/Admin/SettingsPage.php:1337
+#: src/Admin/SettingsPage.php:1353
 #: assets/js/leads.js:210
 #: assets/js/leads.js:283
 #: assets/js/leads.js:395
@@ -893,7 +903,7 @@ msgid "Visitors who leave an email address, phone number, postal address or webs
 msgstr ""
 
 #: src/Admin/SettingsPage.php:119
-#: src/Admin/SettingsPage.php:1346
+#: src/Admin/SettingsPage.php:1362
 msgid "Attribution"
 msgstr ""
 
@@ -1620,7 +1630,7 @@ msgid "We offer design, development and support. You can find the details on our
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1240
-#: assets/js/public-chat.js:185
+#: assets/js/public-chat.js:188
 msgid "Sources"
 msgstr ""
 
@@ -1682,7 +1692,7 @@ msgid "Keep conversations"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1292
-#: src/Admin/SettingsPage.php:1352
+#: src/Admin/SettingsPage.php:1368
 msgid "days"
 msgstr ""
 
@@ -1702,134 +1712,174 @@ msgstr ""
 msgid "The assistant may offer to open a published page (for example the contact page) and opens it only after the visitor agrees. Contact details (name, email, phone, website URL(s), address, company and the request) are saved as soon as the visitor gives them, and the assistant repeats an email or phone number so the visitor can correct it; they require the conversation log."
 msgstr ""
 
+#: src/Admin/SettingsPage.php:1307
+msgid "WooCommerce cart"
+msgstr ""
+
 #: src/Admin/SettingsPage.php:1308
+msgid "Let visitors view and manage their cart in chat"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1310
+msgid "Allow changes to configured cart items from the open product page"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1312
+msgid "Let visitors apply and remove coupons in the cart widget"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1314
+msgid "Show delivery options and let visitors choose a shipping method"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1315
+msgid "Enable cart assistance first. Editing requires product configuration and public ThemeComplete choices. Coupon tools require store coupons. Visitors confirm each change."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1317
+msgid "Product configuration"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1318
+msgid "Let visitors configure the current product in chat"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1320
+msgid "Ask before changing product options or quantity on the page"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1321
+msgid "Requires cart assistance and a publicly indexed product. Enable variations or ThemeComplete options in the public field settings to use them. Adding to the cart always requires confirmation."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1324
 msgid "Let visitors report problems on the site"
 msgstr ""
 
 #. translators: %s: name of the Issue reports screen.
-#: src/Admin/SettingsPage.php:1312
+#: src/Admin/SettingsPage.php:1328
 #, php-format
 msgid "When a visitor points out a problem (for example a typo, a broken image or link, or outdated information), the assistant reports it with the page it is about. Reports are listed under %s, also when the conversation log is off."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1313
+#: src/Admin/SettingsPage.php:1329
 msgid "Cortex > Issue reports"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1317
+#: src/Admin/SettingsPage.php:1333
 msgid "Email new reports to"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1322
+#: src/Admin/SettingsPage.php:1338
 #: src/Admin/VisitorChatsPage.php:140
 msgid "name@example.com, other@example.com"
 msgstr ""
 
 #. translators: %d: maximum number of addresses.
-#: src/Admin/SettingsPage.php:1327
+#: src/Admin/SettingsPage.php:1343
 #, php-format
 msgid "Optional. Up to %d addresses, separated by commas, notified of each new report through the site's mail setup. Leave empty to only list reports in the admin."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1338
+#: src/Admin/SettingsPage.php:1354
 msgid "Track visitors who leave contact details as leads"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1339
+#: src/Admin/SettingsPage.php:1355
 msgid "Adds the Cortex > Leads screen (key figures, leads over time, lead quality and the leads list with status tracking, AI rating and CSV export) and the Lead card to visitor conversations. When off, the Leads screen, the lead status, AI rating and attribution are gone and nothing is recorded about how visitors found the site; contact details are still stored with the conversation. Requires the conversation log."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1347
+#: src/Admin/SettingsPage.php:1363
 msgid "Record how visitors who chat arrived on the site"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1348
+#: src/Admin/SettingsPage.php:1364
 msgid "Stored with the conversation when the visitor writes in the chat: campaign parameters (utm_source, utm_medium, utm_campaign, utm_term, utm_content, utm_id), ad click IDs (gclid, gbraid, wbraid, msclkid, fbclid, li_fat_id, ttclid, twclid), the referring site, the landing page, the first and the latest visit, the pages viewed in the visit, the device type, browser language and, when the host or CDN reports it, the country. Query strings of URLs are never stored. Adds channels, sources, campaigns and landing pages to Cortex > Leads. Off by default: turn it on only if the site's privacy policy covers it. Requires leads and the conversation log."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1350
+#: src/Admin/SettingsPage.php:1366
 msgid "Remember the first visit"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1353
+#: src/Admin/SettingsPage.php:1369
 msgid "The first visit (first touch) is kept in the browser's local storage for this many days, so a visitor who comes back later is still credited to the campaign that brought them. 0 keeps it for the browser session only (no local storage)."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1355
+#: src/Admin/SettingsPage.php:1371
 msgid "Consent"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1359
+#: src/Admin/SettingsPage.php:1375
 msgid "Respect the consent manager; record when there is none"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1360
+#: src/Admin/SettingsPage.php:1376
 msgid "Record only with marketing consent from a consent manager"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1361
+#: src/Admin/SettingsPage.php:1377
 msgid "Always record (ignore consent)"
 msgstr ""
 
 #. translators: %s: consent manager name, for example Osano.
-#: src/Admin/SettingsPage.php:1369
+#: src/Admin/SettingsPage.php:1385
 #, php-format
 msgid "Consent manager found by the chat on the site in the latest conversation: %s."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1371
+#: src/Admin/SettingsPage.php:1387
 msgid "No conversation with attribution yet, so the consent manager on the site is not known."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1374
+#: src/Admin/SettingsPage.php:1390
 msgid "Osano, OneTrust, Cookiebot and banners that report through the WP Consent API plugin (for example Complianz or CookieYes) are recognized in the visitor's browser. With one of them, nothing is recorded, stored in the browser or sent until the visitor accepts marketing, recording starts when they accept on the page and everything stored in the browser is removed when they withdraw it. The chat works either way; conversations without consent appear under Unknown in Cortex > Leads. If the consent manager blocks scripts by category, classify the Cortex chat script as essential or functional, or the chat is blocked too."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1376
+#: src/Admin/SettingsPage.php:1392
 msgid "OneTrust marketing category"
 msgstr ""
 
 #. translators: %s: default OneTrust category ID.
-#: src/Admin/SettingsPage.php:1385
+#: src/Admin/SettingsPage.php:1401
 #, php-format
 msgid "Only with OneTrust: the ID of the cookie category that stands for marketing consent. %s (\"Targeting cookies\") by default; check the categories of the site's OneTrust script if they were changed."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1390
+#: src/Admin/SettingsPage.php:1406
 msgid "Extra parameters"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1395
+#: src/Admin/SettingsPage.php:1411
 msgid "ref, aff_id, promo"
 msgstr ""
 
 #. translators: %d: maximum number of parameters.
-#: src/Admin/SettingsPage.php:1400
+#: src/Admin/SettingsPage.php:1416
 #, php-format
 msgid "Optional. Up to %d more URL parameters to record, separated by commas, for example partner or affiliate codes."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1411
+#: src/Admin/SettingsPage.php:1427
 msgid "Leads are off, so no lead is sent. Turn them on under Leads."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1415
+#: src/Admin/SettingsPage.php:1431
 msgid "WP-Cron is disabled on this site (DISABLE_WP_CRON), so leads are sent when the server's cron job runs."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1428
+#: src/Admin/SettingsPage.php:1444
 msgid "Developers can add their own integration with a PHP file in the theme's wp-cortex/integrations/ folder or the wp_cortex_lead_integrations filter (see docs/integrations.md in the plugin)."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1454
+#: src/Admin/SettingsPage.php:1470
 msgid "Incomplete"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1456
+#: src/Admin/SettingsPage.php:1472
 msgid "Failing"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1458
+#: src/Admin/SettingsPage.php:1474
 #: src/Admin/SkillsPage.php:72
 #: assets/js/skills.js:98
 #: assets/js/visitor-chats.js:160
@@ -1837,319 +1887,383 @@ msgid "Active"
 msgstr ""
 
 #. translators: %s: integration name.
-#: src/Admin/SettingsPage.php:1478
+#: src/Admin/SettingsPage.php:1494
 #, php-format
 msgid "Send leads to %s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1482
+#: src/Admin/SettingsPage.php:1498
 #: src/Admin/VisitorChatsPage.php:154
 #: src/Frontend/ChatAppearance.php:40
 #: assets/js/chat.js:1996
-#: assets/js/public-chat.js:869
+#: assets/js/public-chat.js:890
 #: assets/js/visitor-chats.js:926
 msgid "Send"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1485
+#: src/Admin/SettingsPage.php:1501
 msgid "New leads"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1486
+#: src/Admin/SettingsPage.php:1502
 msgid "Changes to leads (contact details, status, AI rating)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1501
+#: src/Admin/SettingsPage.php:1517
 msgid "A change sends the whole lead again with the same ID, so the receiver can update its record instead of creating a new one."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1502
+#: src/Admin/SettingsPage.php:1518
 msgid "This integration cannot update a lead it has sent, so later changes are not sent."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1511
-#: src/Admin/SettingsPage.php:1571
+#: src/Admin/SettingsPage.php:1527
+#: src/Admin/SettingsPage.php:1587
 msgid "Test"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1512
+#: src/Admin/SettingsPage.php:1528
 msgid "Send test lead"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1513
+#: src/Admin/SettingsPage.php:1529
 msgid "Sends a made-up lead (marked \"test\": true) with the values above, saved or not."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1547
+#: src/Admin/SettingsPage.php:1563
 msgid "Saved; leave empty to keep it"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1561
+#: src/Admin/SettingsPage.php:1577
 msgid "Latest deliveries"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1564
+#: src/Admin/SettingsPage.php:1580
 msgid "Nothing sent yet."
 msgstr ""
 
 #. translators: %s: lead name.
-#: src/Admin/SettingsPage.php:1569
+#: src/Admin/SettingsPage.php:1585
 #: src/Integrations/LeadSummary.php:62
 msgid "New lead"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1570
+#: src/Admin/SettingsPage.php:1586
 msgid "Lead changed"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1575
+#: src/Admin/SettingsPage.php:1591
 msgid "Time (UTC)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1575
+#: src/Admin/SettingsPage.php:1591
 msgid "Integration"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1575
+#: src/Admin/SettingsPage.php:1591
 #: src/Admin/VisitorChatsPage.php:129
 #: assets/js/leads.js:625
 msgid "Lead"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1575
+#: src/Admin/SettingsPage.php:1591
 msgid "Event"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1575
+#: src/Admin/SettingsPage.php:1591
 msgid "Result"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1586
+#: src/Admin/SettingsPage.php:1602
 msgid "Sent"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1591
+#: src/Admin/SettingsPage.php:1607
 msgid "(will retry)"
 msgstr ""
 
 #. translators: %d: attempt number.
-#: src/Admin/SettingsPage.php:1597
+#: src/Admin/SettingsPage.php:1613
 #, php-format
 msgid "attempt %d"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1634
+#: src/Admin/SettingsPage.php:1650
 msgid "Search indexed posts and pages by keyword, meaning or field value."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1635
+#: src/Admin/SettingsPage.php:1651
 msgid "Find posts with matching titles, field values or content."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1636
+#: src/Admin/SettingsPage.php:1652
 msgid "Read the indexed details of one post by ID."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1637
+#: src/Admin/SettingsPage.php:1653
 msgid "List searchable fields and the number of documents containing each one."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1638
+#: src/Admin/SettingsPage.php:1654
 msgid "Open an indexed post in the editor or on the site."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1639
+#: src/Admin/SettingsPage.php:1655
 msgid "Go to a WordPress administration screen or a Cortex settings section."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1640
+#: src/Admin/SettingsPage.php:1656
 msgid "Switch to a tab or section on the current screen."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1641
+#: src/Admin/SettingsPage.php:1657
 msgid "Reload the current page if there are no unsaved changes."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1642
+#: src/Admin/SettingsPage.php:1658
 msgid "Start a new draft and open it in the editor."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1643
+#: src/Admin/SettingsPage.php:1659
 msgid "Change the title, author, featured image or other post settings in the editor."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1644
+#: src/Admin/SettingsPage.php:1660
 msgid "Create and assign new categories, tags or other terms."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1645
+#: src/Admin/SettingsPage.php:1661
 msgid "Change the SEO title, meta description or focus keyphrase."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1646
+#: src/Admin/SettingsPage.php:1662
 msgid "Change supported Advanced Custom Fields values on the open post."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1647
+#: src/Admin/SettingsPage.php:1663
 msgid "Read the current blocks, including unsaved edits."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1648
+#: src/Admin/SettingsPage.php:1664
 msgid "Show available blocks and patterns for the open post."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1649
+#: src/Admin/SettingsPage.php:1665
 msgid "Insert, edit, move or remove blocks in the open post."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1650
+#: src/Admin/SettingsPage.php:1666
 msgid "Save changes to the open post through the WordPress editor."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1651
+#: src/Admin/SettingsPage.php:1667
 msgid "Publish the open post now or schedule it for later."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1652
+#: src/Admin/SettingsPage.php:1668
 msgid "Save the open post as a draft or submit it for review."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1653
+#: src/Admin/SettingsPage.php:1669
 msgid "Prepare a preview link for the current editor content."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1654
+#: src/Admin/SettingsPage.php:1670
 msgid "Clear cached data for one post or the entire site."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1655
+#: src/Admin/SettingsPage.php:1671
 msgid "Suggest a procedure to save for future conversations."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1656
+#: src/Admin/SettingsPage.php:1672
 msgid "Load instructions from a saved skill for the current task."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1657
-msgid "Search published content in the public index."
+#: src/Admin/SettingsPage.php:1673
+msgid "Show available choices and the current selection on the open product page."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1658
-msgid "Read a published page from the public index."
+#: src/Admin/SettingsPage.php:1674
+msgid "Select choices on the product page without adding to the cart."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1659
-msgid "Open a public page or author archive for the visitor."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:1660
-msgid "Save contact details supplied by the visitor with the conversation."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:1661
-msgid "Record or update a problem reported by the visitor."
+#: src/Admin/SettingsPage.php:1675
+msgid "Set the quantity on the product page without changing the cart."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1676
-msgid "Theme"
+msgid "Show the current configuration price before shipping."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1677
-msgid "Plugin"
+msgid "Check availability of the current configuration on the product page."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1678
+msgid "Enter a coupon directly in the browser."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1679
+msgid "Choose a coupon to remove."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1680
+msgid "Show current shipping packages and rates."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1681
+msgid "Choose a shipping rate for one package."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1682
-msgid "Tool"
+msgid "Review a configuration change or split one cart line."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1683
+msgid "Show items, selected options and totals in the visitor’s browser."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1684
+msgid "Show the current cost breakdown, including tax and shipping."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1685
+msgid "Offer to add a simple product or the configuration on the current page."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1686
+msgid "Ask the visitor to confirm a new quantity for one item."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1687
+msgid "Ask the visitor to confirm removal of one item."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1688
+msgid "Show the entire cart and ask before removing all items."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1689
+msgid "Search published content in the public index."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1690
+msgid "Read a published page from the public index."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1691
+msgid "Open a public page or author archive for the visitor."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1692
+msgid "Save contact details supplied by the visitor with the conversation."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1693
+msgid "Record or update a problem reported by the visitor."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1708
+msgid "Theme"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1709
+msgid "Plugin"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1714
+msgid "Tool"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1715
 #: src/Admin/SkillsPage.php:85
 #: assets/js/leads.js:627
 msgid "Source"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1684
+#: src/Admin/SettingsPage.php:1716
 msgid "Kind"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1685
-#: src/Admin/SettingsPage.php:1780
+#: src/Admin/SettingsPage.php:1717
+#: src/Admin/SettingsPage.php:1812
 msgid "Limit per message"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1693
-#: src/Admin/SettingsPage.php:1777
+#: src/Admin/SettingsPage.php:1725
+#: src/Admin/SettingsPage.php:1809
 msgid "Ability"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1693
+#: src/Admin/SettingsPage.php:1725
 msgid "A WordPress ability: also available outside the chat, for example to MCP clients."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1694
+#: src/Admin/SettingsPage.php:1726
 msgid "Chat tool"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1694
+#: src/Admin/SettingsPage.php:1726
 msgid "Only works inside the chat panel."
 msgstr ""
 
 #. translators: %s: Theme or Plugin.
-#: src/Admin/SettingsPage.php:1716
+#: src/Admin/SettingsPage.php:1748
 #, php-format
 msgid "changed by: %s"
 msgstr ""
 
 #. translators: %s: theme folder.
-#: src/Admin/SettingsPage.php:1732
+#: src/Admin/SettingsPage.php:1764
 #, php-format
 msgid "A theme adds or changes tools with PHP files in %s; plugins use a filter. See docs/chat-tools.md in the plugin."
 msgstr ""
 
 #. translators: %s: tool function name.
-#: src/Admin/SettingsPage.php:1751
+#: src/Admin/SettingsPage.php:1783
 #, php-format
 msgid "Limit per message for %s"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1763
+#: src/Admin/SettingsPage.php:1795
 msgid "The WordPress Abilities API is not available on this site."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1768
+#: src/Admin/SettingsPage.php:1800
 msgid "No other plugin has registered abilities yet. The abilities of Cortex itself are listed under Admin chat > Tools & limits."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1778
+#: src/Admin/SettingsPage.php:1810
 msgid "Category"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1779
+#: src/Admin/SettingsPage.php:1811
 msgid "Effect"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1787
+#: src/Admin/SettingsPage.php:1819
 msgid "Read-only"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1789
+#: src/Admin/SettingsPage.php:1821
 #: assets/js/chat.js:1430
 msgid "Destructive"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1791
+#: src/Admin/SettingsPage.php:1823
 msgid "Changes the site"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1810
+#: src/Admin/SettingsPage.php:1842
 msgid "The name is too long to be offered to AI models."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1842
+#: src/Admin/SettingsPage.php:1874
 msgid "Reasoning"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:1849
+#: src/Admin/SettingsPage.php:1881
 msgid "Model default"
 msgstr ""
 
@@ -2283,7 +2397,7 @@ msgstr ""
 
 #: src/Admin/VisitorChatsPage.php:150
 #: assets/js/chat.js:1995
-#: assets/js/public-chat.js:868
+#: assets/js/public-chat.js:889
 msgid "Message"
 msgstr ""
 
@@ -2324,8 +2438,8 @@ msgid "Delete conversation"
 msgstr ""
 
 #: src/Chat/ChatAgent.php:145
-#: src/Chat/PublicChatAgent.php:78
-#: src/Rest/PublicChatController.php:157
+#: src/Chat/PublicChatAgent.php:97
+#: src/Rest/PublicChatController.php:172
 msgid "The message is empty."
 msgstr ""
 
@@ -2370,7 +2484,7 @@ msgid "Could not save the conversation. Reload it and check the action status be
 msgstr ""
 
 #: src/Chat/ChatAgent.php:398
-#: src/Chat/PublicChatAgent.php:122
+#: src/Chat/PublicChatAgent.php:172
 msgid "I could not produce an answer. Please try rephrasing your question."
 msgstr ""
 
@@ -2493,7 +2607,7 @@ msgstr ""
 msgid "The selected AI provider or model does not support text generation with tool calls. Check the Chat settings under Cortex > Settings."
 msgstr ""
 
-#: src/Chat/PublicChatAgent.php:99
+#: src/Chat/PublicChatAgent.php:137
 msgid "Sorry, the assistant is not available right now. Please try again later."
 msgstr ""
 
@@ -3061,16 +3175,65 @@ msgstr ""
 msgid "Unknown skill. Use one of the listed skill names."
 msgstr ""
 
-#: src/Chat/Tools/AgentLoop.php:70
+#: src/Chat/Tools/AgentLoop.php:71
 msgid "I ran out of steps before I could finish this request. Ask me to continue, or split the request into smaller parts."
 msgstr ""
 
-#: src/Chat/Tools/AgentLoop.php:105
+#: src/Chat/Tools/AgentLoop.php:109
 msgid "The assistant needed too many steps to answer. Please try a more specific question."
+msgstr ""
+
+#: src/Chat/Tools/Public/AddToCart.php:24
+#: assets/js/public-commerce.js:340
+msgid "Add to cart"
+msgstr ""
+
+#: src/Chat/Tools/Public/ApplyCoupon.php:30
+#: assets/js/public-commerce.js:330
+msgid "Apply coupon"
+msgstr ""
+
+#: src/Chat/Tools/Public/CartTool.php:27
+msgid "Requires Visitor chat > Assistant actions > WooCommerce cart."
+msgstr ""
+
+#: src/Chat/Tools/Public/CheckAvailability.php:24
+msgid "Check availability"
+msgstr ""
+
+#: src/Chat/Tools/Public/ClearCart.php:24
+#: assets/js/public-commerce.js:343
+msgid "Empty cart"
+msgstr ""
+
+#: src/Chat/Tools/Public/EditCartItem.php:35
+#: assets/js/public-commerce.js:329
+msgid "Edit cart item"
+msgstr ""
+
+#: src/Chat/Tools/Public/GetCart.php:24
+#: assets/js/public-commerce.js:395
+msgid "View cart"
+msgstr ""
+
+#: src/Chat/Tools/Public/GetCartTotals.php:24
+msgid "View cart totals"
 msgstr ""
 
 #: src/Chat/Tools/Public/GetPage.php:25
 msgid "Read a page"
+msgstr ""
+
+#: src/Chat/Tools/Public/GetProductOptions.php:24
+msgid "View product options"
+msgstr ""
+
+#: src/Chat/Tools/Public/GetProductPrice.php:24
+msgid "View product price"
+msgstr ""
+
+#: src/Chat/Tools/Public/GetShippingMethods.php:30
+msgid "View shipping methods"
 msgstr ""
 
 #: src/Chat/Tools/Public/GoToPage.php:27
@@ -3082,9 +3245,23 @@ msgid "Needs Visitor chat > Assistant actions > Take visitors to a page."
 msgstr ""
 
 #. translators: %s: author name.
-#: src/Chat/Tools/Public/GoToPage.php:159
+#: src/Chat/Tools/Public/GoToPage.php:180
 #, php-format
 msgid "Author: %s"
+msgstr ""
+
+#: src/Chat/Tools/Public/ProductTool.php:28
+msgid "Requires product configuration on a public product page."
+msgstr ""
+
+#: src/Chat/Tools/Public/RemoveCartItem.php:24
+#: assets/js/public-commerce.js:342
+msgid "Remove cart item"
+msgstr ""
+
+#: src/Chat/Tools/Public/RemoveCoupon.php:30
+#: assets/js/public-commerce.js:331
+msgid "Remove coupon"
 msgstr ""
 
 #: src/Chat/Tools/Public/ReportIssue.php:45
@@ -3121,6 +3298,25 @@ msgstr ""
 
 #: src/Chat/Tools/Public/SearchSite.php:27
 msgid "Search the site"
+msgstr ""
+
+#: src/Chat/Tools/Public/SelectProductOptions.php:24
+#: assets/js/public-commerce.js:336
+msgid "Select product options"
+msgstr ""
+
+#: src/Chat/Tools/Public/SelectShippingMethod.php:38
+msgid "Choose shipping method"
+msgstr ""
+
+#: src/Chat/Tools/Public/SetProductQuantity.php:24
+#: assets/js/public-commerce.js:337
+msgid "Set product quantity"
+msgstr ""
+
+#: src/Chat/Tools/Public/UpdateCartQuantity.php:24
+#: assets/js/public-commerce.js:341
+msgid "Change cart quantity"
 msgstr ""
 
 #. translators: %s: email address.
@@ -3359,13 +3555,13 @@ msgid "The AI model returned an empty summary."
 msgstr ""
 
 #: src/Chat/VisitorImages.php:81
-#: assets/js/public-chat.js:327
+#: assets/js/public-chat.js:330
 msgid "The image could not be read. Please use a PNG, JPEG, WebP or GIF image."
 msgstr ""
 
 #: src/Chat/VisitorImages.php:105
-#: assets/js/public-chat.js:306
-#: assets/js/public-chat.js:320
+#: assets/js/public-chat.js:309
+#: assets/js/public-chat.js:323
 msgid "The image is too large. Please send a smaller image."
 msgstr ""
 
@@ -3378,7 +3574,7 @@ msgid "Hi! Ask me anything about this website."
 msgstr ""
 
 #: src/Frontend/ChatAppearance.php:39
-#: assets/js/public-chat.js:867
+#: assets/js/public-chat.js:888
 msgid "Type your question…"
 msgstr ""
 
@@ -4041,40 +4237,44 @@ msgid "This site offers a chat assistant that answers questions using an AI serv
 msgstr ""
 
 #: src/Plugin.php:127
-msgid "If you report a problem with the site in the chat (for example a typo or a broken image), the report is stored on this site with the address of the page it is about, so that the site team can fix it."
+msgid "Cart actions use your WooCommerce session and require confirmation before changes. During cart assistance, your next message may include public product names, quantities and temporary item numbers for the AI service. Cart session credentials and addresses are never included in this summary. When product configuration is enabled, the browser matches requested choices on the open page. Live form values stay in the browser. The coupon box sends codes directly to the store. Shipping rates and edit links are handled in the browser. Anything typed into the chat itself is part of your message."
 msgstr ""
 
 #: src/Plugin.php:131
-msgid "You can attach images to your chat messages, for example screenshots. They are sent to the AI service together with your message; if conversations are stored, they are stored with the conversation and deleted with it. Avoid sending images that show personal data you do not want to share."
+msgid "If you report a problem with the site in the chat (for example a typo or a broken image), the report is stored on this site with the address of the page it is about, so that the site team can fix it."
 msgstr ""
 
 #: src/Plugin.php:135
+msgid "You can attach images to your chat messages, for example screenshots. They are sent to the AI service together with your message; if conversations are stored, they are stored with the conversation and deleted with it. Avoid sending images that show personal data you do not want to share."
+msgstr ""
+
+#: src/Plugin.php:139
 msgid "Chat conversations are stored on this site so that the site team can read them. If you choose to leave contact details in the chat (such as your name, email address, phone number, address or website URL(s)), they are stored with the conversation and used only to get back to you. No cookie is stored."
 msgstr ""
 
-#: src/Plugin.php:138
+#: src/Plugin.php:142
 msgid "Your IP address is stored with the conversation to protect the chat from abuse and to help the site team handle your request."
 msgstr ""
 
-#: src/Plugin.php:142
+#: src/Plugin.php:146
 msgid "If you leave contact details in the chat, they are passed on, with what you asked for and how you found the site, to the tools the site team uses to handle inquiries (for example its customer relationship management system)."
 msgstr ""
 
-#: src/Plugin.php:146
+#: src/Plugin.php:150
 msgid "If you accept marketing cookies (or the site asks for no consent), when you write in the chat the site also stores how you found it, to learn which of its marketing brings inquiries: the campaign parameters and ad click identifiers of the link you followed (such as utm_source or gclid), the website you came from, the page you arrived on, the pages you viewed during your visit, the number of visits, your device type, browser and language and, if the hosting provider reports it, your country."
 msgstr ""
 
 #. translators: %d: number of days.
-#: src/Plugin.php:150
+#: src/Plugin.php:154
 #, php-format
 msgid "To credit a later visit to the campaign that first brought you, your browser's local storage keeps your first visit (its date, the page you arrived on, the website you came from and the campaign parameters) and the number of visits for %d days. This data stays in your browser and is only sent to the site if you write in the chat. If you decline or withdraw marketing consent, nothing is recorded and this data is removed from your browser; the chat still works."
 msgstr ""
 
-#: src/Plugin.php:175
+#: src/Plugin.php:179
 msgid "WP Cortex paused automatic indexing because it could not verify private, writable storage. Check storage again or run Sync manually after verifying the directory."
 msgstr ""
 
-#: src/Plugin.php:177
+#: src/Plugin.php:181
 msgid "Check storage"
 msgstr ""
 
@@ -4107,23 +4307,23 @@ msgstr ""
 msgid "Could not save the lead rating. Bulk rating stopped."
 msgstr ""
 
-#: src/Rest/PublicChatController.php:138
+#: src/Rest/PublicChatController.php:153
 msgid "The chat is not available."
 msgstr ""
 
-#: src/Rest/PublicChatController.php:161
+#: src/Rest/PublicChatController.php:176
 msgid "Images are not accepted in this chat."
 msgstr ""
 
-#: src/Rest/PublicChatController.php:165
+#: src/Rest/PublicChatController.php:180
 msgid "You have sent too many messages. Please try again later."
 msgstr ""
 
-#: src/Rest/PublicChatController.php:169
+#: src/Rest/PublicChatController.php:184
 msgid "You have sent too many images. Please try again later or describe the problem in words."
 msgstr ""
 
-#: src/Rest/PublicChatController.php:211
+#: src/Rest/PublicChatController.php:226
 msgid "Could not save the message. Please try again."
 msgstr ""
 
@@ -4411,13 +4611,13 @@ msgid "Ask me about your site content, for example: find posts about a topic wit
 msgstr ""
 
 #: assets/js/chat.js:1545
-#: assets/js/public-chat.js:259
+#: assets/js/public-chat.js:262
 msgid "Thinking…"
 msgstr ""
 
 #: assets/js/chat.js:1563
 #: assets/js/chat.js:1973
-#: assets/js/public-chat.js:857
+#: assets/js/public-chat.js:878
 msgid "New conversation"
 msgstr ""
 
@@ -4482,7 +4682,7 @@ msgid "New chat"
 msgstr ""
 
 #: assets/js/chat.js:1986
-#: assets/js/public-chat.js:858
+#: assets/js/public-chat.js:879
 msgid "Close"
 msgstr ""
 
@@ -4916,47 +5116,301 @@ msgstr ""
 msgid "All channels"
 msgstr ""
 
-#: assets/js/public-chat.js:162
+#: assets/js/public-chat.js:165
 msgid "Attached image"
 msgstr ""
 
-#: assets/js/public-chat.js:165
+#: assets/js/public-chat.js:168
 msgid "Image"
 msgstr ""
 
-#: assets/js/public-chat.js:222
+#: assets/js/public-chat.js:225
 #: assets/js/visitor-chats.js:544
 msgid "Page reloaded"
 msgstr ""
 
-#: assets/js/public-chat.js:302
+#: assets/js/public-chat.js:305
 msgid "Please use a PNG, JPEG, WebP or GIF image."
 msgstr ""
 
-#: assets/js/public-chat.js:347
+#: assets/js/public-chat.js:350
 msgid "Image to send"
 msgstr ""
 
-#: assets/js/public-chat.js:351
-#: assets/js/public-chat.js:352
+#: assets/js/public-chat.js:354
+#: assets/js/public-chat.js:355
 msgid "Remove image"
 msgstr ""
 
-#: assets/js/public-chat.js:401
+#: assets/js/public-chat.js:404
 msgid "Attach an image"
 msgstr ""
 
-#: assets/js/public-chat.js:402
+#: assets/js/public-chat.js:405
 msgid "Attach an image (you can also paste a screenshot)"
 msgstr ""
 
-#: assets/js/public-chat.js:722
+#: assets/js/public-chat.js:740
 msgid "Sorry, something went wrong. Please try again."
 msgstr ""
 
-#: assets/js/public-chat.js:836
-#: assets/js/public-chat.js:853
+#: assets/js/public-chat.js:857
+#: assets/js/public-chat.js:874
 msgid "Chat"
+msgstr ""
+
+#: assets/js/public-commerce.js:197
+msgid "Items before tax"
+msgstr ""
+
+#: assets/js/public-commerce.js:199
+msgid "Discount"
+msgstr ""
+
+#: assets/js/public-commerce.js:202
+msgid "Fees"
+msgstr ""
+
+#: assets/js/public-commerce.js:205
+msgid "Shipping before tax"
+msgstr ""
+
+#: assets/js/public-commerce.js:205
+msgid "Not calculated"
+msgstr ""
+
+#: assets/js/public-commerce.js:207
+msgid "Tax"
+msgstr ""
+
+#: assets/js/public-commerce.js:208
+msgid "Estimated total"
+msgstr ""
+
+#: assets/js/public-commerce.js:332
+msgid "Shipping methods"
+msgstr ""
+
+#: assets/js/public-commerce.js:333
+msgid "Select shipping method"
+msgstr ""
+
+#: assets/js/public-commerce.js:334
+msgid "Continue to checkout"
+msgstr ""
+
+#: assets/js/public-commerce.js:335
+msgid "Product options"
+msgstr ""
+
+#: assets/js/public-commerce.js:338
+msgid "Product price"
+msgstr ""
+
+#: assets/js/public-commerce.js:339
+msgid "Availability"
+msgstr ""
+
+#: assets/js/public-commerce.js:344
+msgid "Your cart"
+msgstr ""
+
+#: assets/js/public-commerce.js:345
+msgid "Cart totals"
+msgstr ""
+
+#: assets/js/public-commerce.js:422
+msgid "The cart or price changed. Please review your cart and ask again."
+msgstr ""
+
+#: assets/js/public-commerce.js:423
+msgid "Please use the store controls for this item or quantity."
+msgstr ""
+
+#: assets/js/public-commerce.js:430
+#: assets/js/public-commerce.js:799
+msgid "Checking your cart…"
+msgstr ""
+
+#: assets/js/public-commerce.js:456
+msgid "Opening checkout."
+msgstr ""
+
+#: assets/js/public-commerce.js:503
+msgid "The store declined this coupon request."
+msgstr ""
+
+#: assets/js/public-commerce.js:508
+msgid "Cart updated."
+msgstr ""
+
+#: assets/js/public-commerce.js:508
+msgid "The requested change could not be verified. Check your cart before trying again."
+msgstr ""
+
+#: assets/js/public-commerce.js:511
+#: assets/js/public-commerce.js:605
+msgid "Selected"
+msgstr ""
+
+#: assets/js/public-commerce.js:515
+msgid "Open the cart to see the latest changes."
+msgstr ""
+
+#: assets/js/public-commerce.js:519
+msgid "The result is uncertain. Check your cart before trying again."
+msgstr ""
+
+#: assets/js/public-commerce.js:532
+msgid "Coupon code"
+msgstr ""
+
+#: assets/js/public-commerce.js:542
+msgid "This coupon is already applied."
+msgstr ""
+
+#: assets/js/public-commerce.js:547
+msgid "Please wait a minute before trying another code."
+msgstr ""
+
+#: assets/js/public-commerce.js:554
+msgid "No coupons are applied."
+msgstr ""
+
+#: assets/js/public-commerce.js:585
+msgid "No shipping required."
+msgstr ""
+
+#: assets/js/public-commerce.js:587
+msgid "Complete your address in the store to check shipping."
+msgstr ""
+
+#: assets/js/public-commerce.js:590
+msgid "Shipping"
+msgstr ""
+
+#: assets/js/public-commerce.js:593
+msgid "No rates available. Check your address in the store."
+msgstr ""
+
+#: assets/js/public-commerce.js:603
+msgid "including tax"
+msgstr ""
+
+#: assets/js/public-commerce.js:643
+msgid "New items added. The original quantity has not been reduced."
+msgstr ""
+
+#: assets/js/public-commerce.js:649
+msgid "Keep both"
+msgstr ""
+
+#: assets/js/public-commerce.js:650
+msgid "Reduce original quantity"
+msgstr ""
+
+#: assets/js/public-commerce.js:656
+msgid "New items kept. The original quantity was not reduced."
+msgstr ""
+
+#: assets/js/public-commerce.js:659
+msgid "Canceled. Your cart was not changed."
+msgstr ""
+
+#: assets/js/public-commerce.js:672
+msgid "New quantity"
+msgstr ""
+
+#: assets/js/public-commerce.js:676
+#: assets/js/public-commerce.js:773
+msgid "Shop price including tax, before shipping."
+msgstr ""
+
+#: assets/js/public-commerce.js:676
+#: assets/js/public-commerce.js:773
+msgid "Shop price before tax and shipping."
+msgstr ""
+
+#: assets/js/public-commerce.js:679
+msgid "Quantity in cart"
+msgstr ""
+
+#: assets/js/public-commerce.js:700
+msgid "Checking the product…"
+msgstr ""
+
+#: assets/js/public-commerce.js:726
+msgid "Select the required options on the page."
+msgstr ""
+
+#: assets/js/public-commerce.js:727
+msgid "Unavailable for this selection or quantity."
+msgstr ""
+
+#: assets/js/public-commerce.js:750
+msgid "Original item"
+msgstr ""
+
+#: assets/js/public-commerce.js:755
+msgid "Remove the original item only after a second confirmation."
+msgstr ""
+
+#: assets/js/public-commerce.js:757
+msgid "Keep on original line after a second confirmation"
+msgstr ""
+
+#: assets/js/public-commerce.js:766
+msgid "Available for this quantity"
+msgstr ""
+
+#: assets/js/public-commerce.js:768
+msgid "Base price"
+msgstr ""
+
+#: assets/js/public-commerce.js:769
+msgid "Extra per unit"
+msgstr ""
+
+#: assets/js/public-commerce.js:771
+msgid "Unit price"
+msgstr ""
+
+#: assets/js/public-commerce.js:772
+msgid "Subtotal"
+msgstr ""
+
+#: assets/js/public-commerce.js:776
+msgid "Add new items first"
+msgstr ""
+
+#: assets/js/public-commerce.js:781
+msgid "Check your choices and quantity on the product page. Use the store controls if a choice is missing or ambiguous."
+msgstr ""
+
+#: assets/js/public-commerce.js:789
+msgid "Review product changes"
+msgstr ""
+
+#: assets/js/public-commerce.js:792
+msgid "Apply on page"
+msgstr ""
+
+#: assets/js/public-commerce.js:807
+#: assets/js/public-commerce.js:812
+#: assets/js/public-commerce.js:866
+msgid "Your cart is empty."
+msgstr ""
+
+#: assets/js/public-commerce.js:832
+msgid "Choose the original item to configure on this page."
+msgstr ""
+
+#: assets/js/public-commerce.js:884
+msgid "Choose an item to review the change."
+msgstr ""
+
+#: assets/js/public-commerce.js:892
+msgid "Cart unavailable. Please use the store cart."
 msgstr ""
 
 #: assets/js/settings.js:96
