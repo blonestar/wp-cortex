@@ -1,5 +1,5 @@
 /**
- * Settings > Skills tab: lists, adds, edits, toggles and deletes chat skills.
+ * Settings > Admin chat > Saved skills section: lists, adds, edits, toggles and deletes chat skills.
  */
 ( function () {
 	'use strict';

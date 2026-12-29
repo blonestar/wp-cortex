@@ -11,7 +11,9 @@ use PDO;
 use WPCortex\Embeddings\EmbeddingProvider;
 use WPCortex\Embeddings\OpenAIEmbeddings;
 use WPCortex\Embeddings\VectorCodec;
+use WPCortex\Indexing\Indexer;
 use WPCortex\Settings;
+use WPCortex\Storage\Storage;
 use WPCortex\Storage\Database;
 
 defined( 'ABSPATH' ) || exit;
@@ -33,6 +35,9 @@ final class SearchService {
 
 	private const MAX_TERMS = 32;
 
+	/** Query vectors reused within one search service (one chat turn). */
+	private array $queries = array();
+
 	/**
 	 * Constructor.
 	 *
@@ -50,11 +55,24 @@ final class SearchService {
 		$provider = null;
 
 		if ( Settings::get( 'embeddings_enabled' ) ) {
-			$openai   = new OpenAIEmbeddings();
+			$openai   = new OpenAIEmbeddings( true );
 			$provider = $openai->is_configured() ? $openai : null;
 		}
 
 		return new self( Database::get( $scope ), $provider );
+	}
+
+	/**
+	 * WordPress can veto stale public results. Content still comes only from SQLite.
+	 */
+	private function visible( array $row ): bool {
+		if ( Storage::SCOPE_PUBLIC !== $this->db->scope() ) {
+			return true;
+		}
+
+		$post = get_post( (int) $row['object_id'] );
+
+		return $post instanceof \WP_Post && $row['subtype'] === $post->post_type && Indexer::public_eligible( $post );
 	}
 
 	/**
@@ -112,7 +130,7 @@ final class SearchService {
 		$stmt->execute( array( $post_id ) );
 		$doc = $stmt->fetch();
 
-		if ( ! $doc ) {
+		if ( ! $doc || ! $this->visible( $doc ) ) {
 			return null;
 		}
 
@@ -152,6 +170,26 @@ final class SearchService {
 		}
 
 		$where = $this->build_where( array_intersect_key( $args, array_flip( array( 'post_types', 'statuses' ) ) ) + array( 'author' => $author ) );
+
+		if ( Storage::SCOPE_PUBLIC === $this->db->scope() ) {
+			$stmt = $this->db->pdo()->prepare( 'SELECT d.object_id, d.subtype, d.author_id, d.author_name FROM documents d WHERE d.author_id > 0' . $where['sql'] );
+			$stmt->execute( $where['params'] );
+			$authors = array();
+			while ( $row = $stmt->fetch() ) {
+				if ( ! $this->visible( $row ) ) {
+					continue;
+				}
+				$id = (int) $row['author_id'];
+				$authors[ $id ] ??= array(
+					'id'    => $id,
+					'name'  => (string) $row['author_name'],
+					'count' => 0,
+				);
+				++$authors[ $id ]['count'];
+			}
+
+			return wp_list_sort( array_values( $authors ), 'count', 'DESC' );
+		}
 
 		$stmt = $this->db->pdo()->prepare( 'SELECT d.author_id, d.author_name, COUNT(*) AS total FROM documents d WHERE d.author_id > 0' . $where['sql'] . ' GROUP BY d.author_id, d.author_name ORDER BY total DESC' );
 		$stmt->execute( $where['params'] );
@@ -324,12 +362,18 @@ final class SearchService {
 	 * @return array<int, array<string, mixed>>
 	 */
 	private function structured( array $where, int $limit ): array {
-		$stmt = $this->db->pdo()->prepare( 'SELECT d.* FROM documents d WHERE 1 = 1' . $where['sql'] . ' ORDER BY d.modified_at DESC, d.id DESC LIMIT ' . (int) $limit );
+		$stmt = $this->db->pdo()->prepare( 'SELECT d.* FROM documents d WHERE 1 = 1' . $where['sql'] . ' ORDER BY d.modified_at DESC, d.id DESC' );
 		$stmt->execute( $where['params'] );
 
 		$results = array();
-		foreach ( $stmt->fetchAll() as $row ) {
+		while ( $row = $stmt->fetch() ) {
+			if ( ! $this->visible( $row ) ) {
+				continue;
+			}
 			$results[] = $this->result( $row, 0.0, '', $this->excerpt( (string) $row['excerpt'], array() ) );
+			if ( count( $results ) >= $limit ) {
+				break;
+			}
 		}
 
 		return $results;
@@ -350,7 +394,7 @@ final class SearchService {
 			JOIN chunks c ON c.id = chunks_fts.rowid
 			JOIN documents d ON d.id = c.document_id
 			WHERE chunks_fts MATCH ?" . $where['sql'] . '
-			ORDER BY bm25 LIMIT ' . (int) $pool;
+			ORDER BY bm25';
 		$stmt   = $this->db->pdo()->prepare( $sql );
 
 		foreach ( array( ' AND ', ' OR ' ) as $i => $glue ) {
@@ -359,7 +403,13 @@ final class SearchService {
 			}
 
 			$stmt->execute( array_merge( array( implode( $glue, $quoted ) ), $where['params'] ) );
-			$rows = $stmt->fetchAll();
+			$rows = array();
+			while ( $row = $stmt->fetch() ) {
+				$rows[ $row['document_id'] ] ??= $row;
+				if ( count( $rows ) >= $pool ) {
+					break;
+				}
+			}
 
 			if ( $rows ) {
 				return array_map(
@@ -370,7 +420,7 @@ final class SearchService {
 						'snippet'     => trim( (string) $r['snippet'] ),
 						'bm25'        => (float) $r['bm25'],
 					),
-					$rows
+					array_values( $rows )
 				);
 			}
 		}
@@ -402,7 +452,7 @@ final class SearchService {
 		$stmt->bindColumn( 2, $document_id, PDO::PARAM_INT );
 		$stmt->bindColumn( 3, $blob, PDO::PARAM_LOB );
 
-		$top = array(); // chunk_id => array( score, document_id ).
+		$top = array(); // Best score and chunk ID per document.
 		while ( $stmt->fetch( PDO::FETCH_BOUND ) ) {
 			if ( is_resource( $blob ) ) {
 				$blob = stream_get_contents( $blob );
@@ -422,7 +472,10 @@ final class SearchService {
 				continue;
 			}
 
-			$top[ $chunk_id ] = array( $dot / ( $norm * sqrt( $sum ) ), $document_id );
+			$score = $dot / ( $norm * sqrt( $sum ) );
+			if ( ! isset( $top[ $document_id ] ) || $score > $top[ $document_id ][0] ) {
+				$top[ $document_id ] = array( $score, $chunk_id );
+			}
 
 			if ( count( $top ) > $pool * 4 ) {
 				uasort( $top, static fn( $a, $b ) => $b[0] <=> $a[0] );
@@ -440,16 +493,17 @@ final class SearchService {
 		$headings    = array();
 		$placeholder = implode( ',', array_fill( 0, count( $top ), '?' ) );
 		$h_stmt      = $this->db->pdo()->prepare( "SELECT id, heading FROM chunks WHERE id IN ($placeholder)" );
-		$h_stmt->execute( array_keys( $top ) );
+		$h_stmt->execute( array_column( $top, 1 ) );
 		foreach ( $h_stmt->fetchAll() as $row ) {
 			$headings[ (int) $row['id'] ] = (string) $row['heading'];
 		}
 
 		$rows = array();
-		foreach ( $top as $id => $item ) {
+		foreach ( $top as $document_id => $item ) {
+			$id = $item[1];
 			$rows[] = array(
 				'chunk_id'    => (int) $id,
-				'document_id' => (int) $item[1],
+				'document_id' => (int) $document_id,
 				'heading'     => $headings[ $id ] ?? '',
 				'snippet'     => '',
 				'score'       => (float) $item[0],
@@ -460,7 +514,7 @@ final class SearchService {
 	}
 
 	/**
-	 * Reciprocal Rank Fusion of two ranked chunk lists.
+	 * Reciprocal Rank Fusion by document, keeping the matching keyword excerpt.
 	 *
 	 * @param array $keyword  Keyword rows, best first.
 	 * @param array $semantic Semantic rows, best first.
@@ -471,7 +525,7 @@ final class SearchService {
 
 		foreach ( array( $keyword, $semantic ) as $list ) {
 			foreach ( array_values( $list ) as $rank => $row ) {
-				$id = $row['chunk_id'];
+				$id = $row['document_id'];
 
 				if ( ! isset( $fused[ $id ] ) ) {
 					$fused[ $id ] = array( 'score' => 0.0 ) + $row;
@@ -490,7 +544,7 @@ final class SearchService {
 	}
 
 	/**
-	 * Groups ranked chunks per document (best chunk wins) and builds results.
+	 * Builds results from ranked documents that remain visible.
 	 *
 	 * @param array    $ranked Chunk rows with a score, best first.
 	 * @param string[] $terms  Query terms (for excerpts).
@@ -498,28 +552,34 @@ final class SearchService {
 	 * @return array<int, array<string, mixed>>
 	 */
 	private function group( array $ranked, array $terms, int $limit ): array {
-		$best = array();
-		foreach ( $ranked as $row ) {
-			if ( ! isset( $best[ $row['document_id'] ] ) ) {
-				$best[ $row['document_id'] ] = $row;
-				if ( count( $best ) >= $limit ) {
-					break;
-				}
-			}
-		}
-
-		if ( ! $best ) {
+		if ( ! $ranked ) {
 			return array();
 		}
 
-		$pdo = $this->db->pdo();
-
-		$placeholder = implode( ',', array_fill( 0, count( $best ), '?' ) );
-		$stmt        = $pdo->prepare( "SELECT * FROM documents WHERE id IN ($placeholder)" );
-		$stmt->execute( array_keys( $best ) );
+		// Both rankers already return one candidate per document. Apply the result
+		// limit after visibility checks so withdrawn posts do not consume slots.
+		$pdo  = $this->db->pdo();
+		$best = array();
 		$docs = array();
-		foreach ( $stmt->fetchAll() as $row ) {
-			$docs[ (int) $row['id'] ] = $row;
+		foreach ( array_chunk( $ranked, $limit ) as $batch ) {
+			$placeholder = implode( ',', array_fill( 0, count( $batch ), '?' ) );
+			$stmt        = $pdo->prepare( "SELECT * FROM documents WHERE id IN ($placeholder)" );
+			$stmt->execute( array_column( $batch, 'document_id' ) );
+			$rows = array_column( $stmt->fetchAll(), null, 'id' );
+			if ( Storage::SCOPE_PUBLIC === $this->db->scope() && $rows ) {
+				_prime_post_caches( array_column( $rows, 'object_id' ), false, false );
+			}
+
+			foreach ( $batch as $row ) {
+				$id = $row['document_id'];
+				if ( isset( $rows[ $id ] ) && $this->visible( $rows[ $id ] ) ) {
+					$best[ $id ] = $row;
+					$docs[ $id ] = $rows[ $id ];
+					if ( count( $best ) >= $limit ) {
+						break 2;
+					}
+				}
+			}
 		}
 
 		$contents    = array();
@@ -535,10 +595,6 @@ final class SearchService {
 
 		$results = array();
 		foreach ( $best as $document_id => $row ) {
-			if ( ! isset( $docs[ $document_id ] ) ) {
-				continue;
-			}
-
 			$snippet = '' !== $row['snippet'] ? $row['snippet'] : $this->excerpt( $contents[ $row['chunk_id'] ] ?? '', $terms );
 			$results[] = $this->result( $docs[ $document_id ], (float) $row['score'], $row['heading'], $snippet );
 		}
@@ -620,6 +676,10 @@ final class SearchService {
 	 * @return float[]|null
 	 */
 	private function embed_query( string $query ): ?array {
+		if ( isset( $this->queries[ $query ] ) ) {
+			return $this->queries[ $query ];
+		}
+
 		if ( ! $this->embeddings || ! $this->embeddings->is_configured() ) {
 			return null;
 		}
@@ -627,10 +687,16 @@ final class SearchService {
 		try {
 			$vectors = $this->embeddings->embed( array( $query ) );
 		} catch ( \Throwable $e ) {
+			$this->embeddings = null;
 			return null;
 		}
 
-		return ! empty( $vectors[0] ) ? array_values( $vectors[0] ) : null;
+		if ( empty( $vectors[0] ) ) {
+			return null;
+		}
+		$this->queries[ $query ] = array_values( $vectors[0] );
+
+		return $this->queries[ $query ];
 	}
 
 	/**

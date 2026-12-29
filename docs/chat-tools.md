@@ -9,12 +9,12 @@ The admin chat and the visitor chat answer by calling **tools** (functions the m
 
 A theme or a plugin can add tools, change parts of a built-in tool (for example its description or its system prompt lines) or remove a tool.
 
-Administrators manage the tools under **Cortex > Settings > Chat tools**: every tool of each chat (from Cortex, the theme or a plugin; an ability or a chat tool that only works inside the chat panel) has a switch and a per-message call limit, and the abilities registered by WordPress and other plugins can be allowed for the admin chat (see [Abilities of other plugins](#abilities-of-other-plugins)).
+Administrators manage tools under **Tools & limits** in **Settings > Admin chat** and **Settings > Visitor chat**. Each tool from Cortex, the theme or a plugin has a switch and a per-message call limit. Administrators can also allow abilities registered by WordPress and other plugins in the admin chat (see [Abilities of other plugins](#abilities-of-other-plugins)).
 
 ## How a turn uses tools
 
 1. The agent creates the turn context: `AdminContext` (screen, current post, posts seen, UI actions, skills) or `PublicContext` (the visitor's conversation, current page, pages seen, navigation). `$context->search()` reads the admin index in the admin chat and **only the public index** in the visitor chat.
-2. `ToolRegistry::build()` takes the built-in tools (in the admin chat also the allowed abilities of other plugins), applies the theme files, then the filter, leaves out the tools switched off under Settings > Chat tools and keeps the tools whose `is_available()` returns true.
+2. `ToolRegistry::build()` takes the built-in tools (in the admin chat also the allowed abilities of other plugins), applies the theme files, then the filter, leaves out the tools switched off under Settings > Admin chat or Visitor chat > Tools & limits and keeps the tools whose `is_available()` returns true.
 3. The model gets each tool's name, `description()` and `parameters()` (JSON schema); the system prompt gets each tool's `instructions()` lines.
 4. `AgentLoop` runs the model and calls `execute( $args, $context )` for every function call until the model answers. A call beyond the tool's per-message limit gets an error instead; calls that return an `error` do not count.
 
@@ -102,7 +102,7 @@ To change an ability, use its function name, for example `wpab__wp-cortex__list-
 | Key | Type | Notes |
 |---|---|---|
 | `label` | string | Name shown in the admin. |
-| `note` | string | What else decides whether the tool is offered (for example a setting), shown under Settings > Chat tools. |
+| `note` | string | What else decides whether the tool is offered (for example a setting), shown under Settings > Admin chat or Visitor chat > Tools & limits. |
 | `description` | string or `Closure( $context, string $inherited )` | What the model reads to decide when to call the tool. |
 | `parameters` | array, null or `Closure( $context, ?array $inherited )` | JSON schema of the arguments (`type: object`). |
 | `instructions` | string, string[] or `Closure( $context, array $inherited )` | Lines added to the system prompt while the tool is offered. |
@@ -207,13 +207,15 @@ Blocks and patterns (`Chat\Tools\Admin\BlockCatalog`): a block can only be inser
 
 ### Saving, publishing and previewing
 
+If an edit fails, review any partial changes before requesting a new save. That reply skips saving, preview and navigation.
+
 On request the chat can also save the post open in the editor. These tools do not write to the database either: they add a `save_post` UI action (`Chat\Tools\Admin\EditorSave`) and `chat.js` saves the post through the editor (`core/editor` `editPost()` for the status and date, then `savePost()`), exactly as the editor's own buttons do, so the user's capabilities, revisions, meta boxes and save hooks all apply.
 
 | Tool | Does | Confirmation card |
 |---|---|---|
-| `save_post` | saves the post with the status it has in the editor (Save draft / Update) | when the post is published or private, or its status was changed to one of those in the editor |
-| `publish_post` | publishes the post, or schedules it with `date` (`YYYY-MM-DD HH:MM`, site time, in the future); needs `publish_post` for the post, and refuses a post that is already published | always |
-| `set_post_status` | switches the post to `draft` (also unpublish, unschedule) or `pending` and saves it | when the post is published or private |
+| `save_post` | saves the post with the status it has in the editor (Save draft / Update) | when the post is published, private or scheduled, or its status was changed to one of those in the editor |
+| `publish_post` | publishes the post, or schedules it with `date` (`YYYY-MM-DD HH:MM`, site time, at least two minutes ahead when confirmed); needs `publish_post` for the post, and refuses a post that is already published | always |
+| `set_post_status` | switches the post to `draft` (also unpublish, unschedule) or `pending` and saves it | when the post is published, private or scheduled |
 | `preview_post` | prepares a preview like the Preview button (`__unstableSaveForPreview()`: a draft is saved, changes of a published post are autosaved) and shows a link in the chat | never |
 
 A save that changes what visitors see never runs on the model's call. The tool adds an action card (`ConfirmableTool`, see below) and its `run_confirmed()` checks the user's capabilities again and returns the UI action in the `ui_action` key of its result; `ChatAgent::resolve_action()` takes it out and returns it with the UI actions of the reply. Only that action has `confirmed: true`, and `chat.js` refuses to save a post that is or would become published without it. The card of such a tool is marked `client` and shows "Sent to the editor" instead of "Done", because the save itself happens in the browser.
@@ -238,7 +240,7 @@ Built-in tools confirm calls the same way as abilities by implementing `Chat\Too
 
 ## Abilities of other plugins
 
-Settings > Chat tools > WordPress abilities lists every ability registered with the WordPress Abilities API (except the plugin's own `wp-cortex/*` abilities, which are built-in admin chat tools) with its category and kind. A checked ability becomes an admin chat tool named after the ability (`wpab__<namespace>__<name>`), with the ability's label, description and input schema; its permission callback still decides whether the current user may run it. Abilities whose function name is longer than 64 characters cannot be offered to models.
+Settings > Admin chat > WordPress abilities lists every ability registered with the WordPress Abilities API (except the plugin's own `wp-cortex/*` abilities, which are built-in admin chat tools) with its category and kind. A checked ability becomes an admin chat tool named after the ability (`wpab__<namespace>__<name>`), with the ability's label, description and input schema; its permission callback still decides whether the current user may run it. Abilities whose function name is longer than 64 characters cannot be offered to models.
 
 Abilities annotated as read-only (`meta.annotations.readonly = true`) run when the model calls them. **Every other ability may change the site and never runs on the model's call**: `AbilityTool` validates the input and the permissions, then adds an action card (transcript item `ability_action`, with the ability, its input and `status: pending`) and tells the model to ask the user. The card shows the ability and its arguments with **Run** and **Cancel** buttons (destructive abilities are marked). The ability runs only when the user clicks Run (`POST /wp-cortex/v1/chat/conversations/<id>/actions/<action>`, `ChatAgent::resolve_action()`), with the input stored with the card (never values sent by the browser), if the ability is still allowed, within an hour of the proposal and only once; the assistant then answers with the outcome.
 

@@ -9,6 +9,7 @@ namespace WPCortex\Storage;
 
 use PDO;
 use WPCortex\Indexing\Document;
+use WPCortex\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -235,9 +236,7 @@ final class Database {
 			return false;
 		}
 
-		$this->pdo->beginTransaction();
-		$this->delete_rows( $existing['id'] );
-		$this->pdo->commit();
+		$this->delete_documents( array( $existing['id'] ) );
 
 		return true;
 	}
@@ -254,11 +253,7 @@ final class Database {
 		$ids = array_map( 'intval', $stmt->fetchAll( PDO::FETCH_COLUMN ) );
 
 		if ( $ids ) {
-			$this->pdo->beginTransaction();
-			foreach ( $ids as $id ) {
-				$this->delete_rows( $id );
-			}
-			$this->pdo->commit();
+			$this->delete_documents( $ids );
 		}
 
 		return count( $ids );
@@ -271,6 +266,9 @@ final class Database {
 	 */
 	public function stats(): array {
 		$q = fn( string $sql ) => $this->pdo->query( $sql );
+
+		$coverage = $this->pdo->prepare( 'SELECT COUNT(*) FROM chunks WHERE embedding IS NOT NULL AND embedding_model = ?' );
+		$coverage->execute( array( Settings::embedding_signature() ) );
 
 		$by_type = array();
 		foreach ( $q( 'SELECT subtype, COUNT(*) AS total FROM documents GROUP BY subtype ORDER BY total DESC' )->fetchAll() as $row ) {
@@ -286,12 +284,31 @@ final class Database {
 		return array(
 			'documents'   => (int) $q( 'SELECT COUNT(*) FROM documents' )->fetchColumn(),
 			'chunks'      => (int) $q( 'SELECT COUNT(*) FROM chunks' )->fetchColumn(),
-			'embedded'    => (int) $q( 'SELECT COUNT(*) FROM chunks WHERE embedding IS NOT NULL' )->fetchColumn(),
+			'embedded'    => (int) $coverage->fetchColumn(),
 			'fields'      => (int) $q( 'SELECT COUNT(*) FROM fields' )->fetchColumn(),
 			'by_type'     => $by_type,
 			'last_update' => (string) $q( 'SELECT MAX(indexed_at) FROM documents' )->fetchColumn(),
 			'size'        => $size,
 		);
+	}
+
+	/**
+	 * Removes document IDs and their search entries atomically.
+	 */
+	private function delete_documents( array $ids ): void {
+		$this->pdo->beginTransaction();
+
+		try {
+			foreach ( $ids as $id ) {
+				$this->delete_rows( $id );
+			}
+			$this->pdo->commit();
+		} catch ( \Throwable $e ) {
+			if ( $this->pdo->inTransaction() ) {
+				$this->pdo->rollBack();
+			}
+			throw $e;
+		}
 	}
 
 	/**

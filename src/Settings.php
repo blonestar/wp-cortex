@@ -50,7 +50,7 @@ final class Settings {
 	public const PUBLIC_CHAT_WELCOME_MAX = 500;
 
 	/**
-	 * Maximum length of the visitor chat launcher label, in characters.
+	 * Maximum length of the visitor chat launcher and send button labels, in characters.
 	 */
 	public const PUBLIC_CHAT_LABEL_MAX = 30;
 
@@ -92,7 +92,7 @@ final class Settings {
 	public const TOOL_LIMIT_MAX = 20;
 
 	/**
-	 * Chats whose tools can be switched off and limited under Settings > Chat tools.
+	 * Chats whose tools can be switched off and limited under Settings > Admin chat or Visitor chat > Tools & limits.
 	 */
 	public const TOOL_SCOPES = array( 'admin', 'public' );
 
@@ -147,6 +147,7 @@ final class Settings {
 			'public_chat_title'          => '',
 			'public_chat_welcome'        => '',
 			'public_chat_placeholder'    => '',
+			'public_chat_send_label'     => '',
 			'public_chat_instructions'   => '',
 			'public_chat_provider'       => '',
 			'public_chat_model'          => '',
@@ -300,7 +301,7 @@ final class Settings {
 	}
 
 	/**
-	 * Whether a chat tool is switched on under Settings > Chat tools (tools are on
+	 * Whether a chat tool is switched on under Settings > Admin chat or Visitor chat > Tools & limits (tools are on
 	 * unless switched off). Its own setting, for example public_chat_reports, may still
 	 * keep it from being offered.
 	 *
@@ -397,6 +398,7 @@ final class Settings {
 		$accent     = sanitize_hex_color( (string) ( $input['public_chat_accent'] ?? '' ) );
 		$appearance = array(
 			'public_chat_accent'         => $accent ? $accent : $defaults['public_chat_accent'],
+			'public_chat_send_label'     => mb_substr( trim( sanitize_text_field( (string) ( $input['public_chat_send_label'] ?? '' ) ) ), 0, self::PUBLIC_CHAT_LABEL_MAX ),
 			'public_chat_launcher_label' => mb_substr( trim( sanitize_text_field( (string) ( $input['public_chat_launcher_label'] ?? '' ) ) ), 0, self::PUBLIC_CHAT_LABEL_MAX ),
 		);
 		foreach ( self::PUBLIC_CHAT_CHOICES as $key => $choices ) {
@@ -556,7 +558,7 @@ final class Settings {
 	}
 
 	/**
-	 * Tool switches and limits from Settings > Chat tools. Each chat sends the tools it
+	 * Tool switches and limits from Settings > Admin chat or Visitor chat > Tools & limits. Each chat sends the tools it
 	 * shows (`known`), the switched-on ones (`on`), the limits (`limit`) and the tools
 	 * that only have a limit there (`limit_known`, the abilities of other plugins); choices for
 	 * tools that are not shown (for example a theme tool while another theme is active)
@@ -604,7 +606,7 @@ final class Settings {
 	}
 
 	/**
-	 * Abilities the admin chat may use, from Settings > Chat tools (`known` and `on`, keeping
+	 * Abilities the admin chat may use, from Settings > Admin chat > WordPress abilities (`known` and `on`, keeping
 	 * the choices of abilities that are not registered right now), or an already sanitized
 	 * list; without input the stored list stays.
 	 *

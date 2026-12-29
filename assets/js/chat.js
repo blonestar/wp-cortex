@@ -840,7 +840,7 @@
 		var editor = blockEditor();
 		if ( ! editor || editor.select.getCurrentPostId() !== action.post_id ) {
 			addMessage( 'error', __( 'The change could not be applied: the post is no longer open in the editor.', 'wp-cortex' ), false );
-			return;
+			return false;
 		}
 		var done = false;
 		try {
@@ -863,15 +863,16 @@
 		}
 		if ( false === done ) {
 			addMessage( 'error', __( 'The change could not be applied in the editor.', 'wp-cortex' ), false );
-			return;
+			return false;
 		}
-		var text = 'string' === typeof done
-			? done
+		var text = done.text
+			? done.text
 			/* translators: %s: comma-separated list of changed fields */
 			: __( 'Changed in the editor: %s. Review the changes and save the post to keep them.', 'wp-cortex' ).replace( '%s', function () {
 				return ( action.labels || [] ).join( ', ' );
 			} );
-		addMessage( 'assistant', text, false );
+		addMessage( done.failed ? 'error' : 'assistant', text, false );
+		return ! done.failed;
 	}
 
 	function applyPostChanges( editor, changes ) {
@@ -908,7 +909,8 @@
 				editor.data.dispatch( 'core' ).invalidateResolutionForStoreSelector( 'getEntityRecords' );
 			} catch ( e ) {}
 		} );
-		if ( ! Object.keys( edits ).length ) {
+		var terms = Object.keys( changes.terms || {} ).concat( Object.keys( changes.add_terms || {} ) );
+		if ( ! Object.keys( edits ).length || terms.some( function ( base ) { return ! edits[ base ]; } ) ) {
 			return false;
 		}
 		editor.dispatch.editPost( edits );
@@ -957,7 +959,7 @@
 				applied++;
 			}
 		} );
-		return applied > 0;
+		return applied > 0 && applied === fields.length;
 	}
 
 	function applyContentChanges( editor, operations ) {
@@ -1029,7 +1031,7 @@
 			/* translators: %d: number of changes */
 			text += ' ' + __( '%d changes could not be applied: their blocks no longer exist, or the editor does not allow the block in that place.', 'wp-cortex' ).replace( '%d', String( failed ) );
 		}
-		return text;
+		return { text: text, failed: failed > 0 };
 	}
 
 	// Selects a block and scrolls the editor to it (the canvas may be an iframe).
@@ -1241,7 +1243,10 @@
 		var select = editor.select;
 		var edits = {};
 		if ( 'publish' === action.mode ) {
-			edits.status = 'future' === action.status && action.date ? 'future' : 'publish';
+			edits.status = 'future' === action.status ? 'future' : 'publish';
+			if ( 'future' === edits.status && ( ! action.date || ! ( action.timestamp * 1000 >= Date.now() + 90000 ) ) ) {
+				return fail( __( 'Choose a later publication time and request a new schedule.', 'wp-cortex' ) );
+			}
 			if ( 'future' === edits.status ) {
 				edits.date = String( action.date );
 			} else if ( 'function' === typeof select.isEditedPostBeingScheduled && select.isEditedPostBeingScheduled() ) {
@@ -1263,7 +1268,7 @@
 			if ( ( isLiveStatus( target ) || 'future' === target ) && editor.blocks && invalidBlockCount( editor.blocks ) ) {
 				return fail( __( 'The post was not saved: some blocks are invalid ("Block contains unexpected or invalid content"). Ask the assistant to recover, remove or show them, or fix them in the editor.', 'wp-cortex' ) );
 			}
-			if ( true !== action.confirmed && ( isLiveStatus( saved ) || isLiveStatus( target ) ) ) {
+			if ( true !== action.confirmed && ( isLiveStatus( saved ) || isLiveStatus( target ) || saved === 'future' || target === 'future' ) ) {
 				return fail( __( 'The post was not saved: this change affects the published post and needs your confirmation. Ask again to get a confirmation card.', 'wp-cortex' ) );
 			}
 			if ( 'function' === typeof select.isPostLocked && select.isPostLocked() ) {
@@ -1313,8 +1318,9 @@
 			var status = String( select.getCurrentPostAttribute( 'status' ) || '' );
 			var ok = 'function' !== typeof select.didPostSaveRequestSucceed || select.didPostSaveRequestSucceed();
 			// The status asked for must be the saved one ("publish" with a later date becomes "future").
-			if ( edits.status && status !== edits.status && ! ( 'publish' === edits.status && 'future' === status ) ) {
-				ok = false;
+			if ( ok && edits.status && status !== edits.status && ! ( 'publish' === edits.status && 'future' === status ) ) {
+				/* translators: %s: saved WordPress post status */
+				return fail( __( 'WordPress saved the post with an unexpected status of %s. Check the editor.', 'wp-cortex' ).replace( '%s', status ) );
 			}
 			if ( ! ok ) {
 				var error = null;
@@ -1446,6 +1452,10 @@
 			card.appendChild( buttons );
 
 			var decide = function ( decision ) {
+				if ( action.editFailed && 'run' === decision ) {
+					statusEl.textContent = __( 'Some edits failed. Cancel this card and request a new save after review.', 'wp-cortex' );
+					return;
+				}
 				if ( busy ) {
 					return;
 				}
@@ -1461,7 +1471,7 @@
 					setBusy( false );
 					( res.items || [] ).forEach( renderItem );
 					scrollBottom();
-					handleActions( res.actions );
+					handleActions( res.actions, res.items );
 				} ).catch( function ( err ) {
 					setBusy( false );
 					run.disabled = false;
@@ -1735,14 +1745,25 @@
 
 	/* ---------- Sending ---------- */
 
-	function handleActions( actions ) {
+	function handleActions( actions, items ) {
+		var failed = false;
 		actions = actions || [];
 		actions.forEach( function ( a ) {
 			if ( a && -1 !== [ 'edit_post', 'edit_seo', 'edit_fields', 'edit_content' ].indexOf( a.type ) ) {
-				applyEditorAction( a );
+				failed = ! applyEditorAction( a ) || failed;
 			}
 		} );
 		scrollBottom();
+		if ( failed ) {
+			( items || [] ).forEach( function ( item ) {
+				if ( item.action && -1 !== [ 'save_post', 'publish_post', 'set_post_status' ].indexOf( item.action.tool ) ) {
+					item.action.editFailed = true;
+				}
+			} );
+			addMessage( 'error', __( 'Some edits failed. Review the post in the editor before requesting a new save or preview.', 'wp-cortex' ), false );
+			scrollBottom();
+			return;
+		}
 		// Saving comes after the changes of the same reply, and before leaving the page:
 		// when the post could not be saved, the page is neither left nor reloaded.
 		var save = actions.filter( function ( a ) {
@@ -1873,7 +1894,7 @@
 			if ( isNew || listLoaded ) {
 				loadList();
 			}
-			handleActions( res.actions );
+			handleActions( res.actions, res.items );
 		} ).catch( function ( err ) {
 			// The conversation was deleted meanwhile: continue as a new conversation.
 			if ( canRetry && err && 'wp_cortex_not_found' === err.code && state.conversationId ) {

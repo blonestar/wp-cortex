@@ -1,6 +1,6 @@
 <?php
 /**
- * Saved skills section of the Settings > Skills tab.
+ * Saved skills under Settings > Admin chat.
  *
  * @package WPCortex
  */

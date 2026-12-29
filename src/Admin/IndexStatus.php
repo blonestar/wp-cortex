@@ -39,7 +39,7 @@ final class IndexStatus {
 
 	/**
 	 * Alert when the last public access check found the data directory reachable; the
-	 * details and the check live in Settings > Advanced > Storage.
+	 * details and the check live in Settings > Storage > Location & access.
 	 */
 	private function render_storage_alert(): void {
 		if ( true !== Storage::is_exposed() ) {

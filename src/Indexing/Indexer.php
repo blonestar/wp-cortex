@@ -111,7 +111,12 @@ final class Indexer {
 
 		$sql = $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE $where AND ID > %d ORDER BY ID ASC LIMIT %d", $after_id, $limit ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
-		return array_map( 'intval', (array) $wpdb->get_col( $sql ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		$ids = $wpdb->get_col( $sql );
+		if ( $wpdb->last_error ) {
+			throw new \RuntimeException( 'Could not read eligible post IDs. Index cleanup was skipped.' );
+		}
+
+		return array_map( 'intval', (array) $ids ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 	}
 
 	/**
@@ -119,9 +124,10 @@ final class Indexer {
 	 *
 	 * @param int[]       $post_ids Post IDs.
 	 * @param string|null $run_id   Index run ID; marks documents as seen by the run.
+	 * @param bool        $local_only Skip external embedding calls during initial setup.
 	 * @return array{indexed: int, skipped: int, removed: int, failed: int, embedded_chunks: int, tokens: int, errors: array<int, array{post_id: int, message: string}>}
 	 */
-	public function index_posts( array $post_ids, ?string $run_id = null ): array {
+	public function index_posts( array $post_ids, ?string $run_id = null, bool $local_only = false ): array {
 		$result = array(
 			'indexed'         => 0,
 			'skipped'         => 0,
@@ -134,7 +140,7 @@ final class Indexer {
 
 		$tokens_before = $this->embeddings instanceof OpenAIEmbeddings ? $this->embeddings->tokens_used : 0;
 		$signature     = Settings::embedding_signature();
-		$wanted        = (bool) Settings::get( 'embeddings_enabled' );
+		$wanted        = ! $local_only && (bool) Settings::get( 'embeddings_enabled' );
 		$active        = $wanted && $this->embeddings->is_configured();
 
 		if ( $wanted && ! $active ) {
@@ -167,7 +173,7 @@ final class Indexer {
 
 		if ( $active && $prepared ) {
 			try {
-				$vectors = $this->embed_chunks( $prepared, $signature, $result );
+				$this->embed_chunks( $prepared, $signature, $result, $vectors );
 			} catch ( \Throwable $e ) {
 				$result['errors'][] = array(
 					'post_id' => 0,
@@ -224,17 +230,18 @@ final class Indexer {
 	 * @return array<string, array{doc: Document, hash: string, chunks: array<int, array{heading: string, content: string, hash: string}>}> Writes by scope.
 	 */
 	private function prepare_post( int $post_id, ?string $run_id, bool $active, string $signature, array &$result ): array {
-		$post   = get_post( $post_id );
+		global $wpdb;
+
+		$post = get_post( $post_id );
+		if ( ! $post && $wpdb->last_error ) {
+			throw new \RuntimeException( 'Could not load the post.' );
+		}
 		$status = $post instanceof WP_Post ? self::effective_status( $post ) : '';
 
 		$admin_ok  = $post instanceof WP_Post
 			&& in_array( $post->post_type, Settings::post_types( Storage::SCOPE_ADMIN ), true )
 			&& in_array( $status, Settings::admin_statuses(), true );
-		$public_ok = $post instanceof WP_Post
-			&& in_array( $post->post_type, Settings::post_types( Storage::SCOPE_PUBLIC ), true )
-			&& 'publish' === $status
-			&& ! self::is_password_protected( $post )
-			&& is_post_type_viewable( $post->post_type );
+		$public_ok = $post instanceof WP_Post && self::public_eligible( $post );
 
 		$eligible = array(
 			Storage::SCOPE_PUBLIC => $public_ok,
@@ -329,10 +336,10 @@ final class Indexer {
 	 * @param array  $prepared  Writes by post and scope.
 	 * @param string $signature Embedding signature.
 	 * @param array  $result    Result counters (modified).
-	 * @return array<string, string> Chunk hash => packed vector.
+	 * @param array  $vectors   Packed vectors retained even on partial failure.
 	 * @throws \Throwable When the provider fails.
 	 */
-	private function embed_chunks( array $prepared, string $signature, array &$result ): array {
+	private function embed_chunks( array $prepared, string $signature, array &$result, array &$vectors ): void {
 		$texts = array();
 
 		foreach ( $prepared as $writes ) {
@@ -343,27 +350,21 @@ final class Indexer {
 			}
 		}
 
-		$vectors = array();
 		foreach ( Storage::SCOPES as $scope ) {
-			$vectors += Database::get( $scope )->find_embeddings( array_keys( $texts ), $signature );
+			$vectors += Database::get( $scope )->find_embeddings( array_keys( array_diff_key( $texts, $vectors ) ), $signature );
 		}
 
 		$missing = array_diff_key( $texts, $vectors );
-		if ( ! $missing ) {
-			return $vectors;
-		}
-
-		$hashes  = array_keys( $missing );
-		$created = $this->embeddings->embed( array_values( $missing ) );
-
-		foreach ( $hashes as $i => $hash ) {
-			if ( isset( $created[ $i ] ) ) {
+		foreach ( array_chunk( $missing, OpenAIEmbeddings::MAX_INPUTS, true ) as $batch ) {
+			$created = $this->embeddings->embed( array_values( $batch ) );
+			foreach ( array_keys( $batch ) as $i => $hash ) {
+				if ( ! isset( $created[ $i ] ) ) {
+					throw new \RuntimeException( 'The embedding provider returned an incomplete batch.' );
+				}
 				$vectors[ $hash ] = VectorCodec::pack( $created[ $i ] );
 				++$result['embedded_chunks'];
 			}
 		}
-
-		return $vectors;
 	}
 
 	/**
@@ -375,6 +376,16 @@ final class Indexer {
 		foreach ( Storage::SCOPES as $scope ) {
 			Database::get( $scope )->delete_document( 'post', $post_id );
 		}
+	}
+
+	/**
+	 * Also checked at read time while queued changes may still be pending.
+	 */
+	public static function public_eligible( WP_Post $post ): bool {
+		return in_array( $post->post_type, Settings::post_types( Storage::SCOPE_PUBLIC ), true )
+			&& 'publish' === self::effective_status( $post )
+			&& ! self::is_password_protected( $post )
+			&& is_post_type_viewable( $post->post_type );
 	}
 
 	/**

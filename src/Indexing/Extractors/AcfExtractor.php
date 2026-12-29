@@ -466,7 +466,7 @@ final class AcfExtractor implements Extractor, DescribesFields {
 		}
 
 		$title     = html_entity_decode( get_the_title( $post ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-		$is_public = 'publish' === $post->post_status && '' === (string) $post->post_password;
+		$is_public = 'publish' === $post->post_status && '' === (string) $post->post_password && is_post_type_viewable( $post->post_type );
 
 		return array( $is_public ? $title : $title . ' (' . $post->post_status . ')', $is_public ? $title : null );
 	}

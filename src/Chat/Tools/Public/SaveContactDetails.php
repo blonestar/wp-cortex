@@ -110,8 +110,8 @@ final class SaveContactDetails extends PublicTool {
 			return array( 'error' => 'The website URL is not valid. Ask the visitor to check it.' );
 		}
 
-		if ( ! array_intersect( array( 'first_name', 'last_name', 'email', 'phone', 'website' ), array_keys( $contact ) ) ) {
-			return array( 'error' => 'A name, email address, phone number, or website URL is required. Ask the visitor for one.' );
+		if ( ! $contact ) {
+			return array( 'error' => 'Provide at least one valid detail from the visitor.' );
 		}
 
 		$saved = ( new VisitorChatStore() )->save_contact( $visitor->chat_id(), $contact );

@@ -4,6 +4,39 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Fixed
+
+- Search fills available slots after rechecking visibility. Title-only documents follow the same chunk size limit as body text.
+- Full scans retry failed posts once without advancing progress twice and verify writer ownership again before cleanup.
+- First-run verification includes live SQLite side files in the Storage report. Setup retries a busy writer, checks the location in each batch and wakes deferred edits.
+- Deactivation and uninstall remove queued CRM deliveries and retries with arguments. Delayed jobs recheck event subscriptions.
+- Conversion rates use conversations started in each group and converted by period end. Lead totals still use the conversion date. Adjacent reporting periods no longer overlap.
+- The visitor widget starts even when the browser blocks storage or a saved marketing visit is malformed.
+- Conversation deletion removes attachments only after a confirmed database deletion. Retention rechecks recent activity and scans in batches.
+- Failed lead rating and status writes no longer trigger CRM updates. Bulk rating stops on a failed write or a repeated lead.
+- Visitor messages and contact changes share a short per-conversation lock. The conversion message contributes its campaign before attribution freezes. Partial contact updates are accepted and failed writes no longer report success.
+- Scheduled posts require confirmation. Scheduling rejects invalid dates and times too close to publication.
+- Incomplete editor changes stop automatic saving, preview and navigation for that reply.
+- Admin action cards require an atomic claim. Decisions survive provider failures and long tool turns retain their initiating message.
+- Long documents no longer crowd out other results. Chunk overlap fits within the configured size and progress polling refreshes full statistics less often.
+- Embedding failures retain cached and completed batches. Coverage counts the current model and dimensions. Interactive searches fall back after one five-second attempt and reuse query vectors within the turn.
+- Public search, page reads and author results recheck current visibility. Auto-sync refreshes matching ACF labels after a related post changes.
+- Queued edits survive worker interruptions, overlapping saves and paused scans. Changed term labels and direct ACF edits trigger refreshes.
+- Background workers and CLI runs stop when replaced. Starts and rebuilds respect the active writer lock.
+- Incomplete scans fail before stale cleanup. A failed SQLite delete rolls back before the next document.
+
+### Added
+
+- Visitor chat > Appearance includes an editable Send button label and a live preview of the widget text and attachment button.
+- Fresh installations build a local text index in the background after storage verification. Blocked setup can be retried from Storage.
+
+### Changed
+
+- The visitor chat title, welcome message, message box placeholder and attachment button now sit with the other visual controls in Appearance.
+- Settings now group tools and limits under the relevant chat, abilities and skills under Admin chat, and database access and uninstall under Storage. Existing section links still work.
+- Salesforce Web-to-Lead waits five minutes before the first delivery to include additional contact details. Test deliveries remain immediate.
+- Lead exports read batches of 100 and skip transcripts unless a custom payload filter needs the conversation summary.
+
 ## [0.15.0] - 2026-10-15
 
 ### Added

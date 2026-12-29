@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * channel, source and campaign, landing page, rating and intent.
  *
  * A conversation counts in the period it started, a lead in the period it left contact
- * details; the conversion rate is leads per conversation of the same period (at most 100%).
+ * details. Rates count conversations started in each group that converted by period end.
  */
 final class LeadReport {
 
@@ -58,7 +58,7 @@ final class LeadReport {
 			}
 		}
 
-		$current  = $this->slice( $rows, $from, $now );
+		$current  = $this->slice( $rows, $from, $now + 1 );
 		$previous = $days > 0 ? $this->slice( $rows, $prev, $from ) : null;
 
 		return array(
@@ -81,18 +81,21 @@ final class LeadReport {
 	 * @param array $rows Report rows.
 	 * @param int   $from Start (timestamp, included).
 	 * @param int   $to   End (timestamp, excluded).
-	 * @return array{chats: array, leads: array}
+	 * @return array{chats: array, converted: array, leads: array}
 	 */
 	private function slice( array $rows, int $from, int $to ): array {
 		$in = static function ( string $date ) use ( $from, $to ): bool {
 			$time = self::time( $date );
 
-			return $time && $time >= $from && $time < $to + 1;
+			return $time && $time >= $from && $time < $to;
 		};
 
+		$chats = array_values( array_filter( $rows, static fn( $row ) => $in( (string) $row['created_at'] ) ) );
+
 		return array(
-			'chats' => array_values( array_filter( $rows, static fn( $row ) => $in( (string) $row['created_at'] ) ) ),
-			'leads' => array_values( array_filter( $rows, static fn( $row ) => $in( (string) $row['lead_at'] ) ) ),
+			'chats'     => $chats,
+			'converted' => array_values( array_filter( $chats, static fn( $row ) => $in( (string) $row['lead_at'] ) ) ),
+			'leads'     => array_values( array_filter( $rows, static fn( $row ) => $in( (string) $row['lead_at'] ) ) ),
 		);
 	}
 
@@ -120,7 +123,7 @@ final class LeadReport {
 			return array(
 				'leads'         => $leads,
 				'conversations' => $chats,
-				'rate'          => $chats ? round( 100 * min( $leads, $chats ) / $chats, 1 ) : null,
+				'rate'          => $chats ? round( 100 * count( $slice['converted'] ) / $chats, 1 ) : null,
 				'hot'           => count( array_filter( $slice['leads'], static fn( $row ) => 'hot' === $row['lead_rating'] ) ),
 				'days_to_lead'  => $days ? round( array_sum( $days ) / count( $days ), 1 ) : null,
 			);
@@ -162,13 +165,14 @@ final class LeadReport {
 			$points[ $cursor->format( 'Y-m-d' ) ] = array(
 				'date'          => $cursor->format( 'Y-m-d' ),
 				'conversations' => 0,
+				'converted'     => 0,
 				'leads'         => 0,
 			);
 			$cursor = $cursor->modify( '+1 ' . $unit );
 		}
 
-		foreach ( array( 'chats' => 'conversations', 'leads' => 'leads' ) as $list => $key ) {
-			$column = 'chats' === $list ? 'created_at' : 'lead_at';
+		foreach ( array( 'chats' => 'conversations', 'converted' => 'converted', 'leads' => 'leads' ) as $list => $key ) {
+			$column = 'leads' === $list ? 'lead_at' : 'created_at';
 
 			foreach ( $slice[ $list ] as $row ) {
 				$date   = new DateTimeImmutable( (string) $row[ $column ], new DateTimeZone( 'UTC' ) );
@@ -217,13 +221,14 @@ final class LeadReport {
 	private function channels( array $slice ): array {
 		$rows = array();
 
-		foreach ( array( 'chats' => 'conversations', 'leads' => 'leads' ) as $list => $key ) {
+		foreach ( array( 'chats' => 'conversations', 'converted' => 'converted', 'leads' => 'leads' ) as $list => $key ) {
 			foreach ( $slice[ $list ] as $row ) {
 				$channel = '' !== (string) $row['channel'] ? (string) $row['channel'] : 'unknown';
 
 				$rows[ $channel ] = $rows[ $channel ] ?? array(
 					'channel'       => $channel,
 					'conversations' => 0,
+					'converted'     => 0,
 					'leads'         => 0,
 				);
 				++$rows[ $channel ][ $key ];
@@ -243,7 +248,7 @@ final class LeadReport {
 	private function top( array $slice, callable $key ): array {
 		$rows = array();
 
-		foreach ( array( 'chats' => 'conversations', 'leads' => 'leads' ) as $list => $count ) {
+		foreach ( array( 'chats' => 'conversations', 'converted' => 'converted', 'leads' => 'leads' ) as $list => $count ) {
 			foreach ( $slice[ $list ] as $row ) {
 				$value = (string) $key( $row );
 
@@ -254,6 +259,7 @@ final class LeadReport {
 				$rows[ $value ] = $rows[ $value ] ?? array(
 					'key'           => $value,
 					'conversations' => 0,
+					'converted'     => 0,
 					'leads'         => 0,
 				);
 				++$rows[ $value ][ $count ];
@@ -290,7 +296,7 @@ final class LeadReport {
 	 */
 	private function rank( array $rows ): array {
 		foreach ( $rows as &$row ) {
-			$row['rate'] = $row['conversations'] ? round( 100 * min( $row['leads'], $row['conversations'] ) / $row['conversations'], 1 ) : null;
+			$row['rate'] = $row['conversations'] ? round( 100 * $row['converted'] / $row['conversations'], 1 ) : null;
 		}
 		unset( $row );
 

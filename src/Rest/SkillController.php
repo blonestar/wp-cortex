@@ -113,7 +113,7 @@ final class SkillController {
 		}
 
 		if ( ! Settings::skills_enabled() ) {
-			return new WP_Error( 'wp_cortex_skills_disabled', __( 'Skills are turned off in Cortex > Settings > Admin chat.', 'wp-cortex' ), array( 'status' => 403 ) );
+			return new WP_Error( 'wp_cortex_skills_disabled', __( 'Skills are turned off in Cortex > Settings > Admin chat > Skills.', 'wp-cortex' ), array( 'status' => 403 ) );
 		}
 
 		return true;

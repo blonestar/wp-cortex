@@ -434,7 +434,7 @@
 
 	function readJson( storage, key ) {
 		try {
-			var value = JSON.parse( storage.getItem( key ) || 'null' );
+			var value = JSON.parse( window[ storage ].getItem( key ) || 'null' );
 			return value && 'object' === typeof value ? value : null;
 		} catch ( e ) {
 			return null;
@@ -443,7 +443,7 @@
 
 	function writeJson( storage, key, value ) {
 		try {
-			storage.setItem( key, JSON.stringify( value ) );
+			window[ storage ].setItem( key, JSON.stringify( value ) );
 		} catch ( e ) {}
 	}
 
@@ -512,6 +512,8 @@
 		visit = null;
 		try {
 			window.sessionStorage.removeItem( VISIT_KEY );
+		} catch ( e ) {}
+		try {
 			window.localStorage.removeItem( FIRST_KEY );
 		} catch ( e ) {}
 	}
@@ -524,7 +526,7 @@
 				if ( ! visit ) {
 					trackVisit();
 				}
-			} else if ( visit || readJson( window.sessionStorage, VISIT_KEY ) ) {
+			} else {
 				forgetVisit();
 			}
 		};
@@ -583,12 +585,15 @@
 		var touch = landing || pageTouch();
 		var external = touch.referrer || Object.keys( touch.params ).length;
 		var days = cfg.attribution.days || 0;
-		visit = readJson( window.sessionStorage, VISIT_KEY );
+		visit = readJson( 'sessionStorage', VISIT_KEY );
+		if ( visit && ( ! Array.isArray( visit.pages ) || ! visit.first || ! visit.last ) ) {
+			visit = null;
+		}
 		var starts = ! visit || ! visit.last || ( external && ! sameTouch( touch, visit.last ) );
 
 		var stored = null;
 		if ( mayPersist() ) {
-			stored = readJson( window.localStorage, FIRST_KEY );
+			stored = readJson( 'localStorage', FIRST_KEY );
 			if ( stored && ( ! stored.first || Date.now() - Date.parse( stored.seen ) > days * 86400000 ) ) {
 				stored = null;
 			}
@@ -612,10 +617,10 @@
 			visit.pages.push( { path: window.location.pathname, title: document.title.slice( 0, 150 ), at: touch.at } );
 			visit.pages = visit.pages.slice( -MAX_PAGES );
 		}
-		writeJson( window.sessionStorage, VISIT_KEY, visit );
+		writeJson( 'sessionStorage', VISIT_KEY, visit );
 
 		if ( mayPersist() ) {
-			writeJson( window.localStorage, FIRST_KEY, { first: visit.first, visits: visit.visits, seen: touch.at } );
+			writeJson( 'localStorage', FIRST_KEY, { first: visit.first, visits: visit.visits, seen: touch.at } );
 		}
 	}
 
@@ -861,7 +866,7 @@
 		input.maxLength = cfg.maxLength || 2000;
 		input.placeholder = cfg.placeholder || __( 'Type your question…', 'wp-cortex' );
 		input.setAttribute( 'aria-label', __( 'Message', 'wp-cortex' ) );
-		sendBtn = el( 'button', P + 'send', __( 'Send', 'wp-cortex' ) );
+		sendBtn = el( 'button', P + 'send', cfg.sendLabel || __( 'Send', 'wp-cortex' ) );
 		sendBtn.type = 'submit';
 		form.appendChild( input );
 		form.appendChild( sendBtn );
@@ -892,9 +897,13 @@
 		root.appendChild( panel );
 
 		if ( cfg.attribution ) {
-			landing = pageTouch();
-			trackVisit();
-			watchConsent();
+			try {
+				landing = pageTouch();
+				trackVisit();
+				watchConsent();
+			} catch ( e ) {
+				visit = null;
+			}
 		}
 		loadState();
 		render();

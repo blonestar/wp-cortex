@@ -356,7 +356,7 @@
 		function update() {
 			var accent = value( 'public_chat_accent' );
 			var label = value( 'public_chat_launcher_label' ).trim();
-			var title = preview.querySelector( '.wp-cortex-pchat-title' );
+			var attach = preview.querySelector( '.wp-cortex-pchat-attach' );
 			var toggle = preview.querySelector( '.wp-cortex-pchat-toggle' );
 			var scheme = value( 'public_chat_scheme' );
 
@@ -383,9 +383,14 @@
 
 			toggle.classList.toggle( 'has-label', '' !== label );
 			toggle.querySelector( '.wp-cortex-pchat-toggle-label' ).textContent = label;
-			title.textContent = value( 'public_chat_title' ).trim() || title.getAttribute( 'data-placeholder' );
+			preview.querySelectorAll( '[data-preview-field]' ).forEach( function ( element ) {
+				var input = field( element.getAttribute( 'data-preview-field' ) );
+				element.textContent = input.value.trim() || input.placeholder;
+			} );
+			attach.hidden = '1' !== preview.dataset.imagesSupported || ! field( 'public_chat_images' ).checked || ! field( 'public_chat_attach_icon' ).checked;
 		}
 
+		update();
 		form.addEventListener( 'input', update );
 		form.addEventListener( 'change', update );
 	}

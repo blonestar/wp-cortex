@@ -44,7 +44,7 @@
 		if ( target === 'directory' ) {
 			return __( 'Data directory', 'wp-cortex' );
 		}
-		return target + '.sqlite';
+		return target.indexOf( '.sqlite-' ) >= 0 ? target : target + '.sqlite';
 	}
 
 	function checkStatusLabel( check ) {

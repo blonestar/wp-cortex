@@ -9,6 +9,7 @@ namespace WPCortex\Indexing;
 
 use WPCortex\Settings;
 use WPCortex\Storage\Database;
+use WPCortex\Storage\Lock;
 use WPCortex\Storage\Storage;
 
 defined( 'ABSPATH' ) || exit;
@@ -20,10 +21,11 @@ defined( 'ABSPATH' ) || exit;
  */
 final class IndexRun {
 
-	public const OPTION      = 'wp_cortex_index_run';
-	public const LOCK_OPTION = 'wp_cortex_index_lock';
+	public const INITIAL_HOOK = 'wp_cortex_initial_index';
+	public const INITIAL_OPTION = 'wp_cortex_initial_index';
+	public const OPTION = 'wp_cortex_index_run';
+	public const LOCK   = 'index';
 
-	private const LOCK_TTL  = 300;
 	private const MAX_ERROR = 50;
 
 	/**
@@ -34,10 +36,62 @@ final class IndexRun {
 	public static function state(): ?array {
 		// Always read from the database: another request (e.g. a cancel) may have changed it.
 		wp_cache_delete( self::OPTION, 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
 
 		$state = get_option( self::OPTION, null );
 
 		return is_array( $state ) ? $state : null;
+	}
+
+	/**
+	 * One local-only run on fresh installs. A storage recheck can retry a blocked start.
+	 */
+	public static function initial(): void {
+		if ( ! get_option( self::INITIAL_OPTION ) ) {
+			return;
+		}
+
+		if ( ! Lock::acquire( self::LOCK ) ) {
+			if ( ! wp_next_scheduled( self::INITIAL_HOOK ) && ! wp_schedule_single_event( time() + 60, self::INITIAL_HOOK ) ) {
+				update_option( self::INITIAL_OPTION, 'blocked', false );
+			}
+			return;
+		}
+
+		try {
+			if ( self::state() ) {
+				if ( 'blocked' !== get_option( self::INITIAL_OPTION ) ) {
+					self::finish_setup();
+				}
+				return;
+			}
+
+			if ( ! Storage::ready_for_initial_index() ) {
+				update_option( self::INITIAL_OPTION, 'blocked', false );
+				return;
+			}
+
+			self::begin( 'initial' );
+			self::finish_setup();
+		} catch ( \Throwable $e ) {
+			update_option( self::INITIAL_OPTION, 'blocked', false );
+			return;
+		} finally {
+			Lock::release( self::LOCK );
+		}
+
+		IndexWorker::dispatch();
+	}
+
+	/**
+	 * Wake edits whose cron event ran while setup was blocked.
+	 */
+	private static function finish_setup(): void {
+		delete_option( self::INITIAL_OPTION );
+		wp_clear_scheduled_hook( self::INITIAL_HOOK );
+		if ( get_option( PostSync::QUEUE_OPTION ) && ! wp_next_scheduled( PostSync::CRON_HOOK ) ) {
+			wp_schedule_single_event( time() + 15, PostSync::CRON_HOOK );
+		}
 	}
 
 	/**
@@ -52,6 +106,27 @@ final class IndexRun {
 			throw new \InvalidArgumentException( "Unknown index run mode: $mode" );
 		}
 
+		if ( ! Lock::acquire( self::LOCK ) ) {
+			throw new \RuntimeException( 'An indexing batch is in progress. Try again when it finishes.' );
+		}
+
+		try {
+			if ( in_array( self::state()['status'] ?? '', array( 'running', 'paused' ), true ) ) {
+				throw new \RuntimeException( 'Resume or cancel the current index run first.' );
+			}
+
+			$state = self::begin( $mode );
+			self::finish_setup();
+			return $state;
+		} finally {
+			Lock::release( self::LOCK );
+		}
+	}
+
+	/**
+	 * Initialize both indexes while holding the writer lock.
+	 */
+	private static function begin( string $mode ): array {
 		if ( 'rebuild' === $mode ) {
 			foreach ( Storage::SCOPES as $scope ) {
 				Storage::delete_db( $scope );
@@ -79,8 +154,13 @@ final class IndexRun {
 			'finished_at'     => 0,
 		);
 
-		update_option( self::OPTION, $state, false );
-		delete_option( self::LOCK_OPTION );
+		if ( 'initial' === $mode ) {
+			$state['storage'] = Storage::initial_location();
+		}
+
+		if ( ! update_option( self::OPTION, $state, false ) ) {
+			throw new \RuntimeException( 'Could not save the index run.' );
+		}
 
 		return $state;
 	}
@@ -90,14 +170,14 @@ final class IndexRun {
 	 *
 	 * @return array<string, mixed>|null State; includes "locked" => true when another request holds the lock.
 	 */
-	public static function batch(): ?array {
+	public static function batch( ?string $run_id = null ): ?array {
 		$state = self::state();
 
 		if ( ! $state || 'running' !== $state['status'] ) {
 			return $state;
 		}
 
-		if ( ! self::acquire_lock() ) {
+		if ( ! Lock::acquire( self::LOCK ) ) {
 			$state['locked'] = true;
 			return $state;
 		}
@@ -108,30 +188,62 @@ final class IndexRun {
 				@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 			}
 
+			$run_id ??= $state['id'];
 			// Re-read under the lock: the run may have been cancelled or restarted meanwhile.
 			$state = self::state();
-			if ( ! $state || 'running' !== $state['status'] ) {
+			if ( ! $state || $state['id'] !== $run_id || 'running' !== $state['status'] ) {
 				return $state;
 			}
 
 			try {
-				$ids = Indexer::next_ids( (int) $state['cursor'], max( 1, (int) Settings::get( 'batch_size' ) ) );
+				if ( 'initial' === $state['mode'] && ( empty( $state['storage'] ) || $state['storage'] !== Storage::initial_location() ) ) {
+					update_option( self::INITIAL_OPTION, 'blocked', false );
+					throw new \RuntimeException( 'Storage changed after verification. Check the directory before starting a manual sync.' );
+				}
+
+				$retry = ! empty( $state['retry_ids'] );
+				$ids   = $retry ? $state['retry_ids'] : Indexer::next_ids( (int) $state['cursor'], max( 1, (int) Settings::get( 'batch_size' ) ) );
+
+				if ( ! $ids && $state['failed'] ) {
+					throw new \RuntimeException( 'Some posts failed. Stale cleanup was skipped. Fix the errors and run Sync again.' );
+				}
 
 				if ( ! $ids ) {
+					$current = self::state();
+					if ( ! $current || $current['id'] !== $run_id || 'running' !== $current['status'] ) {
+						return $current;
+					}
 					foreach ( Storage::SCOPES as $scope ) {
+						if ( ! Lock::owns( self::LOCK ) ) {
+							throw new \RuntimeException( 'Index lock lost. Cleanup stopped.' );
+						}
 						$state['removed'] += Database::get( $scope )->delete_stale( $state['id'] );
 					}
 					$state['status']      = 'completed';
 					$state['finished_at'] = time();
 				} else {
-					$result = ( new Indexer() )->index_posts( $ids, $state['id'] );
+					$result = ( new Indexer() )->index_posts( $ids, $state['id'], 'initial' === $state['mode'] );
+
+					// Persist only the failed IDs of this batch for one extra attempt.
+					if ( $retry ) {
+						unset( $state['retry_ids'] );
+					} else {
+						$state['processed'] += count( $ids );
+						$state['cursor']     = max( $ids );
+						if ( $result['failed'] ) {
+							$failed = array_values( array_unique( array_filter( array_column( $result['errors'], 'post_id' ) ) ) );
+							if ( count( $failed ) === $result['failed'] ) {
+								$state['retry_ids'] = $failed;
+								$result['failed']   = 0;
+								$result['errors']   = array_filter( $result['errors'], static fn( $error ) => ! $error['post_id'] );
+							}
+						}
+					}
 
 					foreach ( array( 'indexed', 'skipped', 'removed', 'failed', 'embedded_chunks', 'tokens' ) as $key ) {
 						$state[ $key ] += $result[ $key ];
 					}
-					$state['processed'] += count( $ids );
-					$state['cursor']     = max( $ids );
-					$state['errors']     = self::merge_errors( $state['errors'], $result['errors'] );
+					$state['errors'] = self::merge_errors( $state['errors'], $result['errors'] );
 				}
 			} catch ( \Throwable $e ) {
 				$state['status']      = 'failed';
@@ -156,15 +268,17 @@ final class IndexRun {
 
 			// Do not overwrite a cancel (or restart) issued while this batch was running.
 			$current = self::state();
-			if ( $current && ( $current['id'] !== $state['id'] || 'running' !== $current['status'] ) ) {
+			if ( ! $current || $current['id'] !== $state['id'] || 'running' !== $current['status'] ) {
 				return $current;
 			}
 
-			update_option( self::OPTION, $state, false );
+			if ( ! Lock::owns( self::LOCK ) || ! update_option( self::OPTION, $state, false ) ) {
+				throw new \RuntimeException( 'Could not persist index progress. Check the WordPress database.' );
+			}
 
 			return $state;
 		} finally {
-			delete_option( self::LOCK_OPTION );
+			Lock::release( self::LOCK );
 		}
 	}
 
@@ -245,16 +359,10 @@ final class IndexRun {
 	}
 
 	/**
-	 * Whether a batch holds the lock (locks older than the TTL do not count).
+	 * Whether an index writer is active.
 	 */
 	public static function is_locked(): bool {
-		wp_cache_delete( self::LOCK_OPTION, 'options' );
-		wp_cache_delete( 'notoptions', 'options' );
-		wp_cache_delete( 'alloptions', 'options' );
-
-		$taken = (int) get_option( self::LOCK_OPTION, 0 );
-
-		return $taken > 0 && time() - $taken < self::LOCK_TTL;
+		return Lock::busy( self::LOCK );
 	}
 
 	/**
@@ -272,28 +380,5 @@ final class IndexRun {
 		}
 
 		return array_slice( $errors, -self::MAX_ERROR );
-	}
-
-	/**
-	 * Takes the batch lock; locks older than the TTL are considered stale and stolen.
-	 */
-	private static function acquire_lock(): bool {
-		if ( add_option( self::LOCK_OPTION, time(), '', false ) ) {
-			return true;
-		}
-
-		// Read from the database, not the object cache.
-		wp_cache_delete( self::LOCK_OPTION, 'options' );
-		wp_cache_delete( 'notoptions', 'options' );
-		wp_cache_delete( 'alloptions', 'options' );
-
-		$taken = (int) get_option( self::LOCK_OPTION, 0 );
-		if ( $taken > 0 && time() - $taken < self::LOCK_TTL ) {
-			return false;
-		}
-
-		update_option( self::LOCK_OPTION, time(), false );
-
-		return true;
 	}
 }

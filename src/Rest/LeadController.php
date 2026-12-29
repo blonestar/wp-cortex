@@ -9,7 +9,6 @@ namespace WPCortex\Rest;
 
 use WPCortex\Chat\VisitorChatStore;
 use WPCortex\Leads\Attribution;
-use WPCortex\Leads\LeadPayload;
 use WPCortex\Leads\LeadQualifier;
 use WPCortex\Leads\LeadReport;
 use WPCortex\Settings;
@@ -214,11 +213,11 @@ final class LeadController {
 	 * @return WP_REST_Response
 	 */
 	public function export( WP_REST_Request $request ) {
-		$result = ( new VisitorChatStore() )->query_leads( array_merge( $this->args( $request, 1, self::MAX_EXPORT ), array( 'attribution' => true ) ) );
+		$result = ( new VisitorChatStore() )->query_leads( array_merge( $this->args( $request, 1, self::MAX_EXPORT ), array( 'export' => true ) ) );
 
 		return rest_ensure_response(
 			array(
-				'leads'     => array_map( array( LeadPayload::class, 'build' ), $result['leads'] ),
+				'leads'     => $result['leads'],
 				'total'     => $result['total'],
 				'truncated' => $result['total'] > self::MAX_EXPORT,
 			)
@@ -296,7 +295,9 @@ final class LeadController {
 			return $rating;
 		}
 
-		$store->save_qualification( $id, $rating );
+		if ( ! $store->save_qualification( $id, $rating ) ) {
+			return new WP_Error( 'wp_cortex_rating_failed', __( 'Could not save the lead rating. Bulk rating stopped.', 'wp-cortex' ), array( 'status' => 500 ) );
+		}
 
 		return true;
 	}

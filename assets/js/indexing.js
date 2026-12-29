@@ -32,6 +32,7 @@
 	var POLL_RUNNING = 3000;
 	var POLL_IDLE = 15000;
 
+	var lastStats = 0;
 	var busy = false;
 	var actionPending = false;
 	var lastRun = null;
@@ -237,7 +238,10 @@
 
 	function applyResponse( res ) {
 		renderRun( res.run, res.eligible );
-		renderStats( res.stats, res.stats_errors );
+		if ( res.stats ) {
+			lastStats = Date.now();
+			renderStats( res.stats, res.stats_errors );
+		}
 	}
 
 	function isRunning() {
@@ -264,7 +268,7 @@
 		clearTimeout( pollTimer );
 		pollTimer = null;
 
-		apiFetch( { path: restPath } ).then( function ( res ) {
+		apiFetch( { path: restPath + ( isRunning() && Date.now() - lastStats < 15000 ? '?view=progress' : '' ) } ).then( function ( res ) {
 			failures = 0;
 			showRequestError( '' );
 			applyResponse( res );

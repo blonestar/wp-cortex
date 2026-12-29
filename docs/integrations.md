@@ -105,7 +105,7 @@ Creates or updates a HubSpot contact for each lead. It needs the access token of
 
 Creates a Salesforce lead for each new lead through [Web-to-Lead](https://help.salesforce.com/s/articleView?id=sales.setting_up_web-to-lead.htm). It needs only the organization ID (Setup > Company Information, starts with `00D`), and Web-to-Lead must be on in Salesforce (Setup > Web-to-Lead). Tick **This is a sandbox organization** to send to a sandbox.
 
-- **New leads only.** Web-to-Lead can create a lead but not update it, so this integration offers only "New leads". The lead is sent as it is a moment after it was created; contact details the visitor adds later, status changes and the AI rating (unless leads are rated before the delivery runs) do not reach Salesforce.
+- **New leads only.** Web-to-Lead can create a lead but not update it, so this integration offers only "New leads". The first delivery is scheduled five minutes after creation to collect follow-up details. It uses the latest saved contact, status and rating at delivery time. Later changes stay in WordPress. Test deliveries run immediately.
 - **Standard fields.** First name, last name, company, email, phone, website, street (the lead's address) and description (the request and a link to the conversation), plus the **Lead source** from the settings (`Web` by default). Salesforce requires a last name and a company, so a missing one is sent as `[not provided]`.
 - **Custom fields.** One line per field in the settings: a value of the lead, `=`, and the Salesforce field. Web-to-Lead identifies a custom field by its ID (Setup > Object Manager > Lead > Fields & Relationships > the field; the ID starting with `00N` is in the address bar), for example:
 

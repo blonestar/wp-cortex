@@ -9,6 +9,7 @@ namespace WPCortex\Chat;
 
 use WPCortex\Leads\Attribution;
 use WPCortex\Leads\LeadPayload;
+use WPCortex\Storage\Lock;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -259,39 +260,55 @@ final class VisitorChatStore {
 	 * @param int   $id     Conversation ID.
 	 * @param array $items  Transcript items.
 	 * @param array $client Latest client addresses: ip and ip_forwarded (ClientIp::details()).
+	 * @param array|null $attribution Clean marketing touches for this message.
 	 */
-	public function append( int $id, array $items, array $client = array() ): void {
+	public function append( int $id, array $items, array $client = array(), ?array $attribution = null ): bool {
 		global $wpdb;
 
-		$table = self::table();
-		$row   = $wpdb->get_row( $wpdb->prepare( "SELECT transcript, search_text, message_count FROM {$table} WHERE id = %d", $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-		if ( ! $row ) {
-			return;
+		$key = 'visitor-' . $id;
+		if ( ! Lock::acquire( $key, 3 ) ) {
+			return false;
 		}
 
-		$transcript = json_decode( (string) $row['transcript'], true );
-		$transcript = array_merge( is_array( $transcript ) ? $transcript : array(), array_values( $items ) );
-		$new_user   = count( array_filter( $items, static fn( $item ) => 'user' === ( $item['role'] ?? '' ) ) );
-		$texts      = array_filter( array_map( static fn( $item ) => in_array( $item['role'] ?? '', array( 'user', 'assistant' ), true ) ? (string) ( $item['text'] ?? '' ) : '', $items ) );
-		$data       = array(
-			'transcript'    => wp_json_encode( array_slice( $transcript, -self::MAX_TRANSCRIPT_ITEMS ), self::JSON_FLAGS ),
-			'search_text'   => self::search_text( (string) $row['search_text'], $texts ),
-			'message_count' => (int) $row['message_count'] + $new_user,
-			'updated_at'    => current_time( 'mysql', true ),
-		);
+		try {
+			$table = self::table();
+			$row   = $wpdb->get_row( $wpdb->prepare( "SELECT transcript, search_text, message_count, attribution, lead_at FROM {$table} WHERE id = %d", $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
-		if ( $new_user ) {
-			$data['is_read'] = 0;
-		}
-
-		foreach ( array( 'ip' => 45, 'ip_forwarded' => 255 ) as $key => $max ) {
-			if ( isset( $client[ $key ] ) ) {
-				$data[ $key ] = substr( (string) $client[ $key ], 0, $max );
+			if ( ! $row ) {
+				return false;
 			}
-		}
 
-		$wpdb->update( $table, $data, array( 'id' => $id ) );
+			$transcript = json_decode( (string) $row['transcript'], true );
+			$transcript = array_merge( is_array( $transcript ) ? $transcript : array(), array_values( $items ) );
+			$new_user   = count( array_filter( $items, static fn( $item ) => 'user' === ( $item['role'] ?? '' ) ) );
+			$texts      = array_filter( array_map( static fn( $item ) => in_array( $item['role'] ?? '', array( 'user', 'assistant' ), true ) ? (string) ( $item['text'] ?? '' ) : '', $items ) );
+			$data       = array(
+				'transcript'    => wp_json_encode( array_slice( $transcript, -self::MAX_TRANSCRIPT_ITEMS ), self::JSON_FLAGS ),
+				'search_text'   => self::search_text( (string) $row['search_text'], $texts ),
+				'message_count' => (int) $row['message_count'] + $new_user,
+				'updated_at'    => current_time( 'mysql', true ),
+			);
+
+			if ( $new_user ) {
+				$data['is_read'] = 0;
+			}
+
+			foreach ( array( 'ip' => 45, 'ip_forwarded' => 255 ) as $key => $max ) {
+				if ( isset( $client[ $key ] ) ) {
+					$data[ $key ] = substr( (string) $client[ $key ], 0, $max );
+				}
+			}
+
+			if ( $attribution ) {
+				$stored = json_decode( (string) $row['attribution'], true );
+				$merged = Attribution::merge( is_array( $stored ) ? $stored : array(), $attribution, ! empty( $row['lead_at'] ) );
+				$data   = array_merge( $data, array( 'attribution' => wp_json_encode( $merged, self::JSON_FLAGS ) ), Attribution::columns( $merged ) );
+			}
+
+			return 1 === $wpdb->update( $table, $data, array( 'id' => $id ) );
+		} finally {
+			Lock::release( $key );
+		}
 	}
 
 	/**
@@ -413,64 +430,54 @@ final class VisitorChatStore {
 	public function save_contact( int $id, array $contact ): ?array {
 		global $wpdb;
 
-		$table  = self::table();
-		$stored = $wpdb->get_row( $wpdb->prepare( "SELECT contact, search_text, lead_at FROM {$table} WHERE id = %d", $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-		if ( ! $stored ) {
+		$key = 'visitor-' . $id;
+		if ( ! Lock::acquire( $key, 3 ) ) {
 			return null;
 		}
 
-		$current = json_decode( (string) $stored['contact'], true );
-		$merged  = array_merge( is_array( $current ) ? $current : array(), $contact );
-		$now     = current_time( 'mysql', true );
-		$data    = array(
-			'contact'     => wp_json_encode( $merged, self::JSON_FLAGS ),
-			'search_text' => self::search_text( (string) $stored['search_text'], $contact ),
-			'has_contact' => self::has_contact_details( $merged ) ? 1 : 0,
-			'is_read'     => 0,
-			'updated_at'  => $now,
-		);
+		try {
+			$table  = self::table();
+			$stored = $wpdb->get_row( $wpdb->prepare( "SELECT contact, search_text, lead_at FROM {$table} WHERE id = %d", $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
-		// The conversation becomes a lead the first time the visitor can be reached.
-		if ( self::can_be_reached( $merged ) && empty( $stored['lead_at'] ) ) {
-			$data['lead_at']     = $now;
-			$data['lead_status'] = 'new';
+			if ( ! $stored ) {
+				return null;
+			}
+
+			$current = json_decode( (string) $stored['contact'], true );
+			$merged  = array_merge( is_array( $current ) ? $current : array(), $contact );
+			$now     = current_time( 'mysql', true );
+			$data    = array(
+				'contact'     => wp_json_encode( $merged, self::JSON_FLAGS ),
+				'search_text' => self::search_text( (string) $stored['search_text'], $contact ),
+				'has_contact' => self::has_contact_details( $merged ) ? 1 : 0,
+				'is_read'     => 0,
+				'updated_at'  => $now,
+			);
+
+			// The conversation becomes a lead the first time the visitor can be reached.
+			if ( self::can_be_reached( $merged ) && empty( $stored['lead_at'] ) ) {
+				$data['lead_at']     = $now;
+				$data['lead_status'] = 'new';
+			}
+
+			if ( $current === $merged && ! isset( $data['lead_at'] ) ) {
+				return $merged;
+			}
+
+			if ( 1 !== $wpdb->update( $table, $data, array( 'id' => $id ) ) ) {
+				return null;
+			}
+
+			if ( isset( $data['lead_at'] ) ) {
+				LeadPayload::created( $id );
+			} elseif ( ! empty( $stored['lead_at'] ) && array_filter( $merged ) != array_filter( is_array( $current ) ? $current : array() ) ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- Same details in any order.
+				LeadPayload::updated( $id, 'contact' );
+			}
+
+			return $merged;
+		} finally {
+			Lock::release( $key );
 		}
-
-		$wpdb->update( $table, $data, array( 'id' => $id ) );
-
-		if ( isset( $data['lead_at'] ) ) {
-			LeadPayload::created( $id );
-		} elseif ( ! empty( $stored['lead_at'] ) && array_filter( $merged ) != array_filter( is_array( $current ) ? $current : array() ) ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- Same details in any order.
-			LeadPayload::updated( $id, 'contact' );
-		}
-
-		return $merged;
-	}
-
-	/**
-	 * Stores the marketing attribution the widget sent with a message, merged into the
-	 * stored one (Attribution::merge(); the touches no longer change once the
-	 * conversation is a lead), with the columns used by filters and reports.
-	 *
-	 * @param int   $id          Conversation ID.
-	 * @param array $attribution Clean attribution from Attribution::from_request().
-	 */
-	public function save_attribution( int $id, array $attribution ): void {
-		global $wpdb;
-
-		$table = self::table();
-		$row   = $wpdb->get_row( $wpdb->prepare( "SELECT attribution, lead_at FROM {$table} WHERE id = %d", $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-		if ( ! $row ) {
-			return;
-		}
-
-		$stored = json_decode( (string) $row['attribution'], true );
-		$merged = Attribution::merge( is_array( $stored ) ? $stored : array(), $attribution, ! empty( $row['lead_at'] ) );
-		$data   = array_merge( array( 'attribution' => wp_json_encode( $merged, self::JSON_FLAGS ) ), Attribution::columns( $merged ) );
-
-		$wpdb->update( $table, $data, array( 'id' => $id ) );
 	}
 
 	/**
@@ -479,10 +486,10 @@ final class VisitorChatStore {
 	 * @param int   $id     Conversation ID.
 	 * @param array $rating Clean rating: rating, score, intent and the details.
 	 */
-	public function save_qualification( int $id, array $rating ): void {
+	public function save_qualification( int $id, array $rating ): bool {
 		global $wpdb;
 
-		$wpdb->update(
+		$updated = $wpdb->update(
 			self::table(),
 			array(
 				'lead_rating'   => in_array( $rating['rating'] ?? '', self::LEAD_RATINGS, true ) ? $rating['rating'] : '',
@@ -494,7 +501,18 @@ final class VisitorChatStore {
 			array( 'id' => $id )
 		);
 
-		LeadPayload::updated( $id, 'rating' );
+		if ( 1 === $updated ) {
+			LeadPayload::updated( $id, 'rating' );
+			return true;
+		}
+
+		if ( false === $updated ) {
+			return false;
+		}
+
+		// An identical rating within the same second changes no columns.
+		$table = self::table();
+		return wp_json_encode( $rating, self::JSON_FLAGS ) === $wpdb->get_var( $wpdb->prepare( "SELECT qualification FROM {$table} WHERE id = %d AND qualified_at IS NOT NULL", $id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
 
 	/**
@@ -502,7 +520,7 @@ final class VisitorChatStore {
 	 *
 	 * @param array $args from, to (UTC dates on lead_at, empty for none), status, rating,
 	 *                    channel, search, orderby, order, page, per_page (0 for all) and
-	 *                    attribution (true to add the stored attribution of each lead).
+	 *                    attribution (include marketing data), export (build payloads in batches).
 	 * @return array{leads: array, total: int}
 	 */
 	public function query_leads( array $args ): array {
@@ -515,19 +533,42 @@ final class VisitorChatStore {
 		$per   = (int) ( $args['per_page'] ?? 20 );
 		$limit = $per > 0 ? $wpdb->prepare( ' LIMIT %d OFFSET %d', $per, ( max( 1, (int) ( $args['page'] ?? 1 ) ) - 1 ) * $per ) : '';
 		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE {$where}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$rows  = $wpdb->get_results( "SELECT * FROM {$table} WHERE {$where} ORDER BY {$order} {$dir}, id DESC{$limit}", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$export = ! empty( $args['export'] );
+		$full   = ! $export || has_filter( 'wp_cortex_lead_payload' );
+		$fields = $full ? '*' : 'id, contact, qualification, attribution, lead_rating, lead_score, lead_intent, qualified_at, lead_at, lead_status, admin_note, created_at, updated_at, message_count, post_id';
+		$query  = "FROM {$table} WHERE {$where} ORDER BY {$order} {$dir}, id DESC{$limit}";
+		$leads  = array();
 
-		$leads = array();
-
-		foreach ( (array) $rows as $row ) {
-			$lead = self::format_summary( $row );
-
-			if ( ! empty( $args['attribution'] ) ) {
-				$attribution         = json_decode( (string) $row['attribution'], true );
-				$lead['attribution'] = is_array( $attribution ) ? $attribution : array();
+		// Freeze order and membership once. A long export cannot repeat a row when new leads arrive.
+		$batches = array( $query );
+		if ( $export ) {
+			$ids     = $wpdb->get_col( "SELECT id {$query}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$batches = array();
+			foreach ( array_chunk( array_map( 'intval', $ids ), 100 ) as $batch ) {
+				$in        = implode( ',', $batch );
+				$batches[] = "FROM {$table} WHERE id IN ({$in}) AND lead_at IS NOT NULL ORDER BY FIELD(id, {$in})";
 			}
+		}
 
-			$leads[] = $lead;
+		foreach ( $batches as $batch ) {
+			$rows = $wpdb->get_results( "SELECT {$fields} {$batch}", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			foreach ( (array) $rows as $row ) {
+				if ( $full ) {
+					$lead = self::format_summary( $row );
+				} else {
+					$lead                  = $row;
+					$lead['contact']       = json_decode( (string) $row['contact'], true );
+					$lead['qualification'] = json_decode( (string) $row['qualification'], true );
+					$lead['page']          = self::page( (int) $row['post_id'] );
+				}
+
+				if ( $export || ! empty( $args['attribution'] ) ) {
+					$attribution         = json_decode( (string) $row['attribution'], true );
+					$lead['attribution'] = is_array( $attribution ) ? $attribution : array();
+				}
+
+				$leads[] = $export ? LeadPayload::build( $lead ) : $lead;
+			}
 		}
 
 		return array(
@@ -780,7 +821,11 @@ final class VisitorChatStore {
 			$values[] = $value;
 		}
 
-		$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET " . implode( ', ', $set ) . " WHERE id IN ({$in})", $values ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
+		$updated = $wpdb->query( $wpdb->prepare( "UPDATE {$table} SET " . implode( ', ', $set ) . " WHERE id IN ({$in})", $values ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
+
+		if ( false === $updated ) {
+			return 0;
+		}
 
 		foreach ( $changed as $lead_id ) {
 			LeadPayload::updated( $lead_id, 'status' );
@@ -790,24 +835,28 @@ final class VisitorChatStore {
 	}
 
 	/**
-	 * Deletes conversations.
+	 * Deletes conversations, optionally rechecking the retention cutoff at write time.
 	 *
-	 * @param int[] $ids Conversation IDs.
+	 * @param int[]  $ids    Conversation IDs.
+	 * @param string $cutoff UTC timestamp for retention, empty for explicit deletions.
 	 * @return int Number of deleted conversations.
 	 */
-	public function delete( array $ids ): int {
+	public function delete( array $ids, string $cutoff = '' ): int {
 		global $wpdb;
 
-		$ids = array_values( array_filter( array_map( 'absint', $ids ) ) );
-
-		if ( ! $ids ) {
-			return 0;
-		}
-
 		$table   = self::table();
-		$deleted = (int) $wpdb->query( "DELETE FROM {$table} WHERE id IN (" . implode( ',', $ids ) . ')' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$deleted = 0;
+		foreach ( array_unique( array_filter( array_map( 'absint', $ids ) ) ) as $id ) {
+			// MySQL does not return the IDs affected by a conditional bulk delete.
+			$sql = '' === $cutoff
+				? $wpdb->prepare( "DELETE FROM {$table} WHERE id = %d", $id ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				: $wpdb->prepare( "DELETE FROM {$table} WHERE id = %d AND updated_at < %s", $id, $cutoff ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
-		VisitorImages::delete( $ids );
+			if ( 1 === $wpdb->query( $sql ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				VisitorImages::delete( array( $id ) );
+				++$deleted;
+			}
+		}
 
 		return $deleted;
 	}
@@ -827,13 +876,16 @@ final class VisitorChatStore {
 
 		$table  = self::table();
 		$cutoff = gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
-		$ids    = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} WHERE updated_at < %s", $cutoff ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$count  = 0;
-
-		// In batches, so the images of every deleted conversation are removed too.
-		foreach ( array_chunk( $ids, 500 ) as $batch ) {
-			$count += $this->delete( $batch );
-		}
+		$cursor = 0;
+		do {
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} WHERE updated_at < %s AND id > %d ORDER BY id LIMIT 500", $cutoff, $cursor ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			if ( ! $ids ) {
+				break;
+			}
+			$count += $this->delete( $ids, $cutoff );
+			$cursor = (int) end( $ids );
+		} while ( 500 === count( $ids ) );
 
 		return $count;
 	}
