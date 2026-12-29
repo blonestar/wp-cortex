@@ -173,7 +173,7 @@ final class Indexer {
 
 		if ( $active && $prepared ) {
 			try {
-				$vectors = $this->embed_chunks( $prepared, $signature, $result );
+				$this->embed_chunks( $prepared, $signature, $result, $vectors );
 			} catch ( \Throwable $e ) {
 				$result['errors'][] = array(
 					'post_id' => 0,
@@ -336,10 +336,10 @@ final class Indexer {
 	 * @param array  $prepared  Writes by post and scope.
 	 * @param string $signature Embedding signature.
 	 * @param array  $result    Result counters (modified).
-	 * @return array<string, string> Chunk hash => packed vector.
+	 * @param array  $vectors   Packed vectors retained even on partial failure.
 	 * @throws \Throwable When the provider fails.
 	 */
-	private function embed_chunks( array $prepared, string $signature, array &$result ): array {
+	private function embed_chunks( array $prepared, string $signature, array &$result, array &$vectors ): void {
 		$texts = array();
 
 		foreach ( $prepared as $writes ) {
@@ -350,27 +350,21 @@ final class Indexer {
 			}
 		}
 
-		$vectors = array();
 		foreach ( Storage::SCOPES as $scope ) {
-			$vectors += Database::get( $scope )->find_embeddings( array_keys( $texts ), $signature );
+			$vectors += Database::get( $scope )->find_embeddings( array_keys( array_diff_key( $texts, $vectors ) ), $signature );
 		}
 
 		$missing = array_diff_key( $texts, $vectors );
-		if ( ! $missing ) {
-			return $vectors;
-		}
-
-		$hashes  = array_keys( $missing );
-		$created = $this->embeddings->embed( array_values( $missing ) );
-
-		foreach ( $hashes as $i => $hash ) {
-			if ( isset( $created[ $i ] ) ) {
+		foreach ( array_chunk( $missing, OpenAIEmbeddings::MAX_INPUTS, true ) as $batch ) {
+			$created = $this->embeddings->embed( array_values( $batch ) );
+			foreach ( array_keys( $batch ) as $i => $hash ) {
+				if ( ! isset( $created[ $i ] ) ) {
+					throw new \RuntimeException( 'The embedding provider returned an incomplete batch.' );
+				}
 				$vectors[ $hash ] = VectorCodec::pack( $created[ $i ] );
 				++$result['embedded_chunks'];
 			}
 		}
-
-		return $vectors;
 	}
 
 	/**

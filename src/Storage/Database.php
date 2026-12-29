@@ -9,6 +9,7 @@ namespace WPCortex\Storage;
 
 use PDO;
 use WPCortex\Indexing\Document;
+use WPCortex\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -266,6 +267,9 @@ final class Database {
 	public function stats(): array {
 		$q = fn( string $sql ) => $this->pdo->query( $sql );
 
+		$coverage = $this->pdo->prepare( 'SELECT COUNT(*) FROM chunks WHERE embedding IS NOT NULL AND embedding_model = ?' );
+		$coverage->execute( array( Settings::embedding_signature() ) );
+
 		$by_type = array();
 		foreach ( $q( 'SELECT subtype, COUNT(*) AS total FROM documents GROUP BY subtype ORDER BY total DESC' )->fetchAll() as $row ) {
 			$by_type[ $row['subtype'] ] = (int) $row['total'];
@@ -280,7 +284,7 @@ final class Database {
 		return array(
 			'documents'   => (int) $q( 'SELECT COUNT(*) FROM documents' )->fetchColumn(),
 			'chunks'      => (int) $q( 'SELECT COUNT(*) FROM chunks' )->fetchColumn(),
-			'embedded'    => (int) $q( 'SELECT COUNT(*) FROM chunks WHERE embedding IS NOT NULL' )->fetchColumn(),
+			'embedded'    => (int) $coverage->fetchColumn(),
 			'fields'      => (int) $q( 'SELECT COUNT(*) FROM fields' )->fetchColumn(),
 			'by_type'     => $by_type,
 			'last_update' => (string) $q( 'SELECT MAX(indexed_at) FROM documents' )->fetchColumn(),

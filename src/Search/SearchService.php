@@ -35,6 +35,9 @@ final class SearchService {
 
 	private const MAX_TERMS = 32;
 
+	/** Query vectors reused within one search service (one chat turn). */
+	private array $queries = array();
+
 	/**
 	 * Constructor.
 	 *
@@ -52,7 +55,7 @@ final class SearchService {
 		$provider = null;
 
 		if ( Settings::get( 'embeddings_enabled' ) ) {
-			$openai   = new OpenAIEmbeddings();
+			$openai   = new OpenAIEmbeddings( true );
 			$provider = $openai->is_configured() ? $openai : null;
 		}
 
@@ -658,6 +661,10 @@ final class SearchService {
 	 * @return float[]|null
 	 */
 	private function embed_query( string $query ): ?array {
+		if ( isset( $this->queries[ $query ] ) ) {
+			return $this->queries[ $query ];
+		}
+
 		if ( ! $this->embeddings || ! $this->embeddings->is_configured() ) {
 			return null;
 		}
@@ -665,10 +672,16 @@ final class SearchService {
 		try {
 			$vectors = $this->embeddings->embed( array( $query ) );
 		} catch ( \Throwable $e ) {
+			$this->embeddings = null;
 			return null;
 		}
 
-		return ! empty( $vectors[0] ) ? array_values( $vectors[0] ) : null;
+		if ( empty( $vectors[0] ) ) {
+			return null;
+		}
+		$this->queries[ $query ] = array_values( $vectors[0] );
+
+		return $this->queries[ $query ];
 	}
 
 	/**

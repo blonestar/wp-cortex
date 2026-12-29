@@ -23,7 +23,7 @@ final class OpenAIEmbeddings implements EmbeddingProvider {
 	/**
 	 * Inputs per request (the API accepts up to 2048).
 	 */
-	private const MAX_INPUTS = 96;
+	public const MAX_INPUTS = 96;
 
 	private const MAX_ATTEMPTS = 3;
 
@@ -31,6 +31,11 @@ final class OpenAIEmbeddings implements EmbeddingProvider {
 	 * Total tokens consumed by this instance.
 	 */
 	public int $tokens_used = 0;
+
+	/**
+	 * Interactive searches fall back promptly. Background batches may retry.
+	 */
+	public function __construct( private bool $interactive = false ) {}
 
 	public function is_configured(): bool {
 		return '' !== self::api_key();
@@ -87,7 +92,7 @@ final class OpenAIEmbeddings implements EmbeddingProvider {
 			$response = wp_remote_post(
 				self::ENDPOINT,
 				array(
-					'timeout' => 60,
+					'timeout' => $this->interactive ? 5 : 60,
 					'headers' => array(
 						'Authorization' => 'Bearer ' . self::api_key(),
 						'Content-Type'  => 'application/json',
@@ -103,7 +108,7 @@ final class OpenAIEmbeddings implements EmbeddingProvider {
 			}
 
 			$retryable = 0 === $code || 429 === $code || $code >= 500;
-			if ( ! $retryable || $attempt >= self::MAX_ATTEMPTS ) {
+			if ( $this->interactive || ! $retryable || $attempt >= self::MAX_ATTEMPTS ) {
 				throw new \RuntimeException( $this->error_message( $response, $code ) );
 			}
 
