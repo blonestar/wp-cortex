@@ -6,6 +6,7 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Fixed
 
+- Conversation deletion removes attachments only after a confirmed database deletion. Retention rechecks recent activity and scans in batches.
 - Failed lead rating and status writes no longer trigger CRM updates. Bulk rating stops on a failed write or a repeated lead.
 - Visitor messages and contact changes share a short per-conversation lock. The conversion message contributes its campaign before attribution freezes. Partial contact updates are accepted and failed writes no longer report success.
 - Scheduled posts require confirmation. Scheduling rejects invalid dates and times too close to publication.

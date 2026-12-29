@@ -812,24 +812,28 @@ final class VisitorChatStore {
 	}
 
 	/**
-	 * Deletes conversations.
+	 * Deletes conversations, optionally rechecking the retention cutoff at write time.
 	 *
-	 * @param int[] $ids Conversation IDs.
+	 * @param int[]  $ids    Conversation IDs.
+	 * @param string $cutoff UTC timestamp for retention, empty for explicit deletions.
 	 * @return int Number of deleted conversations.
 	 */
-	public function delete( array $ids ): int {
+	public function delete( array $ids, string $cutoff = '' ): int {
 		global $wpdb;
 
-		$ids = array_values( array_filter( array_map( 'absint', $ids ) ) );
-
-		if ( ! $ids ) {
-			return 0;
-		}
-
 		$table   = self::table();
-		$deleted = (int) $wpdb->query( "DELETE FROM {$table} WHERE id IN (" . implode( ',', $ids ) . ')' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$deleted = 0;
+		foreach ( array_unique( array_filter( array_map( 'absint', $ids ) ) ) as $id ) {
+			// MySQL does not return the IDs affected by a conditional bulk delete.
+			$sql = '' === $cutoff
+				? $wpdb->prepare( "DELETE FROM {$table} WHERE id = %d", $id ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				: $wpdb->prepare( "DELETE FROM {$table} WHERE id = %d AND updated_at < %s", $id, $cutoff ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
-		VisitorImages::delete( $ids );
+			if ( 1 === $wpdb->query( $sql ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				VisitorImages::delete( array( $id ) );
+				++$deleted;
+			}
+		}
 
 		return $deleted;
 	}
@@ -849,13 +853,16 @@ final class VisitorChatStore {
 
 		$table  = self::table();
 		$cutoff = gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
-		$ids    = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} WHERE updated_at < %s", $cutoff ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$count  = 0;
-
-		// In batches, so the images of every deleted conversation are removed too.
-		foreach ( array_chunk( $ids, 500 ) as $batch ) {
-			$count += $this->delete( $batch );
-		}
+		$cursor = 0;
+		do {
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} WHERE updated_at < %s AND id > %d ORDER BY id LIMIT 500", $cutoff, $cursor ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			if ( ! $ids ) {
+				break;
+			}
+			$count += $this->delete( $ids, $cutoff );
+			$cursor = (int) end( $ids );
+		} while ( 500 === count( $ids ) );
 
 		return $count;
 	}
