@@ -207,13 +207,15 @@ Blocks and patterns (`Chat\Tools\Admin\BlockCatalog`): a block can only be inser
 
 ### Saving, publishing and previewing
 
+If an edit fails, review any partial changes before requesting a new save. That reply skips saving, preview and navigation.
+
 On request the chat can also save the post open in the editor. These tools do not write to the database either: they add a `save_post` UI action (`Chat\Tools\Admin\EditorSave`) and `chat.js` saves the post through the editor (`core/editor` `editPost()` for the status and date, then `savePost()`), exactly as the editor's own buttons do, so the user's capabilities, revisions, meta boxes and save hooks all apply.
 
 | Tool | Does | Confirmation card |
 |---|---|---|
-| `save_post` | saves the post with the status it has in the editor (Save draft / Update) | when the post is published or private, or its status was changed to one of those in the editor |
-| `publish_post` | publishes the post, or schedules it with `date` (`YYYY-MM-DD HH:MM`, site time, in the future); needs `publish_post` for the post, and refuses a post that is already published | always |
-| `set_post_status` | switches the post to `draft` (also unpublish, unschedule) or `pending` and saves it | when the post is published or private |
+| `save_post` | saves the post with the status it has in the editor (Save draft / Update) | when the post is published, private or scheduled, or its status was changed to one of those in the editor |
+| `publish_post` | publishes the post, or schedules it with `date` (`YYYY-MM-DD HH:MM`, site time, at least two minutes ahead when confirmed); needs `publish_post` for the post, and refuses a post that is already published | always |
+| `set_post_status` | switches the post to `draft` (also unpublish, unschedule) or `pending` and saves it | when the post is published, private or scheduled |
 | `preview_post` | prepares a preview like the Preview button (`__unstableSaveForPreview()`: a draft is saved, changes of a published post are autosaved) and shows a link in the chat | never |
 
 A save that changes what visitors see never runs on the model's call. The tool adds an action card (`ConfirmableTool`, see below) and its `run_confirmed()` checks the user's capabilities again and returns the UI action in the `ui_action` key of its result; `ChatAgent::resolve_action()` takes it out and returns it with the UI actions of the reply. Only that action has `confirmed: true`, and `chat.js` refuses to save a post that is or would become published without it. The card of such a tool is marked `client` and shows "Sent to the editor" instead of "Done", because the save itself happens in the browser.

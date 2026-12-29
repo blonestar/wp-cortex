@@ -39,7 +39,7 @@ final class SavePost extends AdminTool implements ConfirmableTool {
 	 * What else decides whether and how the tool runs.
 	 */
 	public function availability_note(): string {
-		return __( 'Only while the block editor of a post is open. A draft is saved right away; changes to a published post are saved only after you confirm them in the chat.', 'wp-cortex' );
+		return __( 'Only while the block editor of a post is open. A draft is saved right away; changes to a published or scheduled post are saved only after you confirm them in the chat.', 'wp-cortex' );
 	}
 
 	/**
@@ -48,7 +48,7 @@ final class SavePost extends AdminTool implements ConfirmableTool {
 	 * @param ToolContext $context Turn context.
 	 */
 	public function description( ToolContext $context ): string {
-		return 'Saves the post open in the editor with everything changed there, keeping its status (like the Save draft or Update button). A draft or pending post is saved right away. For a published post the changes would go live, so the user sees an action card and the post is saved only after they confirm it. It does not publish a draft (publish_post) or change the status (set_post_status).' . EditorSave::state_line( $this->admin( $context ) );
+		return 'Saves the post open in the editor with everything changed there, keeping its status (like the Save draft or Update button). A draft or pending post is saved right away. For a published or scheduled post the changes would go live, so the user sees an action card and the post is saved only after they confirm it. It does not publish a draft (publish_post) or change the status (set_post_status).' . EditorSave::state_line( $this->admin( $context ) );
 	}
 
 	/**
@@ -82,6 +82,17 @@ final class SavePost extends AdminTool implements ConfirmableTool {
 		// A scheduled post goes online on its own later.
 		if ( $invalid && ( 'future' === $post->post_status || 'future' === $edited ) ) {
 			return EditorSave::invalid_error( $invalid );
+		}
+
+		if ( 'future' === $post->post_status || 'future' === $edited ) {
+			return EditorSave::card(
+				$admin,
+				$this->name(),
+				__( 'Save changes to the scheduled post', 'wp-cortex' ),
+				/* translators: %s: post title */
+				sprintf( __( 'Save all editor changes to “%s”, including any change to the publication schedule or status.', 'wp-cortex' ), EditorSave::title( $post ) ),
+				array( 'post_id' => $post->ID )
+			);
 		}
 
 		if ( ! EditorSave::is_live( $post->post_status ) && ! EditorSave::is_live( $edited ) ) {

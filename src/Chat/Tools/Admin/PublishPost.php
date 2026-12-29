@@ -74,7 +74,7 @@ final class PublishPost extends AdminTool implements ConfirmableTool {
 			'properties' => array(
 				'date' => array(
 					'type'        => 'string',
-					'description' => 'Only to schedule: when the post is published, in site time, as "YYYY-MM-DD HH:MM". It must be in the future. Omit it to publish now.',
+					'description' => 'Only to schedule: when the post is published, in site time, as "YYYY-MM-DD HH:MM". Allow at least two minutes until publication at confirmation. Omit it to publish now.',
 				),
 			),
 		);
@@ -175,8 +175,9 @@ final class PublishPost extends AdminTool implements ConfirmableTool {
 				return new \WP_Error( 'wp_cortex_invalid_date', $date );
 			}
 
-			$action['status'] = 'future';
-			$action['date']   = $date->format( self::EDITOR_DATE );
+			$action['status']    = 'future';
+			$action['timestamp'] = $date->getTimestamp();
+			$action['date']      = $date->format( self::EDITOR_DATE );
 		}
 
 		return EditorSave::confirmed( $input, 'publish_post', $action );
@@ -191,12 +192,13 @@ final class PublishPost extends AdminTool implements ConfirmableTool {
 	private static function parse_date( string $raw ) {
 		$date = preg_match( '/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/', $raw ) ? date_create_immutable( $raw, wp_timezone() ) : false;
 
-		if ( ! $date ) {
+		$expected = str_replace( ' ', 'T', $raw ) . ( 16 === strlen( $raw ) ? ':00' : '' );
+		if ( ! $date || $date->format( self::EDITOR_DATE ) !== $expected ) {
 			return __( 'The date must be given as "YYYY-MM-DD HH:MM" in site time.', 'wp-cortex' );
 		}
 
-		if ( $date->getTimestamp() <= time() ) {
-			return __( 'The date is not in the future. Omit the date to publish now, or ask the user for a later date.', 'wp-cortex' );
+		if ( $date->getTimestamp() < time() + 120 ) {
+			return __( 'Choose a time at least two minutes in the future.', 'wp-cortex' );
 		}
 
 		return $date;

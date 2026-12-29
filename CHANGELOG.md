@@ -6,6 +6,7 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Fixed
 
+- Scheduled posts require confirmation. Scheduling rejects invalid dates and times too close to publication.
 - Incomplete editor changes stop automatic saving, preview and navigation for that reply.
 - Admin action cards require an atomic claim. Decisions survive provider failures and long tool turns retain their initiating message.
 - Long documents no longer crowd out other results. Chunk overlap fits within the configured size and progress polling refreshes full statistics less often.

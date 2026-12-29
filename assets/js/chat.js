@@ -1243,7 +1243,10 @@
 		var select = editor.select;
 		var edits = {};
 		if ( 'publish' === action.mode ) {
-			edits.status = 'future' === action.status && action.date ? 'future' : 'publish';
+			edits.status = 'future' === action.status ? 'future' : 'publish';
+			if ( 'future' === edits.status && ( ! action.date || ! ( action.timestamp * 1000 >= Date.now() + 90000 ) ) ) {
+				return fail( __( 'Choose a later publication time and request a new schedule.', 'wp-cortex' ) );
+			}
 			if ( 'future' === edits.status ) {
 				edits.date = String( action.date );
 			} else if ( 'function' === typeof select.isEditedPostBeingScheduled && select.isEditedPostBeingScheduled() ) {
@@ -1265,7 +1268,7 @@
 			if ( ( isLiveStatus( target ) || 'future' === target ) && editor.blocks && invalidBlockCount( editor.blocks ) ) {
 				return fail( __( 'The post was not saved: some blocks are invalid ("Block contains unexpected or invalid content"). Ask the assistant to recover, remove or show them, or fix them in the editor.', 'wp-cortex' ) );
 			}
-			if ( true !== action.confirmed && ( isLiveStatus( saved ) || isLiveStatus( target ) ) ) {
+			if ( true !== action.confirmed && ( isLiveStatus( saved ) || isLiveStatus( target ) || saved === 'future' || target === 'future' ) ) {
 				return fail( __( 'The post was not saved: this change affects the published post and needs your confirmation. Ask again to get a confirmation card.', 'wp-cortex' ) );
 			}
 			if ( 'function' === typeof select.isPostLocked && select.isPostLocked() ) {
@@ -1315,8 +1318,9 @@
 			var status = String( select.getCurrentPostAttribute( 'status' ) || '' );
 			var ok = 'function' !== typeof select.didPostSaveRequestSucceed || select.didPostSaveRequestSucceed();
 			// The status asked for must be the saved one ("publish" with a later date becomes "future").
-			if ( edits.status && status !== edits.status && ! ( 'publish' === edits.status && 'future' === status ) ) {
-				ok = false;
+			if ( ok && edits.status && status !== edits.status && ! ( 'publish' === edits.status && 'future' === status ) ) {
+				/* translators: %s: saved WordPress post status */
+				return fail( __( 'WordPress saved the post with an unexpected status of %s. Check the editor.', 'wp-cortex' ).replace( '%s', status ) );
 			}
 			if ( ! ok ) {
 				var error = null;

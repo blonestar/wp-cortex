@@ -53,7 +53,7 @@ final class SetPostStatus extends AdminTool implements ConfirmableTool {
 	 * @param ToolContext $context Turn context.
 	 */
 	public function description( ToolContext $context ): string {
-		return 'Changes the status of the post open in the editor to "draft" (switch to draft, unpublish, unschedule) or "pending" (submit for review) and saves it with everything changed in the editor. A published post would disappear from the site, so the user sees an action card and it runs only after they confirm it; other posts are saved right away. To publish or schedule use publish_post.' . EditorSave::state_line( $this->admin( $context ) );
+		return 'Changes the status of the post open in the editor to "draft" (switch to draft, unpublish, unschedule) or "pending" (submit for review) and saves it with everything changed in the editor. This removes a live post from the site or cancels scheduled publication, so the user sees an action card and it runs only after they confirm it; other posts are saved right away. To publish or schedule use publish_post.' . EditorSave::state_line( $this->admin( $context ) );
 	}
 
 	/**
@@ -83,7 +83,7 @@ final class SetPostStatus extends AdminTool implements ConfirmableTool {
 	 * @return string[]
 	 */
 	public function instructions( ToolContext $context ): array {
-		return array( 'Call set_post_status only when the user asks to switch the post open in the editor to draft, unpublish or unschedule it, or submit it for review. For a published post it needs the user\'s confirmation on the action card: do not claim the post was taken offline.' );
+		return array( 'Call set_post_status only when the user asks to switch the post open in the editor to draft, unpublish or unschedule it, or submit it for review. For a published or scheduled post it needs the user\'s confirmation on the action card: do not claim the post was taken offline.' );
 	}
 
 	/**
@@ -116,7 +116,7 @@ final class SetPostStatus extends AdminTool implements ConfirmableTool {
 			'status' => $status,
 		);
 
-		if ( ! EditorSave::is_live( $post->post_status ) ) {
+		if ( 'future' !== $post->post_status && ! EditorSave::is_live( $post->post_status ) ) {
 			EditorSave::queue( $admin, $action );
 
 			return array(
@@ -131,9 +131,9 @@ final class SetPostStatus extends AdminTool implements ConfirmableTool {
 		return EditorSave::card(
 			$admin,
 			$this->name(),
-			'draft' === $status ? __( 'Switch the published post to draft', 'wp-cortex' ) : __( 'Switch the published post to pending review', 'wp-cortex' ),
+			'draft' === $status ? __( 'Switch the post to draft', 'wp-cortex' ) : __( 'Switch the post to pending review', 'wp-cortex' ),
 			/* translators: %s: post title */
-			sprintf( __( '“%s” is live on the site. It is taken offline (visitors get a "not found" page) and saved with everything changed in the editor.', 'wp-cortex' ), $title ),
+			sprintf( __( 'This takes “%s” offline or cancels its schedule and saves everything changed in the editor.', 'wp-cortex' ), $title ),
 			array(
 				'post_id' => $post->ID,
 				'status'  => $status,
