@@ -124,9 +124,10 @@ final class Indexer {
 	 *
 	 * @param int[]       $post_ids Post IDs.
 	 * @param string|null $run_id   Index run ID; marks documents as seen by the run.
+	 * @param bool        $local_only Skip external embedding calls during initial setup.
 	 * @return array{indexed: int, skipped: int, removed: int, failed: int, embedded_chunks: int, tokens: int, errors: array<int, array{post_id: int, message: string}>}
 	 */
-	public function index_posts( array $post_ids, ?string $run_id = null ): array {
+	public function index_posts( array $post_ids, ?string $run_id = null, bool $local_only = false ): array {
 		$result = array(
 			'indexed'         => 0,
 			'skipped'         => 0,
@@ -139,7 +140,7 @@ final class Indexer {
 
 		$tokens_before = $this->embeddings instanceof OpenAIEmbeddings ? $this->embeddings->tokens_used : 0;
 		$signature     = Settings::embedding_signature();
-		$wanted        = (bool) Settings::get( 'embeddings_enabled' );
+		$wanted        = ! $local_only && (bool) Settings::get( 'embeddings_enabled' );
 		$active        = $wanted && $this->embeddings->is_configured();
 
 		if ( $wanted && ! $active ) {

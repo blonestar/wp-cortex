@@ -46,9 +46,13 @@ WP Cortex is a memory layer for WordPress. It indexes site content into a local 
 
 1. Copy the plugin into `wp-content/plugins/wp-cortex` and activate it.
 2. Check **Cortex > Settings > Advanced > Storage**: the plugin stores its databases outside the web root when it can (see [Data directory](#data-directory)); if it falls back to uploads, define `WP_CORTEX_DATA_DIR` in `wp-config.php` with a path outside the web root.
-3. Add an OpenAI API key under Settings > Connectors (or via env/constant).
+3. Optionally add an OpenAI API key under Settings > Connectors (or via env/constant).
 4. Open **Cortex > Settings** (the last item of the Cortex menu), choose post types and sources on the Indexing tab, and save.
 5. Open **Indexing > Status & stats** on the same screen and click Sync (or run `wp cortex index`).
+
+On first activation with no saved settings or index files, WP-Cron schedules a local text and field index of the selected content. This run skips embedding requests. Subsequent syncs use your embedding settings. Reopening the plugin or reactivating it does not rebuild an existing index.
+
+Automatic setup requires writable empty databases outside the resolved web root, or anonymous HTTP 403/404 responses for both database files and their WAL and shared-memory files, with no directory listing. Missing files, redirects, ambiguous responses and failed checks block automatic setup. Verify your server configuration and use **Check again** in Storage to retry. Manual Sync supersedes setup. On hosts without a functioning cron runner use manual Sync after checking storage. A loopback check cannot verify every external proxy or web server alias.
 
 ## Releases and updates
 

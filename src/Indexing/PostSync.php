@@ -300,7 +300,7 @@ final class PostSync {
 	 * Leave work durable until acknowledged. A pending event also covers worker crashes.
 	 */
 	public function process_queue(): void {
-		if ( ! self::entries() ) {
+		if ( get_option( IndexRun::INITIAL_OPTION ) || ! self::entries() ) {
 			return;
 		}
 

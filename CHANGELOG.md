@@ -11,6 +11,10 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 - Background workers and CLI runs stop when replaced. Starts and rebuilds respect the active writer lock.
 - Incomplete scans fail before stale cleanup. A failed SQLite delete rolls back before the next document.
 
+### Added
+
+- Fresh installations build a local text index in the background after storage verification. Blocked setup can be retried from Storage.
+
 ## [0.15.0] - 2026-10-15
 
 ### Added

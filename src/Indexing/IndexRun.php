@@ -21,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
  */
 final class IndexRun {
 
+	public const INITIAL_HOOK = 'wp_cortex_initial_index';
+	public const INITIAL_OPTION = 'wp_cortex_initial_index';
 	public const OPTION = 'wp_cortex_index_run';
 	public const LOCK   = 'index';
 
@@ -39,6 +41,37 @@ final class IndexRun {
 		$state = get_option( self::OPTION, null );
 
 		return is_array( $state ) ? $state : null;
+	}
+
+	/**
+	 * One local-only run on fresh installs. A storage recheck can retry a blocked start.
+	 */
+	public static function initial(): void {
+		if ( ! get_option( self::INITIAL_OPTION ) || ! Lock::acquire( self::LOCK ) ) {
+			return;
+		}
+
+		try {
+			if ( self::state() ) {
+				delete_option( self::INITIAL_OPTION );
+				return;
+			}
+
+			if ( ! Storage::ready_for_initial_index() ) {
+				update_option( self::INITIAL_OPTION, 'blocked', false );
+				return;
+			}
+
+			self::begin( 'initial' );
+			delete_option( self::INITIAL_OPTION );
+		} catch ( \Throwable $e ) {
+			update_option( self::INITIAL_OPTION, 'blocked', false );
+			return;
+		} finally {
+			Lock::release( self::LOCK );
+		}
+
+		IndexWorker::dispatch();
 	}
 
 	/**
@@ -62,7 +95,9 @@ final class IndexRun {
 				throw new \RuntimeException( 'Resume or cancel the current index run first.' );
 			}
 
-			return self::begin( $mode );
+			$state = self::begin( $mode );
+			delete_option( self::INITIAL_OPTION );
+			return $state;
 		} finally {
 			Lock::release( self::LOCK );
 		}
@@ -150,7 +185,7 @@ final class IndexRun {
 					$state['status']      = 'completed';
 					$state['finished_at'] = time();
 				} else {
-					$result = ( new Indexer() )->index_posts( $ids, $state['id'] );
+					$result = ( new Indexer() )->index_posts( $ids, $state['id'], 'initial' === $state['mode'] );
 
 					foreach ( array( 'indexed', 'skipped', 'removed', 'failed', 'embedded_chunks', 'tokens' ) as $key ) {
 						$state[ $key ] += $result[ $key ];

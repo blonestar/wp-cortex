@@ -62,6 +62,8 @@ final class Plugin {
 		VisitorChatStore::maybe_upgrade();
 		IssueReportStore::maybe_upgrade();
 
+		add_action( IndexRun::INITIAL_HOOK, array( IndexRun::class, 'initial' ) );
+		add_action( 'admin_notices', array( self::class, 'initial_notice' ) );
 		add_action( VisitorChatStore::PURGE_HOOK, array( self::class, 'purge_visitor_chats' ) );
 		add_action( 'admin_init', array( self::class, 'privacy_policy_content' ) );
 		add_action( 'admin_init', array( self::class, 'relocate_data_dir' ) );
@@ -155,21 +157,45 @@ final class Plugin {
 	}
 
 	/**
+	 * Explain a skipped first run without silently enabling later writes.
+	 */
+	public static function initial_notice(): void {
+		if ( current_user_can( 'manage_options' ) && 'blocked' === get_option( IndexRun::INITIAL_OPTION ) ) {
+			printf(
+				'<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
+				esc_html__( 'WP Cortex paused automatic indexing because it could not verify private, writable storage. Check storage again or run Sync manually after verifying the directory.', 'wp-cortex' ),
+				esc_url( Admin\SettingsPage::storage_url() ),
+				esc_html__( 'Check storage', 'wp-cortex' )
+			);
+		}
+	}
+
+	/**
 	 * Activation: prepare the protected data directory and default settings.
 	 */
 	public static function activate(): void {
-		add_option( Settings::OPTION, Settings::defaults(), '', false );
+		$fresh = add_option( Settings::OPTION, Settings::defaults(), '', false );
 		Storage::ensure_data_dir();
 		ConversationStore::install();
 		SkillStore::install();
 		VisitorChatStore::install();
 		IssueReportStore::install();
+
+		if ( $fresh && ! IndexRun::state() && ! is_file( Storage::db_path( 'admin' ) ) && ! is_file( Storage::db_path( 'public' ) ) ) {
+			add_option( IndexRun::INITIAL_OPTION, 'pending', '', false );
+		}
+		if ( 'pending' === get_option( IndexRun::INITIAL_OPTION ) && ! wp_next_scheduled( IndexRun::INITIAL_HOOK ) ) {
+			if ( ! wp_schedule_single_event( time(), IndexRun::INITIAL_HOOK ) ) {
+				update_option( IndexRun::INITIAL_OPTION, 'blocked', false );
+			}
+		}
 	}
 
 	/**
 	 * Deactivation: stop background work. Data is kept until uninstall.
 	 */
 	public static function deactivate(): void {
+		wp_clear_scheduled_hook( IndexRun::INITIAL_HOOK );
 		wp_unschedule_hook( PostSync::RETRY_HOOK );
 		wp_clear_scheduled_hook( PostSync::CRON_HOOK );
 		wp_clear_scheduled_hook( IndexWorker::CRON_HOOK );

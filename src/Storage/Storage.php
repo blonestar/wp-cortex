@@ -291,6 +291,49 @@ final class Storage {
 	}
 
 	/**
+	 * Require a resolved private path or explicit denial for both new databases
+	 * and their live SQLite side files. Never trust a cached or incomplete probe.
+	 */
+	public static function ready_for_initial_index(): bool {
+		$dir  = realpath( self::ensure_data_dir() );
+		$root = ! empty( $_SERVER['DOCUMENT_ROOT'] ) ? realpath( $_SERVER['DOCUMENT_ROOT'] ) : false;
+
+		if ( ! $dir || ! is_writable( $dir ) ) {
+			return false;
+		}
+
+		foreach ( self::SCOPES as $scope ) {
+			if ( is_link( self::db_path( $scope ) ) || Database::get( $scope )->stats()['documents'] ) {
+				return false;
+			}
+		}
+
+		$url = self::data_dir_url();
+		if ( null === $url ) {
+			return $root && ! str_starts_with( trailingslashit( wp_normalize_path( $dir ) ), trailingslashit( wp_normalize_path( $root ) ) );
+		}
+
+		$report = self::exposure_report( true );
+		if ( 'ok' !== $report['status'] || self::SCOPES !== $report['present'] ) {
+			return false;
+		}
+
+		foreach ( self::SCOPES as $scope ) {
+			foreach ( array( '-wal', '-shm' ) as $suffix ) {
+				if ( ! is_file( self::db_path( $scope ) . $suffix ) ) {
+					return false;
+				}
+				$response = self::probe( $url . '/' . $scope . '.sqlite' . $suffix, 16, array() );
+				if ( ! in_array( wp_remote_retrieve_response_code( $response ), array( 403, 404 ), true ) ) {
+					return false;
+				}
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Whether a database file can be downloaded over HTTP, from the cached exposure report.
 	 *
 	 * @return bool|null True if exposed, false if protected, null if it could not be determined.
@@ -342,7 +385,9 @@ final class Storage {
 		$base_url = self::data_dir_url();
 
 		if ( null === $base_url ) {
-			$report['status'] = 'outside';
+			$root = ! empty( $_SERVER['DOCUMENT_ROOT'] ) ? realpath( $_SERVER['DOCUMENT_ROOT'] ) : false;
+			$dir  = realpath( self::data_dir() );
+			$report['status'] = $root && $dir && ! str_starts_with( trailingslashit( wp_normalize_path( $dir ) ), trailingslashit( wp_normalize_path( $root ) ) ) ? 'outside' : 'unknown';
 		} else {
 			$report['checks'][] = self::check_directory( $base_url );
 
@@ -356,7 +401,7 @@ final class Storage {
 
 			if ( in_array( 'exposed', $statuses, true ) ) {
 				$report['status'] = 'exposed';
-			} elseif ( in_array( 'unknown', $statuses, true ) ) {
+			} elseif ( in_array( 'unknown', $statuses, true ) || in_array( 'missing', $statuses, true ) ) {
 				$report['status'] = 'unknown';
 			}
 		}
@@ -403,7 +448,7 @@ final class Storage {
 		$code = (int) wp_remote_retrieve_response_code( $response );
 
 		if ( 200 !== $code ) {
-			return self::check_result( 'directory', 'protected', $code );
+			return self::check_result( 'directory', in_array( $code, array( 403, 404 ), true ) ? 'protected' : 'unknown', $code );
 		}
 
 		$listed = false !== strpos( wp_remote_retrieve_body( $response ), '.sqlite' );
@@ -429,7 +474,7 @@ final class Storage {
 		$code   = (int) wp_remote_retrieve_response_code( $response );
 		$sqlite = in_array( $code, array( 200, 206 ), true ) && 0 === strpos( wp_remote_retrieve_body( $response ), 'SQLite format 3' );
 
-		return self::check_result( $scope, $sqlite ? 'exposed' : 'protected', $code );
+		return self::check_result( $scope, $sqlite ? 'exposed' : ( in_array( $code, array( 403, 404 ), true ) ? 'protected' : 'unknown' ), $code );
 	}
 
 	/**
@@ -445,7 +490,7 @@ final class Storage {
 			$url,
 			array(
 				'timeout'             => 5,
-				'sslverify'           => false,
+				'redirection'         => 0,
 				'limit_response_size' => $limit,
 				'headers'             => $headers,
 				'cookies'             => array(),

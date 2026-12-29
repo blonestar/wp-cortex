@@ -232,7 +232,11 @@ final class IndexController {
 	 */
 	public function storage_check( WP_REST_Request $request ) {
 		try {
-			return rest_ensure_response( Storage::exposure_report( 'POST' === $request->get_method() ) );
+			$force = 'POST' === $request->get_method();
+			if ( $force && get_option( IndexRun::INITIAL_OPTION ) ) {
+				IndexRun::initial();
+			}
+			return rest_ensure_response( Storage::exposure_report( $force ) );
 		} catch ( \Throwable $e ) {
 			return $this->error( $e );
 		}
