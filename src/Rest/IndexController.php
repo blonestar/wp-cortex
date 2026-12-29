@@ -128,9 +128,13 @@ final class IndexController {
 	 *
 	 * @return WP_REST_Response|WP_Error
 	 */
-	public function status() {
+	public function status( WP_REST_Request $request ) {
 		try {
 			IndexWorker::ensure( true );
+			$run = IndexRun::state();
+			if ( 'progress' === $request->get_param( 'view' ) && 'running' === ( $run['status'] ?? '' ) ) {
+				return rest_ensure_response( array( 'run' => $run ) );
+			}
 
 			return rest_ensure_response( $this->payload() );
 		} catch ( \Throwable $e ) {

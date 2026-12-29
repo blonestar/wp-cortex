@@ -391,7 +391,7 @@ final class SearchService {
 			JOIN chunks c ON c.id = chunks_fts.rowid
 			JOIN documents d ON d.id = c.document_id
 			WHERE chunks_fts MATCH ?" . $where['sql'] . '
-			ORDER BY bm25 LIMIT ' . (int) $pool;
+			ORDER BY bm25';
 		$stmt   = $this->db->pdo()->prepare( $sql );
 
 		foreach ( array( ' AND ', ' OR ' ) as $i => $glue ) {
@@ -400,7 +400,13 @@ final class SearchService {
 			}
 
 			$stmt->execute( array_merge( array( implode( $glue, $quoted ) ), $where['params'] ) );
-			$rows = $stmt->fetchAll();
+			$rows = array();
+			while ( $row = $stmt->fetch() ) {
+				$rows[ $row['document_id'] ] ??= $row;
+				if ( count( $rows ) >= $pool ) {
+					break;
+				}
+			}
 
 			if ( $rows ) {
 				return array_map(
@@ -411,7 +417,7 @@ final class SearchService {
 						'snippet'     => trim( (string) $r['snippet'] ),
 						'bm25'        => (float) $r['bm25'],
 					),
-					$rows
+					array_values( $rows )
 				);
 			}
 		}
@@ -443,7 +449,7 @@ final class SearchService {
 		$stmt->bindColumn( 2, $document_id, PDO::PARAM_INT );
 		$stmt->bindColumn( 3, $blob, PDO::PARAM_LOB );
 
-		$top = array(); // chunk_id => array( score, document_id ).
+		$top = array(); // Best score and chunk ID per document.
 		while ( $stmt->fetch( PDO::FETCH_BOUND ) ) {
 			if ( is_resource( $blob ) ) {
 				$blob = stream_get_contents( $blob );
@@ -463,7 +469,10 @@ final class SearchService {
 				continue;
 			}
 
-			$top[ $chunk_id ] = array( $dot / ( $norm * sqrt( $sum ) ), $document_id );
+			$score = $dot / ( $norm * sqrt( $sum ) );
+			if ( ! isset( $top[ $document_id ] ) || $score > $top[ $document_id ][0] ) {
+				$top[ $document_id ] = array( $score, $chunk_id );
+			}
 
 			if ( count( $top ) > $pool * 4 ) {
 				uasort( $top, static fn( $a, $b ) => $b[0] <=> $a[0] );
@@ -481,16 +490,17 @@ final class SearchService {
 		$headings    = array();
 		$placeholder = implode( ',', array_fill( 0, count( $top ), '?' ) );
 		$h_stmt      = $this->db->pdo()->prepare( "SELECT id, heading FROM chunks WHERE id IN ($placeholder)" );
-		$h_stmt->execute( array_keys( $top ) );
+		$h_stmt->execute( array_column( $top, 1 ) );
 		foreach ( $h_stmt->fetchAll() as $row ) {
 			$headings[ (int) $row['id'] ] = (string) $row['heading'];
 		}
 
 		$rows = array();
-		foreach ( $top as $id => $item ) {
+		foreach ( $top as $document_id => $item ) {
+			$id = $item[1];
 			$rows[] = array(
 				'chunk_id'    => (int) $id,
-				'document_id' => (int) $item[1],
+				'document_id' => (int) $document_id,
 				'heading'     => $headings[ $id ] ?? '',
 				'snippet'     => '',
 				'score'       => (float) $item[0],
@@ -501,7 +511,7 @@ final class SearchService {
 	}
 
 	/**
-	 * Reciprocal Rank Fusion of two ranked chunk lists.
+	 * Reciprocal Rank Fusion by document, keeping the matching keyword excerpt.
 	 *
 	 * @param array $keyword  Keyword rows, best first.
 	 * @param array $semantic Semantic rows, best first.
@@ -512,7 +522,7 @@ final class SearchService {
 
 		foreach ( array( $keyword, $semantic ) as $list ) {
 			foreach ( array_values( $list ) as $rank => $row ) {
-				$id = $row['chunk_id'];
+				$id = $row['document_id'];
 
 				if ( ! isset( $fused[ $id ] ) ) {
 					$fused[ $id ] = array( 'score' => 0.0 ) + $row;

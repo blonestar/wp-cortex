@@ -189,6 +189,7 @@ For CRM integrations (the built-in ones under Settings > Leads > Integrations us
 - **Sync** walks all eligible posts, skips unchanged ones and removes documents that are no longer eligible.
 - **Rebuild** deletes both database files first and indexes everything from scratch. Use it after changing chunk settings or when the schema is damaged.
 - **Skipping**: for each scope a content hash is computed over the document columns, fields and chunk hashes. If it matches the stored hash (and, when embeddings are active, no chunk lacks a vector for the current embedding signature), the post is skipped.
+- **Search** keeps the best chunk per document before limiting candidates and combines rankings by document. Query embeddings are reused within the turn and fall back to keyword search after one failed attempt (five-second timeout).
 - **Embedding reuse**: each chunk is hashed (title, section heading, text). Existing vectors with the same hash and signature are reused; only missing ones are sent to OpenAI, in one pass per batch (96 inputs per request, up to 3 attempts on 429/5xx).
 - **Changing post types or fields**: run Sync. Documents whose fields changed get a new content hash and are rewritten; posts of deselected post types are removed.
 - **Stale removal**: documents not seen by a run (deleted posts, changed status, deselected post types) are deleted when the run finishes. Posts that become ineligible are also removed immediately when processed.

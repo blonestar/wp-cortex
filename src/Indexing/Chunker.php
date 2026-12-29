@@ -163,7 +163,7 @@ final class Chunker {
 
 			if ( '' !== $current && mb_strlen( $current ) + mb_strlen( $piece ) + 2 > $this->size ) {
 				$chunks[] = $current;
-				$current  = $this->tail( $current );
+				$current  = $this->tail( $current, $this->size - mb_strlen( $piece ) - 2 );
 				$current  = '' === $current ? $piece : $current . "\n\n" . $piece;
 				continue;
 			}
@@ -229,12 +229,13 @@ final class Chunker {
 	 *
 	 * @param string $chunk Chunk text.
 	 */
-	private function tail( string $chunk ): string {
-		if ( $this->overlap <= 0 || mb_strlen( $chunk ) <= $this->overlap ) {
+	private function tail( string $chunk, int $available ): string {
+		$overlap = min( $this->overlap, $available );
+		if ( $overlap <= 0 || mb_strlen( $chunk ) <= $overlap ) {
 			return '';
 		}
 
-		$tail  = mb_substr( $chunk, -$this->overlap );
+		$tail  = mb_substr( $chunk, -$overlap );
 		$space = mb_strpos( $tail, ' ' );
 
 		return trim( false === $space ? $tail : mb_substr( $tail, $space ) );
