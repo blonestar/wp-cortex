@@ -32,7 +32,7 @@ wp_unschedule_hook( 'wp_cortex_retry_enqueue' );
 wp_clear_scheduled_hook( 'wp_cortex_process_queue' );
 wp_clear_scheduled_hook( 'wp_cortex_index_watchdog' );
 wp_clear_scheduled_hook( 'wp_cortex_purge_visitor_chats' );
-wp_clear_scheduled_hook( 'wp_cortex_deliver_lead' );
+wp_unschedule_hook( 'wp_cortex_deliver_lead' );
 
 global $wpdb;
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}wp_cortex_conversations" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared

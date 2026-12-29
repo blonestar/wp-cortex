@@ -78,6 +78,13 @@ final class Dispatcher {
 	}
 
 	/**
+	 * Recheck subscriptions for delayed deliveries and retries.
+	 */
+	private static function subscribed( array $active, string $event ): bool {
+		return in_array( $event, (array) $active['settings']['events'], true ) && in_array( $event, $active['integration']->supported_events( $active['settings'] ), true );
+	}
+
+	/**
 	 * Schedules a delivery for every active integration that wants the event and can send it.
 	 *
 	 * @param int      $id      Conversation ID.
@@ -86,7 +93,7 @@ final class Dispatcher {
 	 */
 	private static function schedule( int $id, string $event, array $changes ): void {
 		foreach ( IntegrationRegistry::active() as $integration_id => $active ) {
-			if ( in_array( $event, (array) $active['settings']['events'], true ) && in_array( $event, $active['integration']->supported_events( $active['settings'] ), true ) ) {
+			if ( self::subscribed( $active, $event ) ) {
 				wp_schedule_single_event( time(), self::CRON_HOOK, array( $integration_id, $id, $event, array_values( $changes ) ) );
 			}
 		}
@@ -104,9 +111,12 @@ final class Dispatcher {
 	 */
 	public function deliver( string $integration_id, int $id, string $event, array $changes, int $attempt = 1 ): void {
 		$active = IntegrationRegistry::active()[ $integration_id ] ?? null;
-		$chat   = $active ? ( new VisitorChatStore() )->get( $id ) : null;
+		if ( ! $active || ! self::subscribed( $active, $event ) ) {
+			return;
+		}
 
-		if ( ! $active || ! $chat || '' === $chat['lead_at'] ) {
+		$chat = ( new VisitorChatStore() )->get( $id );
+		if ( ! $chat || '' === $chat['lead_at'] ) {
 			return;
 		}
 

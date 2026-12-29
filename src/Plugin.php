@@ -200,7 +200,7 @@ final class Plugin {
 		wp_clear_scheduled_hook( PostSync::CRON_HOOK );
 		wp_clear_scheduled_hook( IndexWorker::CRON_HOOK );
 		wp_clear_scheduled_hook( VisitorChatStore::PURGE_HOOK );
-		wp_clear_scheduled_hook( Dispatcher::CRON_HOOK );
+		wp_unschedule_hook( Dispatcher::CRON_HOOK );
 		IndexRun::cancel();
 	}
 }
