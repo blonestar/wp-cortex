@@ -52,7 +52,7 @@ WP Cortex is a memory layer for WordPress. It indexes site content into a local 
 
 On first activation with no saved settings or index files, WP-Cron schedules a local text and field index of the selected content. This run skips embedding requests. Subsequent syncs use your embedding settings. Reopening the plugin or reactivating it does not rebuild an existing index.
 
-Automatic setup requires writable empty databases outside the resolved web root, or anonymous HTTP 403/404 responses for both database files and their WAL and shared-memory files, with no directory listing. Missing files, redirects, ambiguous responses and failed checks block automatic setup. Verify your server configuration and use **Check again** in Storage to retry. Manual Sync supersedes setup. On hosts without a functioning cron runner use manual Sync after checking storage. A loopback check cannot verify every external proxy or web server alias.
+Automatic setup requires writable empty databases outside the resolved web root, or anonymous HTTP 403/404 responses for both database files and their WAL and shared-memory files, with no directory listing. Missing files, redirects, ambiguous responses and failed checks block automatic setup. Verify your server configuration and use **Test again** in Storage to retry. Manual Sync supersedes setup. On hosts without a functioning cron runner use manual Sync after checking storage. A loopback check cannot verify every external proxy or web server alias.
 
 ## Releases and updates
 

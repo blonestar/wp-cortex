@@ -291,29 +291,45 @@ final class Storage {
 	}
 
 	/**
+	 * Pin the first run to the verified storage location across worker requests.
+	 */
+	public static function initial_location(): string {
+		$dir = realpath( self::data_dir() );
+		if ( ! $dir || ! is_writable( $dir ) ) {
+			return '';
+		}
+
+		foreach ( self::SCOPES as $scope ) {
+			foreach ( array( '', '-wal', '-shm' ) as $suffix ) {
+				if ( is_link( self::db_path( $scope ) . $suffix ) ) {
+					return '';
+				}
+			}
+		}
+
+		return md5( $dir . '|' . self::data_dir_url() );
+	}
+
+	/**
 	 * Require a resolved private path or explicit denial for both new databases
 	 * and their live SQLite side files. Never trust a cached or incomplete probe.
 	 */
 	public static function ready_for_initial_index(): bool {
-		$dir  = realpath( self::ensure_data_dir() );
-		$root = ! empty( $_SERVER['DOCUMENT_ROOT'] ) ? realpath( $_SERVER['DOCUMENT_ROOT'] ) : false;
-
-		if ( ! $dir || ! is_writable( $dir ) ) {
+		self::ensure_data_dir();
+		if ( '' === self::initial_location() ) {
 			return false;
 		}
 
 		foreach ( self::SCOPES as $scope ) {
-			if ( is_link( self::db_path( $scope ) ) || Database::get( $scope )->stats()['documents'] ) {
+			if ( Database::get( $scope )->stats()['documents'] || ! is_writable( self::db_path( $scope ) ) ) {
 				return false;
 			}
 		}
 
-		$url = self::data_dir_url();
-		if ( null === $url ) {
-			return $root && ! str_starts_with( trailingslashit( wp_normalize_path( $dir ) ), trailingslashit( wp_normalize_path( $root ) ) );
-		}
-
 		$report = self::exposure_report( true );
+		if ( 'outside' === $report['status'] ) {
+			return true;
+		}
 		if ( 'ok' !== $report['status'] || self::SCOPES !== $report['present'] ) {
 			return false;
 		}
@@ -321,10 +337,6 @@ final class Storage {
 		foreach ( self::SCOPES as $scope ) {
 			foreach ( array( '-wal', '-shm' ) as $suffix ) {
 				if ( ! is_file( self::db_path( $scope ) . $suffix ) ) {
-					return false;
-				}
-				$response = self::probe( $url . '/' . $scope . '.sqlite' . $suffix, 16, array() );
-				if ( ! in_array( wp_remote_retrieve_response_code( $response ), array( 403, 404 ), true ) ) {
 					return false;
 				}
 			}
@@ -370,8 +382,17 @@ final class Storage {
 			)
 		);
 
+		$side_files = array();
+		foreach ( $present as $scope ) {
+			foreach ( array( '-wal', '-shm' ) as $suffix ) {
+				if ( is_file( self::db_path( $scope ) . $suffix ) ) {
+					$side_files[] = $scope . '.sqlite' . $suffix;
+				}
+			}
+		}
+
 		$cached = get_transient( self::EXPOSURE_TRANSIENT );
-		if ( ! $force && is_array( $cached ) && isset( $cached['status'], $cached['present'] ) && $cached['present'] === $present ) {
+		if ( ! $force && is_array( $cached ) && isset( $cached['status'], $cached['present'] ) && $cached['present'] === $present && ( $cached['side_files'] ?? null ) === $side_files ) {
 			return $cached;
 		}
 
@@ -379,6 +400,7 @@ final class Storage {
 			'status'     => 'ok',
 			'checked_at' => time(),
 			'present'    => $present,
+			'side_files' => $side_files,
 			'checks'     => array(),
 		);
 
@@ -395,6 +417,13 @@ final class Storage {
 				$report['checks'][] = in_array( $scope, $present, true )
 					? self::check_database( $scope, $base_url . '/' . $scope . '.sqlite' )
 					: self::check_result( $scope, 'missing' );
+			}
+
+			foreach ( $side_files as $file ) {
+				$response = self::probe( $base_url . '/' . $file, 16, array() );
+				$code     = (int) wp_remote_retrieve_response_code( $response );
+				$status   = in_array( $code, array( 403, 404 ), true ) ? 'protected' : 'unknown';
+				$report['checks'][] = self::check_result( $file, $status, $code );
 			}
 
 			$statuses = wp_list_pluck( $report['checks'], 'status' );

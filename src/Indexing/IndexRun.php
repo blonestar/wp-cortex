@@ -47,13 +47,22 @@ final class IndexRun {
 	 * One local-only run on fresh installs. A storage recheck can retry a blocked start.
 	 */
 	public static function initial(): void {
-		if ( ! get_option( self::INITIAL_OPTION ) || ! Lock::acquire( self::LOCK ) ) {
+		if ( ! get_option( self::INITIAL_OPTION ) ) {
+			return;
+		}
+
+		if ( ! Lock::acquire( self::LOCK ) ) {
+			if ( ! wp_next_scheduled( self::INITIAL_HOOK ) && ! wp_schedule_single_event( time() + 60, self::INITIAL_HOOK ) ) {
+				update_option( self::INITIAL_OPTION, 'blocked', false );
+			}
 			return;
 		}
 
 		try {
 			if ( self::state() ) {
-				delete_option( self::INITIAL_OPTION );
+				if ( 'blocked' !== get_option( self::INITIAL_OPTION ) ) {
+					self::finish_setup();
+				}
 				return;
 			}
 
@@ -63,7 +72,7 @@ final class IndexRun {
 			}
 
 			self::begin( 'initial' );
-			delete_option( self::INITIAL_OPTION );
+			self::finish_setup();
 		} catch ( \Throwable $e ) {
 			update_option( self::INITIAL_OPTION, 'blocked', false );
 			return;
@@ -72,6 +81,17 @@ final class IndexRun {
 		}
 
 		IndexWorker::dispatch();
+	}
+
+	/**
+	 * Wake edits whose cron event ran while setup was blocked.
+	 */
+	private static function finish_setup(): void {
+		delete_option( self::INITIAL_OPTION );
+		wp_clear_scheduled_hook( self::INITIAL_HOOK );
+		if ( get_option( PostSync::QUEUE_OPTION ) && ! wp_next_scheduled( PostSync::CRON_HOOK ) ) {
+			wp_schedule_single_event( time() + 15, PostSync::CRON_HOOK );
+		}
 	}
 
 	/**
@@ -96,7 +116,7 @@ final class IndexRun {
 			}
 
 			$state = self::begin( $mode );
-			delete_option( self::INITIAL_OPTION );
+			self::finish_setup();
 			return $state;
 		} finally {
 			Lock::release( self::LOCK );
@@ -133,6 +153,10 @@ final class IndexRun {
 			'paused_seconds'  => 0,
 			'finished_at'     => 0,
 		);
+
+		if ( 'initial' === $mode ) {
+			$state['storage'] = Storage::initial_location();
+		}
 
 		if ( ! update_option( self::OPTION, $state, false ) ) {
 			throw new \RuntimeException( 'Could not save the index run.' );
@@ -172,6 +196,11 @@ final class IndexRun {
 			}
 
 			try {
+				if ( 'initial' === $state['mode'] && ( empty( $state['storage'] ) || $state['storage'] !== Storage::initial_location() ) ) {
+					update_option( self::INITIAL_OPTION, 'blocked', false );
+					throw new \RuntimeException( 'Storage changed after verification. Check the directory before starting a manual sync.' );
+				}
+
 				$ids = Indexer::next_ids( (int) $state['cursor'], max( 1, (int) Settings::get( 'batch_size' ) ) );
 
 				if ( ! $ids && $state['failed'] ) {
@@ -221,7 +250,9 @@ final class IndexRun {
 				return $current;
 			}
 
-			update_option( self::OPTION, $state, false );
+			if ( ! update_option( self::OPTION, $state, false ) ) {
+				throw new \RuntimeException( 'Could not persist index progress. Check the WordPress database.' );
+			}
 
 			return $state;
 		} finally {
