@@ -520,7 +520,7 @@ final class VisitorChatStore {
 	 *
 	 * @param array $args from, to (UTC dates on lead_at, empty for none), status, rating,
 	 *                    channel, search, orderby, order, page, per_page (0 for all) and
-	 *                    attribution (true to add the stored attribution of each lead).
+	 *                    attribution (include marketing data), export (build payloads in batches).
 	 * @return array{leads: array, total: int}
 	 */
 	public function query_leads( array $args ): array {
@@ -533,19 +533,42 @@ final class VisitorChatStore {
 		$per   = (int) ( $args['per_page'] ?? 20 );
 		$limit = $per > 0 ? $wpdb->prepare( ' LIMIT %d OFFSET %d', $per, ( max( 1, (int) ( $args['page'] ?? 1 ) ) - 1 ) * $per ) : '';
 		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE {$where}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$rows  = $wpdb->get_results( "SELECT * FROM {$table} WHERE {$where} ORDER BY {$order} {$dir}, id DESC{$limit}", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$export = ! empty( $args['export'] );
+		$full   = ! $export || has_filter( 'wp_cortex_lead_payload' );
+		$fields = $full ? '*' : 'id, contact, qualification, attribution, lead_rating, lead_score, lead_intent, qualified_at, lead_at, lead_status, admin_note, created_at, updated_at, message_count, post_id';
+		$query  = "FROM {$table} WHERE {$where} ORDER BY {$order} {$dir}, id DESC{$limit}";
+		$leads  = array();
 
-		$leads = array();
-
-		foreach ( (array) $rows as $row ) {
-			$lead = self::format_summary( $row );
-
-			if ( ! empty( $args['attribution'] ) ) {
-				$attribution         = json_decode( (string) $row['attribution'], true );
-				$lead['attribution'] = is_array( $attribution ) ? $attribution : array();
+		// Freeze order and membership once. A long export cannot repeat a row when new leads arrive.
+		$batches = array( $query );
+		if ( $export ) {
+			$ids     = $wpdb->get_col( "SELECT id {$query}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$batches = array();
+			foreach ( array_chunk( array_map( 'intval', $ids ), 100 ) as $batch ) {
+				$in        = implode( ',', $batch );
+				$batches[] = "FROM {$table} WHERE id IN ({$in}) AND lead_at IS NOT NULL ORDER BY FIELD(id, {$in})";
 			}
+		}
 
-			$leads[] = $lead;
+		foreach ( $batches as $batch ) {
+			$rows = $wpdb->get_results( "SELECT {$fields} {$batch}", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			foreach ( (array) $rows as $row ) {
+				if ( $full ) {
+					$lead = self::format_summary( $row );
+				} else {
+					$lead                  = $row;
+					$lead['contact']       = json_decode( (string) $row['contact'], true );
+					$lead['qualification'] = json_decode( (string) $row['qualification'], true );
+					$lead['page']          = self::page( (int) $row['post_id'] );
+				}
+
+				if ( $export || ! empty( $args['attribution'] ) ) {
+					$attribution         = json_decode( (string) $row['attribution'], true );
+					$lead['attribution'] = is_array( $attribution ) ? $attribution : array();
+				}
+
+				$leads[] = $export ? LeadPayload::build( $lead ) : $lead;
+			}
 		}
 
 		return array(

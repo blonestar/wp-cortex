@@ -25,6 +25,10 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 - Fresh installations build a local text index in the background after storage verification. Blocked setup can be retried from Storage.
 
+### Changed
+
+- Lead exports read batches of 100 and skip transcripts unless a custom payload filter needs the conversation summary.
+
 ## [0.15.0] - 2026-10-15
 
 ### Added
