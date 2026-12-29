@@ -132,7 +132,7 @@ final class IndexController {
 	public function status( WP_REST_Request $request ) {
 		try {
 			IndexWorker::ensure( true );
-			$run = IndexRun::state();
+			$run = $this->run_status();
 			if ( 'progress' === $request->get_param( 'view' ) && 'running' === ( $run['status'] ?? '' ) ) {
 				return rest_ensure_response( array( 'run' => $run ) );
 			}
@@ -248,6 +248,19 @@ final class IndexController {
 	}
 
 	/**
+	 * Translate messages from background workers for the administrator reading them.
+	 * Keep the stored run unchanged.
+	 */
+	private function run_status(): ?array {
+		$run = IndexRun::state();
+		foreach ( $run['errors'] ?? array() as $key => $error ) {
+			$run['errors'][ $key ]['message'] = translate( $error['message'], 'wp-cortex' );
+		}
+
+		return $run;
+	}
+
+	/**
 	 * Builds the status payload shared by all endpoints.
 	 *
 	 * @return array<string, mixed>
@@ -266,7 +279,7 @@ final class IndexController {
 		}
 
 		$payload = array(
-			'run'      => IndexRun::state(),
+			'run'      => $this->run_status(),
 			'stats'    => $stats,
 			'eligible' => Indexer::count_eligible(),
 		);

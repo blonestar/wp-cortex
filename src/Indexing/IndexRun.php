@@ -107,12 +107,12 @@ final class IndexRun {
 		}
 
 		if ( ! Lock::acquire( self::LOCK ) ) {
-			throw new \RuntimeException( 'An indexing batch is in progress. Try again when it finishes.' );
+			throw new \RuntimeException( __( 'An indexing batch is in progress. Try again when it finishes.', 'wp-cortex' ) );
 		}
 
 		try {
 			if ( in_array( self::state()['status'] ?? '', array( 'running', 'paused' ), true ) ) {
-				throw new \RuntimeException( 'Resume or cancel the current index run first.' );
+				throw new \RuntimeException( __( 'Resume or cancel the current index run first.', 'wp-cortex' ) );
 			}
 
 			$state = self::begin( $mode );
@@ -159,7 +159,7 @@ final class IndexRun {
 		}
 
 		if ( ! update_option( self::OPTION, $state, false ) ) {
-			throw new \RuntimeException( 'Could not save the index run.' );
+			throw new \RuntimeException( __( 'Could not save the index run.', 'wp-cortex' ) );
 		}
 
 		return $state;
@@ -198,14 +198,14 @@ final class IndexRun {
 			try {
 				if ( 'initial' === $state['mode'] && ( empty( $state['storage'] ) || $state['storage'] !== Storage::initial_location() ) ) {
 					update_option( self::INITIAL_OPTION, 'blocked', false );
-					throw new \RuntimeException( 'Storage changed after verification. Check the directory before starting a manual sync.' );
+					throw new \RuntimeException( __( 'Storage changed after verification. Check the directory before starting a manual sync.', 'wp-cortex' ) );
 				}
 
 				$retry = ! empty( $state['retry_ids'] );
 				$ids   = $retry ? $state['retry_ids'] : Indexer::next_ids( (int) $state['cursor'], max( 1, (int) Settings::get( 'batch_size' ) ) );
 
 				if ( ! $ids && $state['failed'] ) {
-					throw new \RuntimeException( 'Some posts failed. Stale cleanup was skipped. Fix the errors and run Sync again.' );
+					throw new \RuntimeException( __( 'Some posts failed. Stale cleanup was skipped. Fix the errors and run Sync again.', 'wp-cortex' ) );
 				}
 
 				if ( ! $ids ) {
@@ -215,7 +215,7 @@ final class IndexRun {
 					}
 					foreach ( Storage::SCOPES as $scope ) {
 						if ( ! Lock::owns( self::LOCK ) ) {
-							throw new \RuntimeException( 'Index lock lost. Cleanup stopped.' );
+							throw new \RuntimeException( __( 'Index lock lost. Cleanup stopped.', 'wp-cortex' ) );
 						}
 						$state['removed'] += Database::get( $scope )->delete_stale( $state['id'] );
 					}
@@ -273,7 +273,7 @@ final class IndexRun {
 			}
 
 			if ( ! Lock::owns( self::LOCK ) || ! update_option( self::OPTION, $state, false ) ) {
-				throw new \RuntimeException( 'Could not persist index progress. Check the WordPress database.' );
+				throw new \RuntimeException( __( 'Could not persist index progress. Check the WordPress database.', 'wp-cortex' ) );
 			}
 
 			return $state;

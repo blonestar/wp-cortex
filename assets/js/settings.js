@@ -402,9 +402,23 @@
 		var referer = document.querySelector( '.wp-cortex-settings-form input[name="_wp_http_referer"]' );
 		var saveBar = document.querySelector( '.wp-cortex-settings-submit' );
 		var selectSection = {};
+		var language = document.querySelector( '.wp-cortex-language' );
+		var dirty = false;
 
 		if ( ! tabs.length ) {
 			return;
+		}
+
+		if ( language && referer ) {
+			referer.form.addEventListener( 'input', function () {
+				dirty = true;
+			} );
+			language.addEventListener( 'submit', function ( event ) {
+				if ( dirty && ! window.confirm( wp.i18n.__( 'Changing the language will discard unsaved settings. Continue?', 'wp-cortex' ) ) ) {
+					event.preventDefault();
+				}
+				language.elements._wp_http_referer.value = referer.value;
+			} );
 		}
 
 		function activeIn( root, selector, activeClass ) {

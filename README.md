@@ -10,6 +10,7 @@ WP Cortex is a memory layer for WordPress. It indexes site content into a local 
 
 ## Features (current)
 
+- **Personal interface language** (Cortex > Settings > My interface language). Automatic follows the administrator's WordPress profile, using Serbian in Latin script for `sr_RS` and English as the fallback. Choose English or Serbian (Latin) and click Apply to override it for your account on this site. The plugin includes both PHP and JavaScript translations. This preference leaves the WordPress dashboard, visitor widget, AI answer language and indexed content unchanged. Release notes, user content and descriptions supplied by other plugins keep their original language.
 - **Two isolated indexes**
   - `public.sqlite` holds only published, non-password-protected content of viewable post types, and only the fields chosen for the public index.
   - `admin.sqlite` holds the chosen statuses (drafts, pending, scheduled and private posts are configurable) and the fields chosen for the admin index.

@@ -253,6 +253,7 @@ final class SettingsPage {
 		echo '<h1>' . esc_html__( 'Cortex Settings', 'wp-cortex' ) . '</h1>';
 		echo '<p class="wp-cortex-intro">' . esc_html__( 'Manage the indexes, chat assistants, leads and data storage.', 'wp-cortex' ) . '</p>';
 		settings_errors();
+		InterfaceLanguage::render();
 
 		echo '<nav class="nav-tab-wrapper wp-cortex-tabs" role="tablist" aria-label="' . esc_attr__( 'Settings sections', 'wp-cortex' ) . '">';
 		foreach ( $tabs as $id => $tab ) {
@@ -452,8 +453,14 @@ final class SettingsPage {
 		$this->row_start( __( 'Statuses', 'wp-cortex' ) );
 		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Statuses', 'wp-cortex' ) . '</legend>';
 		foreach ( Settings::ADMIN_STATUSES as $status ) {
-			$object   = get_post_status_object( $status );
-			$label    = $object ? $object->label : $status;
+			$label = match ( $status ) {
+				'publish' => __( 'Published', 'wp-cortex' ),
+				'future'  => __( 'Scheduled', 'wp-cortex' ),
+				'draft'   => __( 'Draft', 'wp-cortex' ),
+				'pending' => __( 'Pending review', 'wp-cortex' ),
+				'private' => __( 'Private', 'wp-cortex' ),
+				default   => $status,
+			};
 			$is_fixed = 'publish' === $status;
 			printf(
 				'<label class="wp-cortex-block"><input type="checkbox" name="%1$s" value="%2$s" %3$s %4$s /> %5$s</label>',
@@ -520,7 +527,12 @@ final class SettingsPage {
 			if ( Storage::SCOPE_PUBLIC === $scope && ! is_post_type_viewable( $slug ) ) {
 				continue;
 			}
-			$this->post_type_checkbox( $scope, $slug, (string) ( $type->labels->name ?? $slug ), in_array( $slug, $selected, true ) );
+			$label = match ( $slug ) {
+				'post'  => __( 'Posts', 'wp-cortex' ),
+				'page'  => __( 'Pages', 'wp-cortex' ),
+				default => (string) ( $type->labels->name ?? $slug ),
+			};
+			$this->post_type_checkbox( $scope, $slug, $label, in_array( $slug, $selected, true ) );
 		}
 		$this->post_type_checkbox( $scope, 'attachment', __( 'Media', 'wp-cortex' ), in_array( 'attachment', $selected, true ) );
 		echo '</fieldset>';
@@ -637,7 +649,12 @@ final class SettingsPage {
 				esc_attr( Settings::OPTION . '[field_scopes][' . $scope . '][]' ),
 				esc_attr( $key ),
 				checked( $policy->allows( $scope, $key, $field['public'] ), true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				esc_html( $field['label'] ),
+				esc_html( match ( $key ) {
+					'taxonomy:category'    => __( 'Categories', 'wp-cortex' ),
+					'taxonomy:post_tag'    => __( 'Tags', 'wp-cortex' ),
+					'taxonomy:post_format' => __( 'Formats', 'wp-cortex' ),
+					default                => $field['label'],
+				} ),
 				empty( $field['type'] ) ? '' : ' <span class="wp-cortex-field-type">' . esc_html( $field['type'] ) . '</span>', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				esc_html( $key ),
 				empty( $field['shared'] ) ? '' : '<span class="wp-cortex-field-shared">' . esc_html(
@@ -1608,6 +1625,45 @@ final class SettingsPage {
 	}
 
 	/**
+	 * Short descriptions for the settings table. Model instructions stay in the tools.
+	 *
+	 * @param string $name Built-in tool name.
+	 */
+	private function tool_summary( string $name ): string {
+		return match ( $name ) {
+			'wpab__wp-cortex__search-content'  => __( 'Search indexed posts and pages by keyword, meaning or field value.', 'wp-cortex' ),
+			'wpab__wp-cortex__find-duplicates' => __( 'Find posts with matching titles, field values or content.', 'wp-cortex' ),
+			'wpab__wp-cortex__get-document'    => __( 'Read the indexed details of one post by ID.', 'wp-cortex' ),
+			'wpab__wp-cortex__list-fields'     => __( 'List searchable fields and the number of documents containing each one.', 'wp-cortex' ),
+			'open_post'                        => __( 'Open an indexed post in the editor or on the site.', 'wp-cortex' ),
+			'open_admin_page'                  => __( 'Go to a WordPress administration screen or a Cortex settings section.', 'wp-cortex' ),
+			'select_tab'                       => __( 'Switch to a tab or section on the current screen.', 'wp-cortex' ),
+			'reload_page'                      => __( 'Reload the current page if there are no unsaved changes.', 'wp-cortex' ),
+			'create_post'                      => __( 'Start a new draft and open it in the editor.', 'wp-cortex' ),
+			'edit_post'                        => __( 'Change the title, author, featured image or other post settings in the editor.', 'wp-cortex' ),
+			'create_terms'                     => __( 'Create and assign new categories, tags or other terms.', 'wp-cortex' ),
+			'edit_seo'                         => __( 'Change the SEO title, meta description or focus keyphrase.', 'wp-cortex' ),
+			'edit_fields'                      => __( 'Change supported Advanced Custom Fields values on the open post.', 'wp-cortex' ),
+			'get_editor_content'               => __( 'Read the current blocks, including unsaved edits.', 'wp-cortex' ),
+			'list_block_types'                 => __( 'Show available blocks and patterns for the open post.', 'wp-cortex' ),
+			'edit_content'                     => __( 'Insert, edit, move or remove blocks in the open post.', 'wp-cortex' ),
+			'save_post'                        => __( 'Save changes to the open post through the WordPress editor.', 'wp-cortex' ),
+			'publish_post'                     => __( 'Publish the open post now or schedule it for later.', 'wp-cortex' ),
+			'set_post_status'                  => __( 'Save the open post as a draft or submit it for review.', 'wp-cortex' ),
+			'preview_post'                     => __( 'Prepare a preview link for the current editor content.', 'wp-cortex' ),
+			'clear_cache'                      => __( 'Clear cached data for one post or the entire site.', 'wp-cortex' ),
+			'propose_skill'                    => __( 'Suggest a procedure to save for future conversations.', 'wp-cortex' ),
+			'use_skill'                        => __( 'Load instructions from a saved skill for the current task.', 'wp-cortex' ),
+			'search_site'                      => __( 'Search published content in the public index.', 'wp-cortex' ),
+			'get_page'                         => __( 'Read a published page from the public index.', 'wp-cortex' ),
+			'go_to_page'                       => __( 'Open a public page or author archive for the visitor.', 'wp-cortex' ),
+			'save_contact_details'             => __( 'Save contact details supplied by the visitor with the conversation.', 'wp-cortex' ),
+			'report_issue'                     => __( 'Record or update a problem reported by the visitor.', 'wp-cortex' ),
+			default                            => '',
+		};
+	}
+
+	/**
 	 * Table of a chat's tools with a switch and a per-message limit for each.
 	 *
 	 * @param string $scope Chat: "admin" or "public".
@@ -1630,8 +1686,10 @@ final class SettingsPage {
 		echo '</tr></thead><tbody>';
 
 		foreach ( $rows as $name => $row ) {
-			$source = $sources[ $row['source'] ] ?? $row['source'];
-			$kind   = $row['ability']
+			$summary = 'builtin' === $row['source'] && '' === $row['changed'] ? $this->tool_summary( $name ) : '';
+			$summary = $summary ?: wp_trim_words( $row['description'], 30 );
+			$source  = $sources[ $row['source'] ] ?? $row['source'];
+			$kind    = $row['ability']
 				? array( __( 'Ability', 'wp-cortex' ), __( 'A WordPress ability: also available outside the chat, for example to MCP clients.', 'wp-cortex' ) )
 				: array( __( 'Chat tool', 'wp-cortex' ), __( 'Only works inside the chat panel.', 'wp-cortex' ) );
 
@@ -1649,7 +1707,7 @@ final class SettingsPage {
 				esc_attr( 'wp-cortex-tool-' . $scope . '-' . $name ),
 				esc_html( $row['label'] ),
 				esc_html( $name ),
-				'' !== $row['description'] ? '<p class="description">' . esc_html( wp_trim_words( $row['description'], 30 ) ) . '</p>' : '',
+				'' !== $summary ? '<p class="description">' . esc_html( $summary ) . '</p>' : '',
 				'' !== $row['note'] ? '<p class="description wp-cortex-tool-note">' . esc_html( $row['note'] ) . '</p>' : ''
 			);
 			printf(

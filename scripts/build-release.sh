@@ -32,6 +32,7 @@ fi
 git -C "$root_dir" archive --format=zip --prefix=wp-cortex/ HEAD -o "$zip_path"
 unzip -t "$zip_path" >/dev/null
 unzip -Z1 "$zip_path" | grep -Fxq "wp-cortex/wp-cortex.php"
+unzip -t "$zip_path" 'wp-cortex/languages/wp-cortex-sr_RS.mo' 'wp-cortex/languages/wp-cortex-sr_RS-*.json' >/dev/null
 
 printf '%s  %s\n' "$(sha256sum "$zip_path" | awk '{print $1}')" "$(basename "$zip_path")" > "$checksum_path"
 
