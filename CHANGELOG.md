@@ -6,6 +6,7 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Fixed
 
+- Search fills available slots after rechecking visibility. Title-only documents follow the same chunk size limit as body text.
 - Full scans retry failed posts once without advancing progress twice and verify writer ownership again before cleanup.
 - First-run verification includes live SQLite side files in the Storage report. Setup retries a busy writer, checks the location in each batch and wakes deferred edits.
 - Deactivation and uninstall remove queued CRM deliveries and retries with arguments. Delayed jobs recheck event subscriptions.

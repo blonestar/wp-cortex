@@ -362,15 +362,18 @@ final class SearchService {
 	 * @return array<int, array<string, mixed>>
 	 */
 	private function structured( array $where, int $limit ): array {
-		$stmt = $this->db->pdo()->prepare( 'SELECT d.* FROM documents d WHERE 1 = 1' . $where['sql'] . ' ORDER BY d.modified_at DESC, d.id DESC LIMIT ' . (int) $limit );
+		$stmt = $this->db->pdo()->prepare( 'SELECT d.* FROM documents d WHERE 1 = 1' . $where['sql'] . ' ORDER BY d.modified_at DESC, d.id DESC' );
 		$stmt->execute( $where['params'] );
 
 		$results = array();
-		foreach ( $stmt->fetchAll() as $row ) {
+		while ( $row = $stmt->fetch() ) {
 			if ( ! $this->visible( $row ) ) {
 				continue;
 			}
 			$results[] = $this->result( $row, 0.0, '', $this->excerpt( (string) $row['excerpt'], array() ) );
+			if ( count( $results ) >= $limit ) {
+				break;
+			}
 		}
 
 		return $results;
@@ -541,7 +544,7 @@ final class SearchService {
 	}
 
 	/**
-	 * Groups ranked chunks per document (best chunk wins) and builds results.
+	 * Builds results from ranked documents that remain visible.
 	 *
 	 * @param array    $ranked Chunk rows with a score, best first.
 	 * @param string[] $terms  Query terms (for excerpts).
@@ -549,28 +552,34 @@ final class SearchService {
 	 * @return array<int, array<string, mixed>>
 	 */
 	private function group( array $ranked, array $terms, int $limit ): array {
-		$best = array();
-		foreach ( $ranked as $row ) {
-			if ( ! isset( $best[ $row['document_id'] ] ) ) {
-				$best[ $row['document_id'] ] = $row;
-				if ( count( $best ) >= $limit ) {
-					break;
-				}
-			}
-		}
-
-		if ( ! $best ) {
+		if ( ! $ranked ) {
 			return array();
 		}
 
-		$pdo = $this->db->pdo();
-
-		$placeholder = implode( ',', array_fill( 0, count( $best ), '?' ) );
-		$stmt        = $pdo->prepare( "SELECT * FROM documents WHERE id IN ($placeholder)" );
-		$stmt->execute( array_keys( $best ) );
+		// Both rankers already return one candidate per document. Apply the result
+		// limit after visibility checks so withdrawn posts do not consume slots.
+		$pdo  = $this->db->pdo();
+		$best = array();
 		$docs = array();
-		foreach ( $stmt->fetchAll() as $row ) {
-			$docs[ (int) $row['id'] ] = $row;
+		foreach ( array_chunk( $ranked, $limit ) as $batch ) {
+			$placeholder = implode( ',', array_fill( 0, count( $batch ), '?' ) );
+			$stmt        = $pdo->prepare( "SELECT * FROM documents WHERE id IN ($placeholder)" );
+			$stmt->execute( array_column( $batch, 'document_id' ) );
+			$rows = array_column( $stmt->fetchAll(), null, 'id' );
+			if ( Storage::SCOPE_PUBLIC === $this->db->scope() && $rows ) {
+				_prime_post_caches( array_column( $rows, 'object_id' ), false, false );
+			}
+
+			foreach ( $batch as $row ) {
+				$id = $row['document_id'];
+				if ( isset( $rows[ $id ] ) && $this->visible( $rows[ $id ] ) ) {
+					$best[ $id ] = $row;
+					$docs[ $id ] = $rows[ $id ];
+					if ( count( $best ) >= $limit ) {
+						break 2;
+					}
+				}
+			}
 		}
 
 		$contents    = array();
@@ -586,10 +595,6 @@ final class SearchService {
 
 		$results = array();
 		foreach ( $best as $document_id => $row ) {
-			if ( ! isset( $docs[ $document_id ] ) || ! $this->visible( $docs[ $document_id ] ) ) {
-				continue;
-			}
-
 			$snippet = '' !== $row['snippet'] ? $row['snippet'] : $this->excerpt( $contents[ $row['chunk_id'] ] ?? '', $terms );
 			$results[] = $this->result( $docs[ $document_id ], (float) $row['score'], $row['heading'], $snippet );
 		}

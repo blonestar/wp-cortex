@@ -75,10 +75,7 @@ final class Chunker {
 		if ( ! $chunks ) {
 			$fallback = trim( $doc->title . "\n\n" . $doc->excerpt );
 			if ( '' !== $fallback ) {
-				$chunks[] = array(
-					'heading' => '',
-					'content' => $fallback,
-				);
+				$chunks = $this->split_section( '', $fallback );
 			}
 		}
 

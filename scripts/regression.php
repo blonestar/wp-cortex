@@ -185,6 +185,9 @@ remove_filter( 'option_' . Settings::OPTION, $change, 30 );
 wp_update_post( array( 'ID' => $ids[0], 'post_password' => 'fixture' ) );
 $check( ! $search->get_document( $ids[0] ) && $db->find_document( 'post', $ids[0] ), 'Protected post hidden while sync is pending' );
 
+$hits = $search->search( 'Cortexfixture', array( 'limit' => 5, 'mode' => 'keyword' ) );
+$check( 5 === count( $hits ) && ! in_array( $ids[0], array_column( $hits, 'id' ), true ), 'Hidden posts leave room for eligible matches' );
+
 $queue = new PostSync();
 $queue->enqueue( $ids );
 $run = IndexRun::start( 'sync' );
