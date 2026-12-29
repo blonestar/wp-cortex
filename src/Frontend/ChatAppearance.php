@@ -1,6 +1,6 @@
 <?php
 /**
- * Visitor chat appearance settings as CSS.
+ * Visitor chat labels and appearance settings.
  *
  * @package WPCortex
  */
@@ -12,7 +12,7 @@ use WPCortex\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Turns the public_chat_* appearance settings into CSS custom properties and classes
+ * Resolves visitor chat text, CSS custom properties and classes
  * for the visitor chat root (front end) and its preview (settings screen).
  */
 final class ChatAppearance {
@@ -28,6 +28,32 @@ final class ChatAppearance {
 		'public_chat_offset'        => '--wp-cortex-offset',
 		'public_chat_font_size'     => '--wp-cortex-font-size',
 	);
+
+	/**
+	 * Translated defaults shared by the widget, field placeholders and preview.
+	 */
+	public static function text_defaults(): array {
+		return array(
+			'public_chat_title'       => __( 'Ask a question', 'wp-cortex' ),
+			'public_chat_welcome'     => __( 'Hi! Ask me anything about this website.', 'wp-cortex' ),
+			'public_chat_placeholder' => __( 'Type your question…', 'wp-cortex' ),
+			'public_chat_send_label'  => __( 'Send', 'wp-cortex' ),
+		);
+	}
+
+	/**
+	 * Resolve blank fields in the language of the current request.
+	 */
+	public static function text(): array {
+		$text     = self::text_defaults();
+		$settings = Settings::all();
+		foreach ( $text as $key => $fallback ) {
+			$value        = trim( (string) $settings[ $key ] );
+			$text[ $key ] = '' !== $value ? $value : $fallback;
+		}
+
+		return $text;
+	}
 
 	/**
 	 * Custom properties from the saved settings.

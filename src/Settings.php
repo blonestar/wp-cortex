@@ -50,7 +50,7 @@ final class Settings {
 	public const PUBLIC_CHAT_WELCOME_MAX = 500;
 
 	/**
-	 * Maximum length of the visitor chat launcher label, in characters.
+	 * Maximum length of the visitor chat launcher and send button labels, in characters.
 	 */
 	public const PUBLIC_CHAT_LABEL_MAX = 30;
 
@@ -147,6 +147,7 @@ final class Settings {
 			'public_chat_title'          => '',
 			'public_chat_welcome'        => '',
 			'public_chat_placeholder'    => '',
+			'public_chat_send_label'     => '',
 			'public_chat_instructions'   => '',
 			'public_chat_provider'       => '',
 			'public_chat_model'          => '',
@@ -397,6 +398,7 @@ final class Settings {
 		$accent     = sanitize_hex_color( (string) ( $input['public_chat_accent'] ?? '' ) );
 		$appearance = array(
 			'public_chat_accent'         => $accent ? $accent : $defaults['public_chat_accent'],
+			'public_chat_send_label'     => mb_substr( trim( sanitize_text_field( (string) ( $input['public_chat_send_label'] ?? '' ) ) ), 0, self::PUBLIC_CHAT_LABEL_MAX ),
 			'public_chat_launcher_label' => mb_substr( trim( sanitize_text_field( (string) ( $input['public_chat_launcher_label'] ?? '' ) ) ), 0, self::PUBLIC_CHAT_LABEL_MAX ),
 		);
 		foreach ( self::PUBLIC_CHAT_CHOICES as $key => $choices ) {

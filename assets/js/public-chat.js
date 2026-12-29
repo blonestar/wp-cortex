@@ -866,7 +866,7 @@
 		input.maxLength = cfg.maxLength || 2000;
 		input.placeholder = cfg.placeholder || __( 'Type your question…', 'wp-cortex' );
 		input.setAttribute( 'aria-label', __( 'Message', 'wp-cortex' ) );
-		sendBtn = el( 'button', P + 'send', __( 'Send', 'wp-cortex' ) );
+		sendBtn = el( 'button', P + 'send', cfg.sendLabel || __( 'Send', 'wp-cortex' ) );
 		sendBtn.type = 'submit';
 		form.appendChild( input );
 		form.appendChild( sendBtn );

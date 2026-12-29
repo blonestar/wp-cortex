@@ -868,36 +868,6 @@ final class SettingsPage {
 		$this->checkbox( 'public_chat_enabled', __( 'Show a chat assistant to visitors on the front end of the site', 'wp-cortex' ), (bool) Settings::get( 'public_chat_enabled' ) );
 		$this->row_end( __( 'Visitors can ask questions about the site. Answers use only the public index (published, publicly viewable content and fields marked as public) and link to the pages they are based on. It uses the AI provider and model chosen under AI assistant and is billed to that account. Administrators see the admin chat instead while it is shown on the front end.', 'wp-cortex' ) );
 
-		$this->row_start( __( 'Title', 'wp-cortex' ) );
-		printf(
-			'<input type="text" class="regular-text" name="%1$s" value="%2$s" maxlength="%3$d" placeholder="%4$s" />',
-			$this->name( 'public_chat_title' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in name().
-			esc_attr( (string) Settings::get( 'public_chat_title' ) ),
-			(int) Settings::PUBLIC_CHAT_TITLE_MAX,
-			esc_attr__( 'Ask a question', 'wp-cortex' )
-		);
-		$this->row_end( __( 'Shown in the header of the chat window.', 'wp-cortex' ) );
-
-		$this->row_start( __( 'Welcome message', 'wp-cortex' ) );
-		printf(
-			'<textarea name="%1$s" rows="2" class="large-text" maxlength="%2$d" placeholder="%3$s">%4$s</textarea>',
-			$this->name( 'public_chat_welcome' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			(int) Settings::PUBLIC_CHAT_WELCOME_MAX,
-			esc_attr__( 'Hi! Ask me anything about this website.', 'wp-cortex' ),
-			esc_textarea( (string) Settings::get( 'public_chat_welcome' ) )
-		);
-		$this->row_end( __( 'The first message visitors see when they open the chat.', 'wp-cortex' ) );
-
-		$this->row_start( __( 'Message box placeholder', 'wp-cortex' ) );
-		printf(
-			'<input type="text" class="regular-text" name="%1$s" value="%2$s" maxlength="%3$d" placeholder="%4$s" />',
-			$this->name( 'public_chat_placeholder' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in name().
-			esc_attr( (string) Settings::get( 'public_chat_placeholder' ) ),
-			(int) Settings::PUBLIC_CHAT_PLACEHOLDER_MAX,
-			esc_attr__( 'Type your question…', 'wp-cortex' )
-		);
-		$this->row_end( __( 'The hint shown in the empty message box.', 'wp-cortex' ) );
-
 		$this->row_start( __( 'Message limit', 'wp-cortex' ) );
 		$this->number( 'public_chat_rate_limit', 1, 1000 );
 		echo ' ' . esc_html__( 'messages per visitor per hour', 'wp-cortex' );
@@ -908,12 +878,10 @@ final class SettingsPage {
 		echo '<br /><label>' . esc_html__( 'At most', 'wp-cortex' ) . ' ';
 		$this->number( 'public_chat_image_limit', 1, 1000 );
 		echo ' ' . esc_html__( 'images per visitor per hour', 'wp-cortex' ) . '</label>';
-		echo '<br />';
-		$this->checkbox( 'public_chat_attach_icon', __( 'Show the attach button next to the message box', 'wp-cortex' ), (bool) Settings::get( 'public_chat_attach_icon' ) );
 		if ( ! VisitorImages::is_supported() ) {
 			echo '<p class="description"><strong>' . esc_html__( 'Images are not available: the PHP GD extension with PNG and JPEG support is required.', 'wp-cortex' ) . '</strong></p>';
 		}
-		$this->row_end( __( 'Visitors can paste a screenshot or drop an image on the chat, and pick one with the attach button when it is shown. Images are scaled down to 1600 pixels, stripped of metadata and sent to the AI model, which must support image input (for example current OpenAI, Anthropic and Google models). While the conversation log is on, they are stored with the conversation in the protected data directory, shown under Cortex > Visitor chats, attached to forwarded emails and deleted with the conversation.', 'wp-cortex' ) );
+		$this->row_end( __( 'Visitors can paste or drop images. To show a file picker, turn on the attachment button under Appearance. Images are scaled down to 1600 pixels, stripped of metadata and sent to the AI model, which must support image input (for example current OpenAI, Anthropic and Google models). While the conversation log is on, they are stored with the conversation in the protected data directory, shown under Cortex > Visitor chats, attached to forwarded emails and deleted with the conversation.', 'wp-cortex' ) );
 
 	}
 
@@ -954,7 +922,7 @@ final class SettingsPage {
 		$this->row_start( __( 'Conversation memory', 'wp-cortex' ) );
 		$this->number( 'public_chat_history', Settings::PUBLIC_CHAT_HISTORY_MIN, Settings::PUBLIC_CHAT_HISTORY_MAX );
 		echo ' ' . esc_html__( 'previous messages sent with each new message', 'wp-cortex' );
-		$this->row_end( __( 'How much of the conversation the assistant sees when it answers; the visitor\'s messages and its own answers both count. A higher number keeps long conversations coherent but makes each message cost more. Older messages are also left out once the conversation is very long.', 'wp-cortex' ) );
+		$this->row_end( __( 'Counts messages from both the visitor and the assistant. Longer histories can cost more. Very long conversations may omit older messages.', 'wp-cortex' ) );
 
 		$this->row_start( __( 'Custom instructions', 'wp-cortex' ) );
 		printf(
@@ -1112,9 +1080,54 @@ final class SettingsPage {
 	}
 
 	/**
-	 * Visitor chat appearance section: colors, position, sizes, font and a live preview.
+	 * Visitor chat wording and visual settings alongside the live preview.
 	 */
 	public function fields_public_chat_appearance(): void {
+		echo '<div class="wp-cortex-appearance"><div class="wp-cortex-appearance-fields">';
+		echo '<h3>' . esc_html__( 'Chat text', 'wp-cortex' ) . '</h3>';
+		$defaults = ChatAppearance::text_defaults();
+		$fields   = array(
+			'public_chat_title'       => array( __( 'Window title', 'wp-cortex' ), Settings::PUBLIC_CHAT_TITLE_MAX ),
+			'public_chat_welcome'     => array( __( 'Welcome message', 'wp-cortex' ), Settings::PUBLIC_CHAT_WELCOME_MAX ),
+			'public_chat_placeholder' => array( __( 'Message box placeholder', 'wp-cortex' ), Settings::PUBLIC_CHAT_PLACEHOLDER_MAX ),
+			'public_chat_send_label'  => array( __( 'Send button label', 'wp-cortex' ), Settings::PUBLIC_CHAT_LABEL_MAX ),
+		);
+
+		foreach ( $fields as $key => list( $label, $limit ) ) {
+			$this->row_start( $label );
+			$value = (string) Settings::get( $key );
+			printf(
+				'public_chat_welcome' === $key
+					? '<textarea class="large-text" rows="3" name="%1$s" maxlength="%2$d" placeholder="%3$s" aria-label="%4$s">%5$s</textarea>'
+					: '<input type="text" class="regular-text" name="%1$s" maxlength="%2$d" placeholder="%3$s" aria-label="%4$s" value="%5$s" />',
+				$this->name( $key ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in name().
+				(int) $limit,
+				esc_attr( $defaults[ $key ] ),
+				esc_attr( $label ),
+				'public_chat_welcome' === $key ? esc_textarea( $value ) : esc_attr( $value )
+			);
+			$this->row_end();
+		}
+
+		echo '<p class="description">' . esc_html__( 'Leave a field empty to use the default text in the site language.', 'wp-cortex' ) . '</p>';
+		echo '<h3>' . esc_html__( 'Launcher & attachments', 'wp-cortex' ) . '</h3>';
+		$this->row_start( __( 'Launcher button', 'wp-cortex' ) );
+		$this->pixels( 'public_chat_launcher_size', __( 'Size', 'wp-cortex' ) );
+		printf(
+			'<input type="text" class="regular-text" name="%1$s" value="%2$s" maxlength="%3$d" placeholder="%4$s" aria-label="%5$s" />',
+			$this->name( 'public_chat_launcher_label' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in name().
+			esc_attr( (string) Settings::get( 'public_chat_launcher_label' ) ),
+			(int) Settings::PUBLIC_CHAT_LABEL_MAX,
+			esc_attr__( 'Chat with us', 'wp-cortex' ),
+			esc_attr__( 'Launcher button label', 'wp-cortex' )
+		);
+		$this->row_end( __( 'This button opens the chat. Leave the label empty for an icon only.', 'wp-cortex' ) );
+
+		$this->row_start( __( 'Attachment button', 'wp-cortex' ) );
+		$this->checkbox( 'public_chat_attach_icon', __( 'Show a paperclip next to the message box', 'wp-cortex' ), (bool) Settings::get( 'public_chat_attach_icon' ) );
+		$this->row_end( __( 'Enable image uploads under Visitor chat > General to show this button.', 'wp-cortex' ) );
+
+		echo '<h3>' . esc_html__( 'Colors & typography', 'wp-cortex' ) . '</h3>';
 		$this->row_start( __( 'Accent color', 'wp-cortex' ) );
 		printf(
 			'<input type="color" name="%1$s" value="%2$s" aria-label="%3$s" />',
@@ -1135,6 +1148,27 @@ final class SettingsPage {
 		);
 		$this->row_end( __( 'Background and text colors of the chat window.', 'wp-cortex' ) );
 
+		$this->row_start( __( 'Font', 'wp-cortex' ) );
+		$this->select(
+			'public_chat_font',
+			array(
+				'system' => __( 'System font', 'wp-cortex' ),
+				'theme'  => __( 'Theme font', 'wp-cortex' ),
+			)
+		);
+		$this->pixels( 'public_chat_font_size', __( 'Size', 'wp-cortex' ) );
+		$this->row_end( __( 'Choose the system font or match the font used by your theme.', 'wp-cortex' ) );
+
+		echo '<h3>' . esc_html__( 'Size & position', 'wp-cortex' ) . '</h3>';
+		$this->row_start( __( 'Chat window', 'wp-cortex' ) );
+		$this->pixels( 'public_chat_width', __( 'Width', 'wp-cortex' ) );
+		$this->pixels( 'public_chat_height', __( 'Height', 'wp-cortex' ) );
+		$this->row_end( __( 'Width and height. The window never grows beyond the screen and fills the bottom of the screen on phones.', 'wp-cortex' ) );
+
+		$this->row_start( __( 'Rounded corners', 'wp-cortex' ) );
+		$this->pixels( 'public_chat_radius', __( 'Radius', 'wp-cortex' ) );
+		$this->row_end( __( 'Set the corner radius for the window and messages. Use 0 for square corners.', 'wp-cortex' ) );
+
 		$this->row_start( __( 'Position', 'wp-cortex' ) );
 		$this->select(
 			'public_chat_position',
@@ -1146,71 +1180,46 @@ final class SettingsPage {
 		$this->pixels( 'public_chat_offset', __( 'Distance from the edge', 'wp-cortex' ) );
 		$this->row_end( __( 'Move the chat to the left when it covers another widget, for example a cookie notice or a "back to top" button.', 'wp-cortex' ) );
 
-		$this->row_start( __( 'Chat button', 'wp-cortex' ) );
-		$this->pixels( 'public_chat_launcher_size', __( 'Size', 'wp-cortex' ) );
-		printf(
-			'<input type="text" class="regular-text" name="%1$s" value="%2$s" maxlength="%3$d" placeholder="%4$s" aria-label="%5$s" />',
-			$this->name( 'public_chat_launcher_label' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in name().
-			esc_attr( (string) Settings::get( 'public_chat_launcher_label' ) ),
-			(int) Settings::PUBLIC_CHAT_LABEL_MAX,
-			esc_attr__( 'Label (optional), for example: Chat with us', 'wp-cortex' ),
-			esc_attr__( 'Chat button label', 'wp-cortex' )
-		);
-		$this->row_end( __( 'Size of the round button that opens the chat. With a label it becomes a pill with the icon and the text.', 'wp-cortex' ) );
-
-		$this->row_start( __( 'Chat window', 'wp-cortex' ) );
-		$this->pixels( 'public_chat_width', __( 'Width', 'wp-cortex' ) );
-		$this->pixels( 'public_chat_height', __( 'Height', 'wp-cortex' ) );
-		$this->row_end( __( 'Width and height. The window never grows beyond the screen and fills the bottom of the screen on phones.', 'wp-cortex' ) );
-
-		$this->row_start( __( 'Rounded corners', 'wp-cortex' ) );
-		$this->pixels( 'public_chat_radius', __( 'Radius', 'wp-cortex' ) );
-		$this->row_end( __( 'Corner radius of the window and messages; the input and buttons use a slightly smaller one. 0 gives square corners.', 'wp-cortex' ) );
-
-		$this->row_start( __( 'Font', 'wp-cortex' ) );
-		$this->select(
-			'public_chat_font',
-			array(
-				'system' => __( 'System font', 'wp-cortex' ),
-				'theme'  => __( 'Theme font', 'wp-cortex' ),
-			)
-		);
-		$this->pixels( 'public_chat_font_size', __( 'Size', 'wp-cortex' ) );
-		$this->row_end( __( 'The system font looks the same on every theme; the theme font matches the rest of the site.', 'wp-cortex' ) );
-
-		$this->row_start( __( 'Preview', 'wp-cortex' ) );
+		echo '</div><div class="wp-cortex-appearance-preview">';
+		echo '<h3>' . esc_html__( 'Live preview', 'wp-cortex' ) . '</h3>';
 		$this->appearance_preview();
-		$this->row_end();
+		echo '</div></div>';
 	}
 
 	/**
 	 * Static mock-up of the visitor chat, styled by public-chat.css and updated by settings.js.
 	 */
 	private function appearance_preview(): void {
-		$title = (string) Settings::get( 'public_chat_title' );
+		$text  = ChatAppearance::text();
 		$label = (string) Settings::get( 'public_chat_launcher_label' );
 		$icon  = static function ( string $path ): string {
 			return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . esc_attr( $path ) . '"></path></svg>';
 		};
 
 		printf(
-			'<div class="wp-cortex-pchat-preview %1$s" id="wp-cortex-pchat-preview" style="%2$s" aria-hidden="true" inert>',
+			'<div class="wp-cortex-pchat-preview %1$s" id="wp-cortex-pchat-preview" data-images-supported="%3$d" style="%2$s" aria-hidden="true" inert>',
 			esc_attr( implode( ' ', ChatAppearance::classes() ) ),
-			esc_attr( ChatAppearance::declarations() )
+			esc_attr( ChatAppearance::declarations() ),
+			(int) VisitorImages::is_supported()
 		);
 		echo '<div class="wp-cortex-pchat-panel is-open">';
 		echo '<div class="wp-cortex-pchat-header">';
-		printf( '<p class="wp-cortex-pchat-title" data-placeholder="%1$s">%2$s</p>', esc_attr__( 'Ask a question', 'wp-cortex' ), esc_html( '' !== $title ? $title : __( 'Ask a question', 'wp-cortex' ) ) );
+		echo '<p class="wp-cortex-pchat-title" data-preview-field="public_chat_title">' . esc_html( $text['public_chat_title'] ) . '</p>';
 		echo '<span class="wp-cortex-pchat-iconbtn">' . $icon( 'M12 5v14M5 12h14' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
 		echo '<span class="wp-cortex-pchat-iconbtn">' . $icon( 'M6 6l12 12M18 6L6 18' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
 		echo '</div><div class="wp-cortex-pchat-messages">';
-		echo '<div class="wp-cortex-pchat-msg wp-cortex-pchat-msg-assistant">' . esc_html__( 'Hi! Ask me anything about this website.', 'wp-cortex' ) . '</div>';
+		echo '<div class="wp-cortex-pchat-msg wp-cortex-pchat-msg-assistant" data-preview-field="public_chat_welcome">' . esc_html( $text['public_chat_welcome'] ) . '</div>';
 		echo '<div class="wp-cortex-pchat-msg wp-cortex-pchat-msg-user">' . esc_html__( 'What services do you offer?', 'wp-cortex' ) . '</div>';
 		echo '<div class="wp-cortex-pchat-msg wp-cortex-pchat-msg-assistant"><p>' . esc_html__( 'We offer design, development and support. You can find the details on our services page.', 'wp-cortex' ) . '</p></div>';
 		echo '<div class="wp-cortex-pchat-sources"><p class="wp-cortex-pchat-sources-title">' . esc_html__( 'Sources', 'wp-cortex' ) . '</p><ul><li><span class="wp-cortex-pchat-source-link">' . esc_html__( 'Services', 'wp-cortex' ) . '</span></li></ul></div>';
 		echo '</div><div class="wp-cortex-pchat-form">';
-		echo '<span class="wp-cortex-pchat-input">' . esc_html__( 'Type your question…', 'wp-cortex' ) . '</span>';
-		echo '<span class="wp-cortex-pchat-send">' . esc_html__( 'Send', 'wp-cortex' ) . '</span>';
+		printf(
+			'<span class="wp-cortex-pchat-attach" %s>%s</span>',
+			VisitorImages::enabled() && Settings::get( 'public_chat_attach_icon' ) ? '' : 'hidden',
+			$icon( 'M21.4 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static markup.
+		);
+		echo '<span class="wp-cortex-pchat-input" data-preview-field="public_chat_placeholder">' . esc_html( $text['public_chat_placeholder'] ) . '</span>';
+		echo '<span class="wp-cortex-pchat-send" data-preview-field="public_chat_send_label">' . esc_html( $text['public_chat_send_label'] ) . '</span>';
 		echo '</div></div>';
 		printf(
 			'<span class="wp-cortex-pchat-toggle%1$s">%2$s<span class="wp-cortex-pchat-toggle-label">%3$s</span></span>',
@@ -1219,7 +1228,7 @@ final class SettingsPage {
 			esc_html( $label )
 		);
 		echo '</div>';
-		echo '<p class="description">' . esc_html__( 'Theme styles on the site may change the result slightly, for example with the theme font.', 'wp-cortex' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'The preview fits the available space. Theme fonts and styles may look different on your site.', 'wp-cortex' ) . '</p>';
 	}
 
 	/**

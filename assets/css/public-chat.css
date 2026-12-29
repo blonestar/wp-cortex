@@ -69,8 +69,8 @@
 	font-family: var(--wp-cortex-font); font-size: var(--wp-cortex-font-size); font-weight: 600; line-height: 1;
 	transition: transform 0.15s ease;
 }
-.wp-cortex-pchat-toggle.has-label { width: auto; padding: 0 calc(var(--wp-cortex-launcher) * 0.4) 0 calc(var(--wp-cortex-launcher) * 0.3); }
-.wp-cortex-pchat-toggle-label { white-space: nowrap; }
+.wp-cortex-pchat-toggle.has-label { width: auto; max-width: min(100%, calc(100vw - var(--wp-cortex-offset) - 12px)); padding: 0 calc(var(--wp-cortex-launcher) * 0.4) 0 calc(var(--wp-cortex-launcher) * 0.3); }
+.wp-cortex-pchat-toggle-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wp-cortex-pchat-left .wp-cortex-pchat-toggle,
 .wp-cortex-pchat-left .wp-cortex-pchat-panel { right: auto; left: var(--wp-cortex-offset); }
 .wp-cortex-pchat-toggle:hover { transform: scale(1.05); background: var(--wp-cortex-accent); color: var(--wp-cortex-accent-text); }
@@ -128,13 +128,13 @@
 @keyframes wp-cortex-pchat-dot { 0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
 .wp-cortex-pchat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--wp-cortex-border); align-items: flex-end; background: var(--wp-cortex-surface); }
 .wp-cortex-pchat-input {
-	flex: 1; min-height: 42px; max-height: 120px; resize: none; padding: 10px 12px;
+	flex: 1; min-width: 0; min-height: 42px; max-height: 120px; resize: none; padding: 10px 12px;
 	border: 1px solid var(--wp-cortex-border); border-radius: var(--wp-cortex-radius-sm); background: var(--wp-cortex-surface); color: var(--wp-cortex-text);
 	font-size: var(--wp-cortex-font-size); line-height: 1.4; box-shadow: none;
 }
 .wp-cortex-pchat-input:focus { outline: 2px solid var(--wp-cortex-accent); outline-offset: -1px; border-color: transparent; }
 .wp-cortex-pchat-send {
-	height: 42px; min-height: 0; padding: 0 16px; border: 0; border-radius: var(--wp-cortex-radius-sm); cursor: pointer;
+	min-height: 42px; min-width: 0; max-width: 44%; padding: 6px 12px; white-space: normal; overflow-wrap: anywhere; text-align: center; border: 0; border-radius: var(--wp-cortex-radius-sm); cursor: pointer;
 	background: var(--wp-cortex-accent); color: var(--wp-cortex-accent-text); font-weight: 600; box-shadow: none;
 }
 .wp-cortex-pchat-send:hover { background: var(--wp-cortex-accent); color: var(--wp-cortex-accent-text); filter: brightness(1.08); }

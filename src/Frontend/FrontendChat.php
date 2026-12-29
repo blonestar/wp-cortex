@@ -97,9 +97,7 @@ final class FrontendChat {
 			return;
 		}
 
-		$title       = (string) Settings::get( 'public_chat_title' );
-		$welcome     = (string) Settings::get( 'public_chat_welcome' );
-		$placeholder = (string) Settings::get( 'public_chat_placeholder' );
+		$text = ChatAppearance::text();
 
 		wp_enqueue_style( 'wp-cortex-public-chat', WP_CORTEX_URL . 'assets/css/public-chat.css', array(), Plugin::asset_version( 'assets/css/public-chat.css' ) );
 		wp_add_inline_style( 'wp-cortex-public-chat', '#wp-cortex-public-chat-root{' . ChatAppearance::declarations() . '}' );
@@ -115,9 +113,10 @@ final class FrontendChat {
 					'endpoint'    => rest_url( 'wp-cortex/v1/public-chat/message' ),
 					'presence'    => Settings::get( 'public_chat_log' ) ? rest_url( 'wp-cortex/v1/public-chat/presence' ) : '',
 					'postId'      => $this->current_post_id(),
-					'title'       => '' !== $title ? $title : __( 'Ask a question', 'wp-cortex' ),
-					'welcome'     => '' !== $welcome ? $welcome : __( 'Hi! Ask me anything about this website.', 'wp-cortex' ),
-					'placeholder' => $placeholder,
+					'title'       => $text['public_chat_title'],
+					'welcome'     => $text['public_chat_welcome'],
+					'placeholder' => $text['public_chat_placeholder'],
+					'sendLabel'   => $text['public_chat_send_label'],
 					'label'       => (string) Settings::get( 'public_chat_launcher_label' ),
 					'maxLength'   => PublicChatAgent::MAX_MESSAGE_LENGTH,
 					'history'     => PublicChatAgent::history_limit(),
