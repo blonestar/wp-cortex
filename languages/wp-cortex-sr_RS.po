@@ -1,0 +1,5113 @@
+# Copyright (C) 2026 Bojan
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Cortex 0.16.0\n"
+"Report-Msgid-Bugs-To: https://github.com/blonestar/wp-cortex/issues\n"
+"POT-Creation-Date: 2026-12-29T14:27:07+00:00\n"
+"PO-Revision-Date: 2026-12-29T14:27:07+00:00\n"
+"Last-Translator: WP Cortex\n"
+"Language-Team: Serbian (Latin)\n"
+"Language: sr_RS\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"X-Domain: wp-cortex\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: wp-cortex.php src/Abilities/Abilities.php:44 src/Plugin.php:155
+msgid "WP Cortex"
+msgstr "WP Cortex"
+
+#. Plugin URI of the plugin
+#: wp-cortex.php
+msgid "https://github.com/blonestar/wp-cortex/"
+msgstr "https://github.com/blonestar/wp-cortex/"
+
+#. Description of the plugin
+#: wp-cortex.php
+msgid "Memory layer for WordPress: indexes site content into a local SQLite store (structured fields, full-text and vector embeddings) for AI search and chat."
+msgstr "Memorija za WordPress koja indeksira sadržaj sajta u lokalnoj SQLite bazi za AI pretragu i ćaskanje. Podržava strukturirana polja, pretragu celog teksta i vektore."
+
+#. Author of the plugin
+#: wp-cortex.php
+msgid "Bojan"
+msgstr "Bojan"
+
+#: src/Abilities/Abilities.php:45
+msgid "Search and inspect the site content indexed by WP Cortex."
+msgstr "Pretražite i pregledajte sadržaj sajta koji je indeksirao WP Cortex."
+
+#: src/Abilities/Abilities.php:71
+msgid "Search site content"
+msgstr "Pretraži sadržaj sajta"
+
+#: src/Abilities/Abilities.php:154
+msgid "Get indexed document"
+msgstr "Preuzmi indeksirani dokument"
+
+#: src/Abilities/Abilities.php:178
+msgid "Find duplicate content"
+msgstr "Pronađi duplirani sadržaj"
+
+#: src/Abilities/Abilities.php:236
+msgid "List indexed fields"
+msgstr "Prikaži indeksirana polja"
+
+#: src/Abilities/Abilities.php:335
+msgid "This post is not in the index."
+msgstr "Ova objava nije u indeksu."
+
+#: src/Admin/Changelog.php:111
+msgid "The changelog file could not be read."
+msgstr "Nije moguće pročitati dnevnik izmena."
+
+#: src/Admin/Changelog.php:117
+msgid "Notable changes in each version of WP Cortex."
+msgstr "Važnije izmene u svakoj verziji dodatka WP Cortex."
+
+#: src/Admin/Changelog.php:119
+msgid "Expand all"
+msgstr "Proširi sve"
+
+#: src/Admin/Changelog.php:121
+msgid "Collapse all"
+msgstr "Skupi sve"
+
+#: src/Admin/Changelog.php:141
+msgid "Unreleased"
+msgstr "Neobjavljeno"
+
+#: src/Admin/Changelog.php:145
+msgid "Installed"
+msgstr "Instalirano"
+
+#: src/Admin/Changelog.php:147
+msgid "In development"
+msgstr "U razvoju"
+
+#: src/Admin/Changelog.php:200
+msgid "Added"
+msgstr "Dodato"
+
+#: src/Admin/Changelog.php:201
+msgid "Changed"
+msgstr "Izmenjeno"
+
+#: src/Admin/Changelog.php:202
+msgid "Deprecated"
+msgstr "Zastarelo"
+
+#: src/Admin/Changelog.php:203 src/Admin/IndexStatus.php:114
+msgid "Removed"
+msgstr "Uklonjeno"
+
+#: src/Admin/Changelog.php:204
+msgid "Fixed"
+msgstr "Ispravljeno"
+
+#: src/Admin/Changelog.php:205
+msgid "Security"
+msgstr "Bezbednost"
+
+#: src/Admin/DashboardWidget.php:54 src/Admin/Menu.php:83 src/Admin/Menu.php:84 src/Admin/SettingsPage.php:201 src/Admin/SettingsPage.php:1675 assets/js/chat.js:1970
+msgid "Cortex"
+msgstr "Cortex"
+
+#: src/Admin/DashboardWidget.php:88 src/Admin/DashboardWidget.php:110 src/Admin/Menu.php:97
+msgid "Visitor chats"
+msgstr "Razgovori sa posetiocima"
+
+#: src/Admin/DashboardWidget.php:90 src/Admin/SettingsPage.php:80
+msgid "Indexing"
+msgstr "Indeksiranje"
+
+#: src/Admin/DashboardWidget.php:92 src/Admin/Menu.php:125 src/Admin/Menu.php:290 src/Admin/SettingsPage.php:201
+msgid "Settings"
+msgstr "Podešavanja"
+
+#: src/Admin/DashboardWidget.php:94 src/Admin/DashboardWidget.php:214 src/Admin/Menu.php:116 src/Admin/SettingsPage.php:1307
+msgid "Issue reports"
+msgstr "Prijave problema"
+
+#: src/Admin/DashboardWidget.php:115 assets/js/visitor-chats.js:227 assets/js/visitor-chats.js:270
+msgid "Unread"
+msgstr "Nepročitano"
+
+#: src/Admin/DashboardWidget.php:121 src/Admin/DashboardWidget.php:220
+msgid "Total"
+msgstr "Ukupno"
+
+#. translators: %d: number of days.
+#: src/Admin/DashboardWidget.php:128
+#, php-format
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "Poslednji %d dan"
+msgstr[1] "Poslednja %d dana"
+msgstr[2] "Poslednjih %d dana"
+
+#: src/Admin/DashboardWidget.php:134
+msgid "With contact"
+msgstr "Sa kontaktom"
+
+#: src/Admin/DashboardWidget.php:155
+msgid "All caught up: no unread conversations."
+msgstr "Nema nepročitanih razgovora."
+
+#: src/Admin/DashboardWidget.php:175
+msgid "(no message)"
+msgstr "(bez poruke)"
+
+#: src/Admin/DashboardWidget.php:188 src/Integrations/LeadSummary.php:72
+msgid "contact details"
+msgstr "podaci za kontakt"
+
+#. translators: %s: human-readable time difference.
+#: src/Admin/DashboardWidget.php:190 src/Admin/DashboardWidget.php:252
+#, php-format
+msgid "%s ago"
+msgstr "pre %s"
+
+#: src/Admin/DashboardWidget.php:217 src/Chat/IssueReportStore.php:122
+msgid "Open"
+msgstr "Otvorene"
+
+#: src/Admin/DashboardWidget.php:218 src/Chat/IssueReportStore.php:123
+msgid "Resolved"
+msgstr "Rešene"
+
+#: src/Admin/DashboardWidget.php:219 src/Chat/IssueReportStore.php:124
+msgid "Dismissed"
+msgstr "Odbačene"
+
+#: src/Admin/DashboardWidget.php:261
+msgid "No open issue reports."
+msgstr "Nema otvorenih prijava problema."
+
+#: src/Admin/DashboardWidget.php:277
+msgid "Admin chat in the admin"
+msgstr "Administratorski čet u administraciji"
+
+#: src/Admin/DashboardWidget.php:283
+msgid "Admin chat on the front end"
+msgstr "Administratorski čet na sajtu"
+
+#: src/Admin/DashboardWidget.php:285
+msgid "Administrators only"
+msgstr "Samo administratori"
+
+#: src/Admin/DashboardWidget.php:289
+msgid "Visitor chat on the front end"
+msgstr "Čet za posetioce na sajtu"
+
+#: src/Admin/DashboardWidget.php:291
+msgid "Conversations are not saved"
+msgstr "Razgovori se ne čuvaju"
+
+#: src/Admin/DashboardWidget.php:297
+msgid "Chat availability"
+msgstr "Dostupnost četa"
+
+#: src/Admin/DashboardWidget.php:306 src/Admin/SettingsPage.php:1681 src/Admin/SettingsPage.php:1776
+msgid "On"
+msgstr "Uključeno"
+
+#: src/Admin/DashboardWidget.php:306 src/Admin/SettingsPage.php:1452
+msgid "Off"
+msgstr "Isključeno"
+
+#: src/Admin/DashboardWidget.php:318 src/Admin/IndexStatus.php:159 src/Admin/SettingsPage.php:86
+msgid "Public index"
+msgstr "Javni indeks"
+
+#: src/Admin/DashboardWidget.php:319 src/Admin/IndexStatus.php:160 src/Admin/SettingsPage.php:85
+msgid "Admin index"
+msgstr "Administratorski indeks"
+
+#: src/Admin/DashboardWidget.php:323 src/Admin/IndexStatus.php:100
+msgid "Index"
+msgstr "Indeks"
+
+#: src/Admin/DashboardWidget.php:329
+msgid "The index database is publicly downloadable! See how to protect it."
+msgstr "Baza indeksa je javno dostupna za preuzimanje! Pogledajte kako da je zaštitite."
+
+#: src/Admin/DashboardWidget.php:335 src/Admin/IndexStatus.php:164
+msgid "Documents"
+msgstr "Dokumenti"
+
+#: src/Admin/DashboardWidget.php:336 src/Admin/IndexStatus.php:165
+msgid "Chunks"
+msgstr "Segmenti"
+
+#: src/Admin/DashboardWidget.php:337
+msgid "Embedded"
+msgstr "Vektorizovano"
+
+#: src/Admin/DashboardWidget.php:338 src/Admin/IndexStatus.php:168 src/Admin/SettingsPage.php:1141 src/Admin/SettingsPage.php:1185
+msgid "Size"
+msgstr "Veličina"
+
+#: src/Admin/DashboardWidget.php:346
+msgid "Not available"
+msgstr "Nije dostupno"
+
+#. translators: %s: human-readable time difference.
+#: src/Admin/DashboardWidget.php:370
+#, php-format
+msgid "Last update %s ago"
+msgstr "Poslednje ažuriranje pre %s"
+
+#. translators: %s: number of posts.
+#: src/Admin/DashboardWidget.php:375
+#, php-format
+msgid "%s post waiting for automatic sync"
+msgid_plural "%s posts waiting for automatic sync"
+msgstr[0] "%s objava čeka automatsku sinhronizaciju"
+msgstr[1] "%s objave čekaju automatsku sinhronizaciju"
+msgstr[2] "%s objava čeka automatsku sinhronizaciju"
+
+#: src/Admin/DashboardWidget.php:379
+msgid "Automatic sync is off"
+msgstr "Automatska sinhronizacija je isključena"
+
+#. translators: %d: percentage of processed posts.
+#: src/Admin/DashboardWidget.php:402
+#, php-format
+msgid "Indexing %d%%"
+msgstr "Indeksiranje %d%%"
+
+#: src/Admin/DashboardWidget.php:407
+msgid "Indexing paused"
+msgstr "Indeksiranje je pauzirano"
+
+#: src/Admin/DashboardWidget.php:411
+msgid "Last run failed"
+msgstr "Poslednje indeksiranje nije uspelo"
+
+#. translators: %s: number of posts.
+#: src/Admin/DashboardWidget.php:416
+#, php-format
+msgid "%s post failed"
+msgid_plural "%s posts failed"
+msgstr[0] "Obrada %s objave nije uspela"
+msgstr[1] "Obrada %s objave nije uspela"
+msgstr[2] "Obrada %s objava nije uspela"
+
+#: src/Admin/IndexStatus.php:51
+msgid "The index databases are publicly downloadable!"
+msgstr "Baze indeksa su javno dostupne za preuzimanje!"
+
+#: src/Admin/IndexStatus.php:56
+msgid "See the storage check and how to protect them."
+msgstr "Pogledajte proveru skladišta i uputstvo za zaštitu baza."
+
+#: src/Admin/IndexStatus.php:69
+msgid "Embeddings:"
+msgstr "Vektorizacija:"
+
+#: src/Admin/IndexStatus.php:72
+msgid "disabled"
+msgstr "isključena"
+
+#. translators: 1: embedding model, 2: number of dimensions.
+#: src/Admin/IndexStatus.php:76
+#, php-format
+msgid "enabled (%1$s, %2$d dimensions)"
+msgstr "uključena (%1$s, broj dimenzija: %2$d)"
+
+#: src/Admin/IndexStatus.php:82
+msgid "API key configured"
+msgstr "API ključ je podešen"
+
+#: src/Admin/IndexStatus.php:84
+msgid "No API key"
+msgstr "Nema API ključa"
+
+#: src/Admin/IndexStatus.php:85
+msgid "Add one under Settings > Connectors"
+msgstr "Dodajte ga u Podešavanja > Konektori"
+
+#: src/Admin/IndexStatus.php:89
+msgid "Change settings"
+msgstr "Izmeni podešavanja"
+
+#: src/Admin/IndexStatus.php:101 src/Admin/IssueReportsPage.php:101 src/Admin/LeadsPage.php:155 src/Admin/SkillsPage.php:92 src/Admin/VisitorChatsPage.php:96 assets/js/visitor-chats.js:1051
+msgid "Loading…"
+msgstr "Učitavanje…"
+
+#: src/Admin/IndexStatus.php:112
+msgid "Indexed"
+msgstr "Indeksirano"
+
+#: src/Admin/IndexStatus.php:113
+msgid "Skipped"
+msgstr "Preskočeno"
+
+#: src/Admin/IndexStatus.php:115 src/Admin/SettingsPage.php:1588 assets/js/indexing.js:151
+msgid "Failed"
+msgstr "Neuspešno"
+
+#: src/Admin/IndexStatus.php:116 src/Admin/IndexStatus.php:166
+msgid "Embedded chunks"
+msgstr "Vektorizovani segmenti"
+
+#: src/Admin/IndexStatus.php:117
+msgid "Tokens"
+msgstr "Tokeni"
+
+#: src/Admin/IndexStatus.php:118
+msgid "Elapsed"
+msgstr "Proteklo vreme"
+
+#: src/Admin/IndexStatus.php:119
+msgid "ETA"
+msgstr "Preostalo vreme"
+
+#: src/Admin/IndexStatus.php:134
+msgid "Sync index"
+msgstr "Sinhronizuj indeks"
+
+#: src/Admin/IndexStatus.php:135
+msgid "Rebuild from scratch"
+msgstr "Izgradi ispočetka"
+
+#: src/Admin/IndexStatus.php:136
+msgid "Pause"
+msgstr "Pauziraj"
+
+#: src/Admin/IndexStatus.php:137
+msgid "Resume"
+msgstr "Nastavi"
+
+#: src/Admin/IndexStatus.php:138 src/Admin/SkillsPage.php:77 assets/js/chat.js:1448 assets/js/issue-reports.js:262
+msgid "Cancel"
+msgstr "Otkaži"
+
+#: src/Admin/IndexStatus.php:141
+msgid "Sync only re-processes content that has changed. Rebuild deletes both databases and indexes everything again. Indexing runs in the background on the server: you can leave this page and come back later. A paused run continues where it stopped."
+msgstr "Sinhronizacija ponovo obrađuje samo izmenjeni sadržaj. Ponovna izgradnja briše obe baze i sve indeksira ispočetka. Indeksiranje se odvija u pozadini na serveru. Možete da napustite stranicu i vratite se kasnije. Pauzirano indeksiranje nastavlja se tamo gde je stalo."
+
+#: src/Admin/IndexStatus.php:147
+msgid "Errors"
+msgstr "Greške"
+
+#: src/Admin/IndexStatus.php:167
+msgid "Structured fields"
+msgstr "Strukturirana polja"
+
+#: src/Admin/IndexStatus.php:169
+msgid "Last update"
+msgstr "Poslednje ažuriranje"
+
+#: src/Admin/IndexStatus.php:186
+msgid "By post type"
+msgstr "Po vrsti objave"
+
+#: src/Admin/IndexStatus.php:205
+msgid "Last automatic sync:"
+msgstr "Poslednja automatska sinhronizacija:"
+
+#. translators: 1: human-readable time difference, 2: number of posts, 3: number of errors.
+#: src/Admin/IndexStatus.php:208
+#, php-format
+msgid "%1$s ago, %2$s posts, %3$s errors"
+msgstr "Pre %1$s, broj objava: %2$s, broj grešaka: %3$s"
+
+#: src/Admin/InterfaceLanguage.php:100
+msgid "My interface language"
+msgstr "Jezik mog interfejsa"
+
+#: src/Admin/InterfaceLanguage.php:102
+msgid "Automatic (WordPress profile)"
+msgstr "Automatski (WordPress profil)"
+
+#: src/Admin/InterfaceLanguage.php:104
+msgid "Serbian (Latin)"
+msgstr "Srpski (latinica)"
+
+#: src/Admin/InterfaceLanguage.php:106 src/Admin/IssueReportsPage.php:79 src/Admin/VisitorChatsPage.php:74
+msgid "Apply"
+msgstr "Primeni"
+
+#: src/Admin/IssueReportsPage.php:40 src/Admin/Menu.php:115
+msgid "Cortex Issue Reports"
+msgstr "Cortex – prijave problema"
+
+#: src/Admin/IssueReportsPage.php:44
+msgid "Problems visitors pointed out in the visitor chat, such as typos, broken images or links and outdated information. Mark a report as resolved once it is fixed, or dismiss it."
+msgstr "Problemi na koje su posetioci ukazali u četu, kao što su greške u kucanju, neispravne slike ili veze i zastarele informacije. Kada otklonite problem, označite prijavu kao rešenu ili je odbacite."
+
+#. translators: %s: link to the Settings screen.
+#: src/Admin/IssueReportsPage.php:52
+#, php-format
+msgid "Visitors cannot report issues right now: the visitor chat or issue reporting is turned off in %s."
+msgstr "Posetioci trenutno ne mogu da prijave probleme jer je čet ili prijavljivanje problema isključeno u odeljku %s."
+
+#: src/Admin/IssueReportsPage.php:53 src/Admin/Menu.php:124 src/Admin/SettingsPage.php:253 src/Admin/VisitorChatsPage.php:48
+msgid "Cortex Settings"
+msgstr "Cortex podešavanja"
+
+#: src/Admin/IssueReportsPage.php:64 src/Admin/IssueReportsPage.php:66
+msgid "Search reports"
+msgstr "Pretraži prijave"
+
+#: src/Admin/IssueReportsPage.php:71 src/Admin/VisitorChatsPage.php:67
+msgid "Select bulk action"
+msgstr "Izaberi grupnu radnju"
+
+#: src/Admin/IssueReportsPage.php:73 src/Admin/VisitorChatsPage.php:69
+msgid "Bulk actions"
+msgstr "Grupne radnje"
+
+#: src/Admin/IssueReportsPage.php:74 assets/js/issue-reports.js:311
+msgid "Mark as resolved"
+msgstr "Označi kao rešeno"
+
+#: src/Admin/IssueReportsPage.php:75 assets/js/chat.js:517 assets/js/issue-reports.js:316
+msgid "Dismiss"
+msgstr "Odbaci"
+
+#: src/Admin/IssueReportsPage.php:76 assets/js/issue-reports.js:321
+msgid "Reopen"
+msgstr "Ponovo otvori"
+
+#: src/Admin/IssueReportsPage.php:77 src/Admin/VisitorChatsPage.php:72 assets/js/issue-reports.js:334 assets/js/skills.js:87
+msgid "Delete"
+msgstr "Izbriši"
+
+#: src/Admin/IssueReportsPage.php:85
+msgid "Show all reports"
+msgstr "Prikaži sve prijave"
+
+#: src/Admin/IssueReportsPage.php:91 src/Admin/SettingsPage.php:670 src/Admin/VisitorChatsPage.php:84
+msgid "Select all"
+msgstr "Izaberi sve"
+
+#: src/Admin/IssueReportsPage.php:94
+msgid "Issue"
+msgstr "Problem"
+
+#: src/Admin/IssueReportsPage.php:95
+msgid "Page"
+msgstr "Stranica"
+
+#: src/Admin/IssueReportsPage.php:96
+msgid "Reported"
+msgstr "Prijavljeno"
+
+#: src/Admin/IssueReportsPage.php:97 src/Admin/SettingsPage.php:1472 src/Admin/SkillsPage.php:70 src/Admin/SkillsPage.php:88 src/Admin/VisitorChatsPage.php:92 src/Integrations/LeadSummary.php:100 assets/js/leads.js:631 assets/js/visitor-chats.js:725
+msgid "Status"
+msgstr "Status"
+
+#: src/Admin/LeadsPage.php:29
+msgid "New"
+msgstr "Novi"
+
+#: src/Admin/LeadsPage.php:30
+msgid "Contacted"
+msgstr "Kontaktirani"
+
+#: src/Admin/LeadsPage.php:31
+msgid "Qualified"
+msgstr "Kvalifikovani"
+
+#: src/Admin/LeadsPage.php:32
+msgid "Won"
+msgstr "Dobijeni"
+
+#: src/Admin/LeadsPage.php:33
+msgid "Lost"
+msgstr "Izgubljeni"
+
+#: src/Admin/LeadsPage.php:34 src/Leads/LeadQualifier.php:64
+msgid "Spam"
+msgstr "Nepoželjni"
+
+#: src/Admin/LeadsPage.php:48
+msgid "7 days"
+msgstr "7 dana"
+
+#: src/Admin/LeadsPage.php:49
+msgid "30 days"
+msgstr "30 dana"
+
+#: src/Admin/LeadsPage.php:50
+msgid "90 days"
+msgstr "90 dana"
+
+#: src/Admin/LeadsPage.php:51
+msgid "12 months"
+msgstr "12 meseci"
+
+#: src/Admin/LeadsPage.php:52
+msgid "All time"
+msgstr "Od početka"
+
+#: src/Admin/LeadsPage.php:56 src/Admin/Menu.php:105
+msgid "Cortex Leads"
+msgstr "Cortex – potencijalni klijenti"
+
+#: src/Admin/LeadsPage.php:62
+msgid "Visitors who left their contact details in the visitor chat, with the channel, campaign and page that brought them. Rate leads with AI, track their status and export them for your CRM."
+msgstr "Posetioci koji su u četu ostavili podatke za kontakt, uz kanal, kampanju i stranicu preko kojih su došli. Ocenite potencijalne klijente pomoću AI, pratite njihov status i izvezite ih za svoj CRM."
+
+#: src/Admin/LeadsPage.php:64
+msgid "Visitors who left their contact details in the visitor chat. Rate leads with AI, track their status and export them for your CRM."
+msgstr "Posetioci koji su u četu ostavili podatke za kontakt. Ocenite potencijalne klijente pomoću AI, pratite njihov status i izvezite ih za svoj CRM."
+
+#: src/Admin/LeadsPage.php:70
+msgid "The visitor chat or its conversation log is off, so no new leads are coming in."
+msgstr "Čet za posetioce ili čuvanje razgovora je isključeno, pa nema novih potencijalnih klijenata."
+
+#. translators: %s: link to the settings section.
+#: src/Admin/LeadsPage.php:76
+#, php-format
+msgid "Attribution is off, so leads are not credited to a channel, campaign or landing page. To see where leads come from, turn it on under %s."
+msgstr "Pripisivanje izvora je isključeno, pa se potencijalni klijenti ne povezuju sa kanalom, kampanjom ili odredišnom stranicom. Da biste videli odakle dolaze, uključite ovu opciju u odeljku %s."
+
+#: src/Admin/LeadsPage.php:77
+msgid "Settings > Leads > Attribution"
+msgstr "Podešavanja > Potencijalni klijenti > Pripisivanje izvora"
+
+#: src/Admin/LeadsPage.php:86 assets/js/leads.js:395
+msgid "Period"
+msgstr "Period"
+
+#: src/Admin/LeadsPage.php:92 src/Integrations/LeadSummary.php:125 assets/js/visitor-chats.js:779
+msgid "Channel"
+msgstr "Kanal"
+
+#: src/Admin/LeadsPage.php:96 assets/js/leads.js:935
+msgid "Rate unrated leads with AI"
+msgstr "Oceni neocenjene klijente pomoću AI"
+
+#: src/Admin/LeadsPage.php:97
+msgid "Export CSV"
+msgstr "Izvezi CSV"
+
+#: src/Admin/LeadsPage.php:105
+msgid "Conversations and leads"
+msgstr "Razgovori i potencijalni klijenti"
+
+#: src/Admin/LeadsPage.php:110
+msgid "Leads by channel"
+msgstr "Potencijalni klijenti po kanalu"
+
+#: src/Admin/LeadsPage.php:115
+msgid "Lead quality"
+msgstr "Kvalitet potencijalnih klijenata"
+
+#: src/Admin/LeadsPage.php:120
+msgid "Top sources and campaigns"
+msgstr "Vodeći izvori i kampanje"
+
+#: src/Admin/LeadsPage.php:124
+msgid "Top landing pages"
+msgstr "Vodeće odredišne stranice"
+
+#: src/Admin/LeadsPage.php:131 src/Admin/Menu.php:106 src/Admin/SettingsPage.php:115 src/Admin/SettingsPage.php:1337 assets/js/leads.js:210 assets/js/leads.js:283 assets/js/leads.js:395 assets/js/leads.js:565 assets/js/leads.js:588
+msgid "Leads"
+msgstr "Potencijalni klijenti"
+
+#: src/Admin/LeadsPage.php:134 src/Admin/LeadsPage.php:136
+msgid "Search leads"
+msgstr "Pretraži potencijalne klijente"
+
+#: src/Admin/LeadsPage.php:140 assets/js/leads.js:630
+msgid "Rating"
+msgstr "Ocena"
+
+#: src/Admin/LeadsPage.php:142
+msgid "All ratings"
+msgstr "Sve ocene"
+
+#: src/Admin/LeadsPage.php:143 src/Integrations/LeadSummary.php:105 assets/js/leads.js:494 assets/js/leads.js:714 assets/js/visitor-chats.js:728
+msgid "Hot"
+msgstr "Veoma zainteresovani"
+
+#: src/Admin/LeadsPage.php:144 src/Integrations/LeadSummary.php:106 assets/js/leads.js:495 assets/js/leads.js:714 assets/js/visitor-chats.js:728
+msgid "Warm"
+msgstr "Zainteresovani"
+
+#: src/Admin/LeadsPage.php:145 src/Integrations/LeadSummary.php:107 assets/js/leads.js:496 assets/js/leads.js:714 assets/js/visitor-chats.js:728
+msgid "Cold"
+msgstr "Slabo zainteresovani"
+
+#: src/Admin/LeadsPage.php:146 assets/js/leads.js:497
+msgid "Not rated"
+msgstr "Neocenjeni"
+
+#: src/Admin/LeadsPage.php:161
+msgid "Figures cover the selected period and compare it with the period before. A conversation counts when it started, a lead when the visitor left an email address, phone number, postal address or website."
+msgstr "Podaci obuhvataju izabrani period i poređenje sa prethodnim. Razgovor se računa od trenutka kada je započet, a potencijalni klijent od trenutka kada je posetilac ostavio adresu e-pošte, broj telefona, poštansku adresu ili veb-sajt."
+
+#: src/Admin/LeadsPage.php:163
+msgid "The channel is that of the visit that led to the chat (last touch); each conversation also shows the first visit."
+msgstr "Kanal se određuje prema poseti koja je dovela do četa (poslednji kontakt). Uz svaki razgovor prikazana je i prva poseta."
+
+#: src/Admin/Menu.php:96 src/Admin/VisitorChatsPage.php:35
+msgid "Cortex Visitor Chats"
+msgstr "Cortex – razgovori sa posetiocima"
+
+#: src/Admin/SettingsPage.php:83 src/Admin/SettingsPage.php:371
+msgid "Status & stats"
+msgstr "Status i statistika"
+
+#: src/Admin/SettingsPage.php:83
+msgid "Sync or rebuild the index and see what the public and admin indexes contain."
+msgstr "Sinhronizujte ili ponovo izgradite indeks i proverite sadržaj javnog i administratorskog indeksa."
+
+#: src/Admin/SettingsPage.php:84
+msgid "Data sources & sync"
+msgstr "Izvori podataka i sinhronizacija"
+
+#: src/Admin/SettingsPage.php:84
+msgid "Extra fields from plugins and post meta, and whether the index stays in sync automatically. Which index each field goes into is chosen under Admin index and Public index."
+msgstr "Dodatna polja iz dodataka i metapodataka objava, kao i automatska sinhronizacija indeksa. U odeljcima Administratorski indeks i Javni indeks birate u koji indeks ulazi svako polje."
+
+#: src/Admin/SettingsPage.php:85
+msgid "Content and fields the admin chat, the abilities and WP-CLI search. Visitors never see this index."
+msgstr "Sadržaj i polja koje pretražuju administratorski čet, funkcije i WP-CLI. Posetioci nikada ne vide ovaj indeks."
+
+#: src/Admin/SettingsPage.php:86
+msgid "Content and fields the visitor chat answers from. Everything in this index can be shown to any site visitor."
+msgstr "Sadržaj i polja na osnovu kojih čet odgovara posetiocima. Sve iz ovog indeksa može se prikazati svakom posetiocu sajta."
+
+#: src/Admin/SettingsPage.php:87
+msgid "Chunking & batching"
+msgstr "Segmenti i grupe"
+
+#: src/Admin/SettingsPage.php:87
+msgid "How content is split into chunks for search and how many posts are processed per request."
+msgstr "Kako se sadržaj deli na segmente za pretragu i koliko se objava obrađuje po zahtevu."
+
+#: src/Admin/SettingsPage.php:88
+msgid "Embeddings"
+msgstr "Vektorizacija"
+
+#: src/Admin/SettingsPage.php:88
+msgid "Vector embeddings power semantic search. They are created with the OpenAI API."
+msgstr "Vektori omogućavaju semantičku pretragu. Generišu se preko OpenAI API-ja."
+
+#: src/Admin/SettingsPage.php:92
+msgid "Admin chat"
+msgstr "Administratorski čet"
+
+#: src/Admin/SettingsPage.php:95 src/Admin/SettingsPage.php:107
+msgid "AI assistant"
+msgstr "AI asistent"
+
+#: src/Admin/SettingsPage.php:95
+msgid "Choose where administrators can use the assistant, which model it uses and how it responds."
+msgstr "Izaberite gde administratori mogu da koriste asistenta, koji model koristi i kako odgovara."
+
+#: src/Admin/SettingsPage.php:96 src/Admin/SettingsPage.php:109
+msgid "Tools & limits"
+msgstr "Alati i ograničenja"
+
+#: src/Admin/SettingsPage.php:96
+msgid "Choose the tools available to administrators and how many times each can run per message. Set a limit of 0 for unlimited calls. Manage abilities from other plugins under WordPress abilities."
+msgstr "Izaberite alate dostupne administratorima i broj poziva svakog alata po poruci. Unesite 0 za neograničen broj poziva. Funkcijama drugih dodataka upravljate u odeljku WordPress funkcije."
+
+#: src/Admin/SettingsPage.php:97
+msgid "WordPress abilities"
+msgstr "WordPress funkcije"
+
+#: src/Admin/SettingsPage.php:97
+msgid "Abilities registered by WordPress and other plugins that the admin chat may use. Each ability still checks the permissions of the user. Abilities not marked as read-only may change the site: the assistant only proposes them, and they run after you confirm them in the chat."
+msgstr "Funkcije koje su registrovali WordPress i drugi dodaci, a može da ih koristi administratorski čet. Svaka proverava korisničke dozvole. Funkcije koje nisu označene samo za čitanje mogu da izmene sajt. Asistent ih predlaže i pokreće tek kada ih potvrdite u četu."
+
+#: src/Admin/SettingsPage.php:98
+msgid "Skills"
+msgstr "Veštine"
+
+#: src/Admin/SettingsPage.php:98
+msgid "Choose whether the assistant uses skills and how it writes new proposals."
+msgstr "Izaberite da li asistent koristi veštine i kako piše nove predloge."
+
+#: src/Admin/SettingsPage.php:102
+msgid "Visitor chat"
+msgstr "Čet za posetioce"
+
+#: src/Admin/SettingsPage.php:105
+msgid "General"
+msgstr "Opšte"
+
+#: src/Admin/SettingsPage.php:105
+msgid "Enable the public chat and set hourly limits for messages and images. Customize the widget under Appearance."
+msgstr "Uključite javni čet i podesite ograničenja broja poruka i slika po satu. Prilagodite vidžet u odeljku Izgled."
+
+#: src/Admin/SettingsPage.php:106
+msgid "Appearance"
+msgstr "Izgled"
+
+#: src/Admin/SettingsPage.php:106
+msgid "Preview changes to the chat text, buttons and layout. Save settings to update the site."
+msgstr "Pregledajte izmene teksta, dugmadi i rasporeda u četu. Sačuvajte podešavanja da biste ažurirali sajt."
+
+#: src/Admin/SettingsPage.php:107
+msgid "Choose the model, instructions and conversation memory for visitor replies."
+msgstr "Izaberite model, uputstva i koliko prethodnih poruka asistent uzima u obzir kada odgovara posetiocima."
+
+#: src/Admin/SettingsPage.php:108 src/Admin/SettingsPage.php:1301
+msgid "Assistant actions"
+msgstr "Radnje asistenta"
+
+#: src/Admin/SettingsPage.php:108
+msgid "What the visitor chat may do beyond answering questions."
+msgstr "Šta čet za posetioce može da radi osim da odgovara na pitanja."
+
+#: src/Admin/SettingsPage.php:109
+msgid "Choose the tools available to visitors and how many times each can run per message. Set a limit of 0 for unlimited calls. Only the public index is available to these tools."
+msgstr "Izaberite alate dostupne posetiocima i broj poziva svakog alata po poruci. Unesite 0 za neograničen broj poziva. Ovi alati imaju pristup samo javnom indeksu."
+
+#: src/Admin/SettingsPage.php:110
+msgid "Conversations & privacy"
+msgstr "Razgovori i privatnost"
+
+#: src/Admin/SettingsPage.php:110
+msgid "What is stored about visitor conversations and for how long."
+msgstr "Koji se podaci o razgovorima sa posetiocima čuvaju i koliko dugo."
+
+#: src/Admin/SettingsPage.php:111
+msgid "Conversation summaries"
+msgstr "Sažeci razgovora"
+
+#: src/Admin/SettingsPage.php:111
+msgid "How the AI summary of a visitor conversation is written (Summarize under Cortex > Visitor chats and forwarded emails)."
+msgstr "Kako AI piše sažetak razgovora sa posetiocem (opcija Sažmi u odeljku Cortex > Razgovori sa posetiocima i u prosleđenim porukama e-pošte)."
+
+#: src/Admin/SettingsPage.php:118
+msgid "Lead tracking"
+msgstr "Praćenje potencijalnih klijenata"
+
+#: src/Admin/SettingsPage.php:118
+msgid "Visitors who leave an email address, phone number, postal address or website in the visitor chat become leads you can rate with AI, track and export."
+msgstr "Posetioci koji u četu ostave adresu e-pošte, broj telefona, poštansku adresu ili veb-sajt postaju potencijalni klijenti koje možete da ocenite pomoću AI, pratite i izvezete."
+
+#: src/Admin/SettingsPage.php:119 src/Admin/SettingsPage.php:1346
+msgid "Attribution"
+msgstr "Pripisivanje izvora"
+
+#: src/Admin/SettingsPage.php:119
+msgid "How visitors who chat found the site, so Cortex > Leads can show which channels, campaigns and pages bring inquiries."
+msgstr "Kako su posetioci koji koriste čet pronašli sajt. U odeljku Cortex > Potencijalni klijenti možete videti koji kanali, kampanje i stranice donose upite."
+
+#: src/Admin/SettingsPage.php:120
+msgid "Integrations"
+msgstr "Integracije"
+
+#: src/Admin/SettingsPage.php:120
+msgid "Send new leads and their changes to a CRM or another tool, with the contact details, AI rating and every campaign parameter and ad click ID. Leads are sent in the background, a failed delivery is retried twice."
+msgstr "Šaljite nove potencijalne klijente i izmene njihovih podataka u CRM ili drugi alat, zajedno sa podacima za kontakt, AI ocenom, svim parametrima kampanje i identifikatorima klikova na oglase. Slanje se odvija u pozadini. Ako ne uspe, ponavlja se još dva puta."
+
+#: src/Admin/SettingsPage.php:124
+msgid "Storage"
+msgstr "Skladište"
+
+#: src/Admin/SettingsPage.php:127
+msgid "Location & access"
+msgstr "Lokacija i pristup"
+
+#: src/Admin/SettingsPage.php:127
+msgid "Where the index databases and visitor images are stored and whether they can be downloaded from the site."
+msgstr "Gde se čuvaju baze indeksa i slike posetilaca i da li se mogu preuzeti sa sajta."
+
+#: src/Admin/SettingsPage.php:128
+msgid "Uninstall"
+msgstr "Deinstalacija"
+
+#: src/Admin/SettingsPage.php:128
+msgid "What happens to the index when the plugin is deleted."
+msgstr "Šta se dešava sa indeksom kada izbrišete dodatak."
+
+#: src/Admin/SettingsPage.php:132
+msgid "Changelog"
+msgstr "Dnevnik izmena"
+
+#: src/Admin/SettingsPage.php:139
+msgid "Saved skills"
+msgstr "Sačuvane veštine"
+
+#: src/Admin/SettingsPage.php:139
+msgid "Manage procedures for the admin assistant. It can propose a skill after a task. Only skills you confirm are saved."
+msgstr "Upravljajte postupcima administratorskog asistenta. Po završetku zadatka može da predloži veštinu. Čuvaju se samo veštine koje potvrdite."
+
+#: src/Admin/SettingsPage.php:254
+msgid "Manage the indexes, chat assistants, leads and data storage."
+msgstr "Upravljajte indeksima, asistentima za čet, potencijalnim klijentima i skladištenjem podataka."
+
+#: src/Admin/SettingsPage.php:258
+msgid "Settings sections"
+msgstr "Odeljci podešavanja"
+
+#: src/Admin/SettingsPage.php:298
+msgid "Save settings"
+msgstr "Sačuvaj podešavanja"
+
+#. translators: %s: link to the Status & stats section.
+#: src/Admin/SettingsPage.php:370
+#, php-format
+msgid "Changing the embedding model, dimensions or chunking settings requires re-indexing. Save, then use %s and choose \"Rebuild from scratch\"."
+msgstr "Promena modela za vektorizaciju, broja dimenzija ili podešavanja segmenata zahteva ponovno indeksiranje. Sačuvajte izmene, otvorite %s i izaberite „Izgradi ispočetka“."
+
+#: src/Admin/SettingsPage.php:448 src/Admin/SettingsPage.php:486 src/Admin/SettingsPage.php:522
+msgid "Post types"
+msgstr "Vrste objava"
+
+#: src/Admin/SettingsPage.php:450
+msgid "Media inherit the status of the post they are attached to; unattached media count as published. File contents (for example PDF text) are not extracted."
+msgstr "Medijski fajlovi nasleđuju status objave kojoj su priloženi. Nepriloženi fajlovi smatraju se objavljenim. Sadržaj fajlova (npr. tekst PDF dokumenta) se ne izdvaja."
+
+#: src/Admin/SettingsPage.php:453 src/Admin/SettingsPage.php:454
+msgid "Statuses"
+msgstr "Statusi"
+
+#: src/Admin/SettingsPage.php:457
+msgid "Published"
+msgstr "Objavljeno"
+
+#: src/Admin/SettingsPage.php:458
+msgid "Scheduled"
+msgstr "Zakazano"
+
+#: src/Admin/SettingsPage.php:459
+msgid "Draft"
+msgstr "Nacrt"
+
+#: src/Admin/SettingsPage.php:460
+msgid "Pending review"
+msgstr "Čeka pregled"
+
+#: src/Admin/SettingsPage.php:461
+msgid "Private"
+msgstr "Privatno"
+
+#: src/Admin/SettingsPage.php:475
+msgid "Statuses included in the admin index. \"Published\" is always on."
+msgstr "Statusi uključeni u administratorski indeks. Status „Objavljeno“ je uvek uključen."
+
+#: src/Admin/SettingsPage.php:488
+msgid "Only published content of post types that have pages on the site. Password-protected posts, and media attached to them, are never included."
+msgstr "Samo objavljeni sadržaj vrsta objava koje imaju stranice na sajtu. Objave zaštićene lozinkom i njihovi medijski prilozi se nikada ne uključuju."
+
+#: src/Admin/SettingsPage.php:505
+msgid "Public index:"
+msgstr "Javni indeks:"
+
+#: src/Admin/SettingsPage.php:505
+msgid "Admin index:"
+msgstr "Administratorski indeks:"
+
+#: src/Admin/SettingsPage.php:507
+msgid "visible to anyone through the visitor chat. Only check what you would publish on the site."
+msgstr "dostupno svima preko četa za posetioce. Označite samo ono što biste objavili na sajtu."
+
+#: src/Admin/SettingsPage.php:508
+msgid "only used by administrators (admin chat, abilities, WP-CLI)."
+msgstr "koriste ga samo administratori (administratorski čet, funkcije, WP-CLI)."
+
+#: src/Admin/SettingsPage.php:531
+msgid "Posts"
+msgstr "Objave"
+
+#: src/Admin/SettingsPage.php:532
+msgid "Pages"
+msgstr "Stranice"
+
+#: src/Admin/SettingsPage.php:537 src/Indexing/Extractors/MediaExtractor.php:47
+msgid "Media"
+msgstr "Mediji"
+
+#: src/Admin/SettingsPage.php:572
+msgid "Find a field"
+msgstr "Pronađi polje"
+
+#: src/Admin/SettingsPage.php:575
+msgid "Filter by name, key or group"
+msgstr "Filtriraj po nazivu, ključu ili grupi"
+
+#: src/Admin/SettingsPage.php:577
+msgid "No fields match."
+msgstr "Nema odgovarajućih polja."
+
+#. translators: 1: field group name, 2: number of checked fields, 3: number of fields.
+#: src/Admin/SettingsPage.php:615
+#, php-format
+msgid "%1$s (%2$d of %3$d)"
+msgstr "%1$s (%2$d od %3$d)"
+
+#: src/Admin/SettingsPage.php:631
+msgid "Title, URL, dates, author, excerpt and content are part of every indexed post (ACF block fields are part of the content). Only fields of the post types chosen above are listed, and only while their data source is on (Data sources & sync); save the settings after changing them to update the list. Run Sync on Status & stats after changing post types or fields."
+msgstr "Naslov, URL, datumi, autor, odlomak i sadržaj su deo svake indeksirane objave (polja ACF blokova su deo sadržaja). Prikazana su samo polja izabranih vrsta objava čiji je izvor podataka uključen (Izvori podataka i sinhronizacija). Sačuvajte izmene da biste osvežili spisak. Posle promene vrsta objava ili polja pokrenite sinhronizaciju u odeljku Status i statistika."
+
+#: src/Admin/SettingsPage.php:653
+msgid "Categories"
+msgstr "Kategorije"
+
+#: src/Admin/SettingsPage.php:654
+msgid "Tags"
+msgstr "Oznake"
+
+#: src/Admin/SettingsPage.php:655
+msgid "Formats"
+msgstr "Formati"
+
+#. translators: %s: names of the other field groups.
+#: src/Admin/SettingsPage.php:663
+#, php-format
+msgid "Same field name in: %s. One choice applies to all of them."
+msgstr "Isti naziv polja u grupama: %s. Izbor važi za sve grupe."
+
+#: src/Admin/SettingsPage.php:670
+msgid "Select none"
+msgstr "Poništi izbor"
+
+#: src/Admin/SettingsPage.php:678
+msgid "Auto sync"
+msgstr "Automatska sinhronizacija"
+
+#: src/Admin/SettingsPage.php:679
+msgid "Keep the index updated automatically when content changes"
+msgstr "Automatski ažuriraj indeks kada se sadržaj promeni"
+
+#: src/Admin/SettingsPage.php:682 src/Indexing/Extractors/YoastExtractor.php:55
+msgid "Yoast SEO"
+msgstr "Yoast SEO"
+
+#: src/Admin/SettingsPage.php:683
+msgid "Index Yoast SEO fields (title, description, focus keyword)"
+msgstr "Indeksiraj Yoast SEO polja (naslov, opis, ključna reč)"
+
+#: src/Admin/SettingsPage.php:684
+msgid "Yoast SEO not detected."
+msgstr "Yoast SEO nije pronađen."
+
+#: src/Admin/SettingsPage.php:686 src/Indexing/Extractors/AcfExtractor.php:81
+msgid "Advanced Custom Fields"
+msgstr "Advanced Custom Fields"
+
+#: src/Admin/SettingsPage.php:687
+msgid "Index ACF fields"
+msgstr "Indeksiraj ACF polja"
+
+#: src/Admin/SettingsPage.php:688
+msgid "Advanced Custom Fields not detected."
+msgstr "Advanced Custom Fields nije pronađen."
+
+#: src/Admin/SettingsPage.php:691 src/Indexing/Extractors/MetaExtractor.php:26
+msgid "Custom meta keys"
+msgstr "Prilagođeni meta ključevi"
+
+#: src/Admin/SettingsPage.php:697
+msgid "One meta key per line. Indexed in the admin index unless you also choose them under Public index."
+msgstr "Jedan meta ključ po redu. Ulaze u administratorski indeks, a u javni samo ako ih izaberete i u odeljku Javni indeks."
+
+#: src/Admin/SettingsPage.php:704
+msgid "Chunk size"
+msgstr "Veličina segmenta"
+
+#: src/Admin/SettingsPage.php:706
+msgid "Approximate characters per chunk (300-6000)."
+msgstr "Približan broj znakova po segmentu (300–6000)."
+
+#: src/Admin/SettingsPage.php:708
+msgid "Chunk overlap"
+msgstr "Preklapanje segmenata"
+
+#: src/Admin/SettingsPage.php:710
+msgid "Characters shared between consecutive chunks. Capped at half of the chunk size."
+msgstr "Broj zajedničkih znakova uzastopnih segmenata. Najviše polovina veličine segmenta."
+
+#: src/Admin/SettingsPage.php:712
+msgid "Batch size"
+msgstr "Veličina grupe"
+
+#: src/Admin/SettingsPage.php:714
+msgid "Posts per indexing request. Lower it if requests time out."
+msgstr "Broj objava po zahtevu za indeksiranje. Smanjite ga ako zahtevi prekoračuju vremensko ograničenje."
+
+#: src/Admin/SettingsPage.php:722
+msgid "Data directory:"
+msgstr "Direktorijum sa podacima:"
+
+#: src/Admin/SettingsPage.php:725 assets/js/storage.js:27
+msgid "Show data directory"
+msgstr "Prikaži direktorijum sa podacima"
+
+#: src/Admin/SettingsPage.php:731
+msgid "The index is stored inside the uploads directory because no private location outside the web root is writable. For better protection, define WP_CORTEX_DATA_DIR in wp-config.php with a writable path outside the web root."
+msgstr "Indeks je u direktorijumu za otpremanje jer nema dostupne privatne lokacije sa dozvolom za upis izvan glavnog veb-direktorijuma. Za bolju zaštitu u fajlu wp-config.php definišite WP_CORTEX_DATA_DIR kao putanju izvan glavnog veb-direktorijuma sa dozvolom za upis."
+
+#: src/Admin/SettingsPage.php:736 assets/js/storage.js:110
+msgid "Checking public access…"
+msgstr "Provera javnog pristupa…"
+
+#: src/Admin/SettingsPage.php:739
+msgid "Block access to the data directory in your web server configuration, or move it outside the web root with WP_CORTEX_DATA_DIR."
+msgstr "U konfiguraciji veb-servera blokirajte pristup direktorijumu sa podacima ili ga pomoću WP_CORTEX_DATA_DIR premestite izvan glavnog veb-direktorijuma."
+
+#: src/Admin/SettingsPage.php:741
+msgid "On Nginx, refusing hidden paths (names starting with a dot) protects it:"
+msgstr "Na serveru Nginx možete ga zaštititi zabranom pristupa skrivenim putanjama (nazivi koji počinju tačkom):"
+
+#: src/Admin/SettingsPage.php:745
+msgid "Test again"
+msgstr "Proveri ponovo"
+
+#: src/Admin/SettingsPage.php:753
+msgid "Index data"
+msgstr "Podaci indeksa"
+
+#: src/Admin/SettingsPage.php:754
+msgid "Delete the index databases when the plugin is deleted"
+msgstr "Izbriši baze indeksa pri brisanju dodatka"
+
+#: src/Admin/SettingsPage.php:755
+msgid "When off, the data directory (shown under Settings > Storage > Location & access) is kept, and installing the plugin again on this site reuses the index without re-indexing or new embeddings. Settings, conversations and visitor images are always deleted."
+msgstr "Kada je opcija isključena, direktorijum sa podacima ostaje sačuvan (Podešavanja > Skladište > Lokacija i pristup). Posle ponovne instalacije na ovom sajtu koristi se postojeći indeks bez novog indeksiranja i vektorizacije. Podešavanja, razgovori i slike posetilaca uvek se brišu."
+
+#: src/Admin/SettingsPage.php:765 src/Admin/SettingsPage.php:829 src/Admin/SettingsPage.php:858 src/Admin/SettingsPage.php:893
+msgid "Enabled"
+msgstr "Uključeno"
+
+#: src/Admin/SettingsPage.php:766
+msgid "Generate vector embeddings for semantic search"
+msgstr "Generiši vektore za semantičku pretragu"
+
+#: src/Admin/SettingsPage.php:769 src/Admin/SettingsPage.php:1060 src/Admin/SettingsPage.php:1072
+msgid "Model"
+msgstr "Model"
+
+#: src/Admin/SettingsPage.php:784
+msgid "Dimensions"
+msgstr "Broj dimenzija"
+
+#: src/Admin/SettingsPage.php:801
+msgid "Higher dimensions are more precise but use more storage."
+msgstr "Više dimenzija povećava preciznost, ali zauzima više prostora."
+
+#: src/Admin/SettingsPage.php:803
+msgid "OpenAI API key"
+msgstr "OpenAI API ključ"
+
+#: src/Admin/SettingsPage.php:808
+msgid "Configured"
+msgstr "Podešeno"
+
+#: src/Admin/SettingsPage.php:812
+msgid "Not configured"
+msgstr "Nije podešeno"
+
+#: src/Admin/SettingsPage.php:816
+msgid "Add an OpenAI API key under Settings > Connectors"
+msgstr "Dodajte OpenAI API ključ u odeljku Podešavanja > Konektori"
+
+#: src/Admin/SettingsPage.php:830
+msgid "Show the Cortex chat assistant in the admin"
+msgstr "Prikaži Cortex asistenta za čet u administraciji"
+
+#: src/Admin/SettingsPage.php:832
+msgid "Also show it on the front end of the site to administrators"
+msgstr "Prikaži ga administratorima i na sajtu"
+
+#: src/Admin/SettingsPage.php:833
+msgid "The admin chat is only available to administrators and searches the admin index (including drafts, private content and SEO or custom fields). On the front end it knows which post you are viewing; admin screens and tabs can only be opened from the admin."
+msgstr "Administratorski čet je dostupan samo administratorima i pretražuje administratorski indeks (uključujući nacrte, privatni sadržaj, SEO i prilagođena polja). Na sajtu zna koju objavu gledate. Ekrani i kartice administracije mogu se otvoriti samo iz administracije."
+
+#: src/Admin/SettingsPage.php:837 src/Admin/SettingsPage.php:872 src/Admin/SettingsPage.php:953 src/Admin/SettingsPage.php:987
+msgid "Custom instructions"
+msgstr "Prilagođena uputstva"
+
+#: src/Admin/SettingsPage.php:842
+msgid "For example: Always answer in Serbian (Latin script). Address me informally."
+msgstr "Na primer: Uvek odgovaraj na srpskom jeziku latinicom. Obraćaj mi se sa „ti“."
+
+#. translators: %d: maximum number of characters.
+#: src/Admin/SettingsPage.php:848
+#, php-format
+msgid "Optional. Added to the system prompt of every chat message, for example a preferred language, tone or answer format. Takes precedence over the default instructions. Up to %d characters."
+msgstr "Opciono. Dodaje se sistemskom uputstvu uz svaku poruku, npr. željeni jezik, ton ili oblik odgovora. Ima prednost nad podrazumevanim uputstvima. Najviše %d znakova."
+
+#: src/Admin/SettingsPage.php:859
+msgid "Use chat skills"
+msgstr "Koristi veštine četa"
+
+#: src/Admin/SettingsPage.php:860
+msgid "Lets the admin chat use saved skills and propose new ones, and lists them under Saved skills. When off, the saved skills list is hidden and no skill is used or proposed; saved skills are kept."
+msgstr "Administratorski čet može da koristi sačuvane veštine i predlaže nove. Spisak je u odeljku Sačuvane veštine. Kada je opcija isključena, spisak je skriven, a veštine se ne koriste niti predlažu. Sačuvane veštine ostaju dostupne po ponovnom uključivanju."
+
+#: src/Admin/SettingsPage.php:862 src/Admin/SettingsPage.php:976 assets/js/visitor-chats.js:836
+msgid "Language"
+msgstr "Jezik"
+
+#: src/Admin/SettingsPage.php:870
+msgid "The language the assistant writes proposed skills in (name, description and instructions), whatever language you chat in. Empty means English."
+msgstr "Jezik na kojem asistent piše predloge veština (naziv, opis i uputstva), bez obzira na jezik razgovora. Prazno polje označava engleski."
+
+#: src/Admin/SettingsPage.php:877
+msgid "For example: Keep skills to at most five steps. Offer to save a skill only after tasks that took three or more steps."
+msgstr "Na primer: Ograniči veštine na pet koraka. Predloži čuvanje veštine samo posle zadataka koji su zahtevali najmanje tri koraka."
+
+#. translators: %d: maximum number of characters.
+#: src/Admin/SettingsPage.php:883
+#, php-format
+msgid "Optional. Added to the admin chat system prompt while skills are on, for example how skills should be written or when the assistant should offer one. Up to %d characters."
+msgstr "Opciono. Dodaje se sistemskom uputstvu administratorskog četa dok su veštine uključene, npr. kako pisati veštine ili kada ih predložiti. Najviše %d znakova."
+
+#: src/Admin/SettingsPage.php:894
+msgid "Show a chat assistant to visitors on the front end of the site"
+msgstr "Prikaži asistenta za čet posetiocima sajta"
+
+#: src/Admin/SettingsPage.php:895
+msgid "Visitors can ask questions about the site. Answers use only the public index (published, publicly viewable content and fields marked as public) and link to the pages they are based on. It uses the AI provider and model chosen under AI assistant and is billed to that account. Administrators see the admin chat instead while it is shown on the front end."
+msgstr "Posetioci mogu da postavljaju pitanja o sajtu. Odgovori koriste samo javni indeks (javno dostupne objave i polja označena kao javna) i sadrže veze ka stranicama na kojima se zasnivaju. Koriste se AI provajder i model iz odeljka AI asistent, a troškovi se obračunavaju na tom nalogu. Ako je administratorski čet uključen na sajtu, administratori vide taj čet."
+
+#: src/Admin/SettingsPage.php:897
+msgid "Message limit"
+msgstr "Ograničenje poruka"
+
+#: src/Admin/SettingsPage.php:899
+msgid "messages per visitor per hour"
+msgstr "poruka po posetiocu na sat"
+
+#: src/Admin/SettingsPage.php:900
+msgid "Protects your AI provider account from abuse. Visitors are counted by IP address."
+msgstr "Štiti vaš nalog kod AI provajdera od zloupotrebe. Posetioci se razlikuju po IP adresi."
+
+#: src/Admin/SettingsPage.php:902
+msgid "Images"
+msgstr "Slike"
+
+#: src/Admin/SettingsPage.php:903
+msgid "Let visitors attach images, for example a screenshot of a problem"
+msgstr "Dozvoli posetiocima da prilože slike, na primer snimak ekrana sa problemom"
+
+#: src/Admin/SettingsPage.php:904
+msgid "At most"
+msgstr "Najviše"
+
+#: src/Admin/SettingsPage.php:906
+msgid "images per visitor per hour"
+msgstr "slika po posetiocu na sat"
+
+#: src/Admin/SettingsPage.php:908
+msgid "Images are not available: the PHP GD extension with PNG and JPEG support is required."
+msgstr "Slike nisu dostupne. Potrebno je PHP proširenje GD sa podrškom za PNG i JPEG."
+
+#: src/Admin/SettingsPage.php:910
+msgid "Visitors can paste or drop images. To show a file picker, turn on the attachment button under Appearance. Images are scaled down to 1600 pixels, stripped of metadata and sent to the AI model, which must support image input (for example current OpenAI, Anthropic and Google models). While the conversation log is on, they are stored with the conversation in the protected data directory, shown under Cortex > Visitor chats, attached to forwarded emails and deleted with the conversation."
+msgstr "Posetioci mogu da nalepe ili prevuku slike. Za izbor fajla uključite dugme za priloge u odeljku Izgled. Slike se smanjuju na 1600 piksela, uklanjaju im se metapodaci i šalju se AI modelu koji mora da podržava slike (npr. aktuelni modeli OpenAI, Anthropic i Google). Dok se razgovori čuvaju, slike se čuvaju uz razgovor u zaštićenom direktorijumu, prikazuju u odeljku Cortex > Razgovori sa posetiocima, prilažu prosleđenim porukama e-pošte i brišu zajedno sa razgovorom."
+
+#: src/Admin/SettingsPage.php:948
+msgid "Conversation memory"
+msgstr "Memorija razgovora"
+
+#: src/Admin/SettingsPage.php:950
+msgid "previous messages sent with each new message"
+msgstr "prethodnih poruka koje se šalju uz svaku novu poruku"
+
+#: src/Admin/SettingsPage.php:951
+msgid "Counts messages from both the visitor and the assistant. Longer histories can cost more. Very long conversations may omit older messages."
+msgstr "Broje se poruke posetioca i asistenta. Duža istorija može povećati troškove. U veoma dugim razgovorima starije poruke mogu biti izostavljene."
+
+#: src/Admin/SettingsPage.php:958
+msgid "For example: Be friendly and concise. When visitors ask about prices, suggest the contact page."
+msgstr "Na primer: Budi ljubazan i sažet. Kada posetioci pitaju za cene, predloži stranicu za kontakt."
+
+#. translators: %d: maximum number of characters.
+#: src/Admin/SettingsPage.php:964
+#, php-format
+msgid "Optional. Added to the system prompt of every visitor message, for example tone, language or what to recommend. Separate from the admin chat instructions. Up to %d characters."
+msgstr "Opciono. Dodaje se sistemskom uputstvu uz svaku poruku posetioca, npr. ton, jezik ili šta preporučiti. Nezavisno je od uputstava administratorskog četa. Najviše %d znakova."
+
+#. translators: %s: site language, for example "English (United States), locale en_US".
+#: src/Admin/SettingsPage.php:981
+#, php-format
+msgid "Site language: %s"
+msgstr "Jezik sajta: %s"
+
+#: src/Admin/SettingsPage.php:982
+msgid "The visitor's language"
+msgstr "Jezik posetioca"
+
+#: src/Admin/SettingsPage.php:985
+msgid "The site language is set under Settings > General > Site Language, so the team gets every summary in the same language whatever language the visitor wrote in."
+msgstr "Jezik sajta se podešava u odeljku Podešavanja > Opšte > Jezik sajta. Tim tako dobija sve sažetke na istom jeziku bez obzira na jezik posetioca."
+
+#: src/Admin/SettingsPage.php:992
+msgid "For example: Start with a one-line lead rating (hot, warm or cold). Always mention the budget and deadline if the visitor gave them."
+msgstr "Na primer: Počni ocenom zainteresovanosti klijenta u jednom redu (visoka, srednja ili niska). Uvek navedi budžet i rok ako ih je posetilac pomenuo."
+
+#. translators: %d: maximum number of characters.
+#: src/Admin/SettingsPage.php:998
+#, php-format
+msgid "Optional. Added to the prompt of every summary, for example what to highlight, extra sections or the tone. Takes precedence over the default instructions. Up to %d characters."
+msgstr "Opciono. Dodaje se uputstvu za svaki sažetak, npr. šta istaći, dodatne odeljke ili ton. Ima prednost nad podrazumevanim uputstvima. Najviše %d znakova."
+
+#: src/Admin/SettingsPage.php:1017
+msgid "AI provider"
+msgstr "AI provajder"
+
+#. translators: %s: provider of the admin chat.
+#: src/Admin/SettingsPage.php:1026
+#, php-format
+msgid "Same as the admin chat (%s)"
+msgstr "Kao u administratorskom četu (%s)"
+
+#: src/Admin/SettingsPage.php:1027 src/Admin/SettingsPage.php:1033
+msgid "Automatic"
+msgstr "Automatski"
+
+#: src/Admin/SettingsPage.php:1039
+msgid "configured"
+msgstr "podešeno"
+
+#: src/Admin/SettingsPage.php:1039
+msgid "no API key"
+msgstr "nema API ključa"
+
+#: src/Admin/SettingsPage.php:1046
+msgid "Manage API keys under Settings > Connectors"
+msgstr "Upravljajte API ključevima u odeljku Podešavanja > Konektori"
+
+#: src/Admin/SettingsPage.php:1049
+msgid "Automatic uses any configured provider that supports text generation with tool calls."
+msgstr "Automatski izbor koristi bilo kog podešenog provajdera koji podržava generisanje teksta uz pozive alata."
+
+#: src/Admin/SettingsPage.php:1050
+msgid "The visitor chat can use a different provider than the admin chat, for example a cheaper or faster one. \"Same as the admin chat\" follows the provider, model and reasoning of the Admin chat tab. Automatic uses any configured provider that supports text generation with tool calls."
+msgstr "Čet za posetioce može da koristi drugog provajdera, npr. jeftinijeg ili bržeg. Opcija „Kao u administratorskom četu“ preuzima provajdera, model i nivo rasuđivanja sa kartice Administratorski čet. Automatski izbor koristi bilo kog podešenog provajdera koji podržava generisanje teksta uz pozive alata."
+
+#: src/Admin/SettingsPage.php:1051
+msgid "Summaries can use a different provider than the admin chat, for example a cheaper one or one that writes better in your language. \"Same as the admin chat\" follows the provider, model and reasoning of the Admin chat tab. Automatic uses any configured provider that supports text generation."
+msgstr "Za sažetke možete izabrati drugog provajdera, npr. jeftinijeg ili onog koji bolje piše na vašem jeziku. Opcija „Kao u administratorskom četu“ preuzima provajdera, model i nivo rasuđivanja sa kartice Administratorski čet. Automatski izbor koristi bilo kog podešenog provajdera koji podržava generisanje teksta."
+
+#: src/Admin/SettingsPage.php:1069
+msgid "Filter models…"
+msgstr "Filtriraj modele…"
+
+#: src/Admin/SettingsPage.php:1070
+msgid "Filter models"
+msgstr "Filtriraj modele"
+
+#: src/Admin/SettingsPage.php:1073 assets/js/settings.js:95
+msgid "Provider default"
+msgstr "Podrazumevani model provajdera"
+
+#. translators: %s: model ID.
+#: src/Admin/SettingsPage.php:1089 assets/js/settings.js:120
+#, php-format, js-format
+msgid "%s (saved)"
+msgstr "%s (sačuvano)"
+
+#: src/Admin/SettingsPage.php:1096
+msgid "Refresh models"
+msgstr "Osveži modele"
+
+#: src/Admin/SettingsPage.php:1102
+msgid "Optional. Models are loaded from the selected provider; those without tool calling cannot be used by the chat. Leave on \"Provider default\" to let the provider choose."
+msgstr "Opciono. Modeli se učitavaju od izabranog provajdera. Čet ne može koristiti modele bez podrške za pozive alata. Ostavite podrazumevani model da bi provajder odlučio."
+
+#: src/Admin/SettingsPage.php:1103
+msgid "Optional. Models are loaded from the selected provider. Leave on \"Provider default\" to let the provider choose."
+msgstr "Opciono. Modeli se učitavaju od izabranog provajdera. Ostavite podrazumevani model da bi provajder odlučio."
+
+#: src/Admin/SettingsPage.php:1104
+msgid "Reasoning sets how much the model thinks before answering (more is slower and costs more); it is shown once a model is chosen, and a level the model does not support makes the request fail."
+msgstr "Nivo rasuđivanja određuje koliko model razmišlja pre odgovora. Viši nivo je sporiji i skuplji. Opcija se pojavljuje posle izbora modela. Zahtev neće uspeti ako model ne podržava izabrani nivo."
+
+#: src/Admin/SettingsPage.php:1113
+msgid "Chat text"
+msgstr "Tekst četa"
+
+#: src/Admin/SettingsPage.php:1116
+msgid "Window title"
+msgstr "Naslov prozora"
+
+#: src/Admin/SettingsPage.php:1117
+msgid "Welcome message"
+msgstr "Poruka dobrodošlice"
+
+#: src/Admin/SettingsPage.php:1118
+msgid "Message box placeholder"
+msgstr "Pomoćni tekst u polju za poruku"
+
+#: src/Admin/SettingsPage.php:1119
+msgid "Send button label"
+msgstr "Natpis na dugmetu za slanje"
+
+#: src/Admin/SettingsPage.php:1138
+msgid "Leave a field empty to use the default text in the site language."
+msgstr "Ostavite polje prazno da biste koristili podrazumevani tekst na jeziku sajta."
+
+#: src/Admin/SettingsPage.php:1139
+msgid "Launcher & attachments"
+msgstr "Otvaranje četa i prilozi"
+
+#: src/Admin/SettingsPage.php:1140
+msgid "Launcher button"
+msgstr "Dugme za otvaranje četa"
+
+#: src/Admin/SettingsPage.php:1147
+msgid "Chat with us"
+msgstr "Pišite nam"
+
+#: src/Admin/SettingsPage.php:1148
+msgid "Launcher button label"
+msgstr "Natpis na dugmetu za otvaranje četa"
+
+#: src/Admin/SettingsPage.php:1150
+msgid "This button opens the chat. Leave the label empty for an icon only."
+msgstr "Ovo dugme otvara čet. Ostavite natpis prazan da bi se prikazala samo ikonica."
+
+#: src/Admin/SettingsPage.php:1152
+msgid "Attachment button"
+msgstr "Dugme za priloge"
+
+#: src/Admin/SettingsPage.php:1153
+msgid "Show a paperclip next to the message box"
+msgstr "Prikaži spajalicu pored polja za poruku"
+
+#: src/Admin/SettingsPage.php:1154
+msgid "Enable image uploads under Visitor chat > General to show this button."
+msgstr "Za prikaz dugmeta uključite otpremanje slika u odeljku Čet za posetioce > Opšte."
+
+#: src/Admin/SettingsPage.php:1156
+msgid "Colors & typography"
+msgstr "Boje i tipografija"
+
+#: src/Admin/SettingsPage.php:1157 src/Admin/SettingsPage.php:1162
+msgid "Accent color"
+msgstr "Boja za isticanje"
+
+#: src/Admin/SettingsPage.php:1164
+msgid "Used for the chat button, the header, visitor messages and links. Text on it turns white or dark automatically, whichever is easier to read."
+msgstr "Koristi se za dugme četa, zaglavlje, poruke posetilaca i veze. Radi bolje čitljivosti tekst automatski postaje beo ili taman."
+
+#: src/Admin/SettingsPage.php:1166
+msgid "Color scheme"
+msgstr "Šema boja"
+
+#: src/Admin/SettingsPage.php:1170
+msgid "Light"
+msgstr "Svetla"
+
+#: src/Admin/SettingsPage.php:1171
+msgid "Dark"
+msgstr "Tamna"
+
+#: src/Admin/SettingsPage.php:1172
+msgid "Match the visitor's device"
+msgstr "Prema uređaju posetioca"
+
+#: src/Admin/SettingsPage.php:1175
+msgid "Background and text colors of the chat window."
+msgstr "Boje pozadine i teksta u prozoru četa."
+
+#: src/Admin/SettingsPage.php:1177
+msgid "Font"
+msgstr "Font"
+
+#: src/Admin/SettingsPage.php:1181
+msgid "System font"
+msgstr "Sistemski font"
+
+#: src/Admin/SettingsPage.php:1182
+msgid "Theme font"
+msgstr "Font teme"
+
+#: src/Admin/SettingsPage.php:1186
+msgid "Choose the system font or match the font used by your theme."
+msgstr "Izaberite sistemski font ili font koji koristi vaša tema."
+
+#: src/Admin/SettingsPage.php:1188
+msgid "Size & position"
+msgstr "Veličina i položaj"
+
+#: src/Admin/SettingsPage.php:1189
+msgid "Chat window"
+msgstr "Prozor četa"
+
+#: src/Admin/SettingsPage.php:1190 src/Indexing/Extractors/MediaExtractor.php:56
+msgid "Width"
+msgstr "Širina"
+
+#: src/Admin/SettingsPage.php:1191 src/Indexing/Extractors/MediaExtractor.php:57
+msgid "Height"
+msgstr "Visina"
+
+#: src/Admin/SettingsPage.php:1192
+msgid "Width and height. The window never grows beyond the screen and fills the bottom of the screen on phones."
+msgstr "Širina i visina. Prozor ne prelazi granice ekrana, a na telefonima popunjava donji deo ekrana."
+
+#: src/Admin/SettingsPage.php:1194
+msgid "Rounded corners"
+msgstr "Zaobljeni uglovi"
+
+#: src/Admin/SettingsPage.php:1195
+msgid "Radius"
+msgstr "Poluprečnik"
+
+#: src/Admin/SettingsPage.php:1196
+msgid "Set the corner radius for the window and messages. Use 0 for square corners."
+msgstr "Podesite poluprečnik zaobljenja uglova prozora i poruka. Za oštre uglove unesite 0."
+
+#: src/Admin/SettingsPage.php:1198
+msgid "Position"
+msgstr "Položaj"
+
+#: src/Admin/SettingsPage.php:1202
+msgid "Bottom right"
+msgstr "Dole desno"
+
+#: src/Admin/SettingsPage.php:1203
+msgid "Bottom left"
+msgstr "Dole levo"
+
+#: src/Admin/SettingsPage.php:1206
+msgid "Distance from the edge"
+msgstr "Udaljenost od ivice"
+
+#: src/Admin/SettingsPage.php:1207
+msgid "Move the chat to the left when it covers another widget, for example a cookie notice or a \"back to top\" button."
+msgstr "Pomerite čet ulevo ako prekriva drugi vidžet, npr. obaveštenje o kolačićima ili dugme za povratak na vrh."
+
+#: src/Admin/SettingsPage.php:1210
+msgid "Live preview"
+msgstr "Pregled uživo"
+
+#: src/Admin/SettingsPage.php:1238
+msgid "What services do you offer?"
+msgstr "Koje usluge nudite?"
+
+#: src/Admin/SettingsPage.php:1239
+msgid "We offer design, development and support. You can find the details on our services page."
+msgstr "Nudimo dizajn, razvoj i podršku. Detalje možete pronaći na stranici sa uslugama."
+
+#: src/Admin/SettingsPage.php:1240 assets/js/public-chat.js:185
+msgid "Sources"
+msgstr "Izvori"
+
+#: src/Admin/SettingsPage.php:1240
+msgid "Services"
+msgstr "Usluge"
+
+#: src/Admin/SettingsPage.php:1257
+msgid "The preview fits the available space. Theme fonts and styles may look different on your site."
+msgstr "Pregled se prilagođava raspoloživom prostoru. Fontovi i stilovi teme mogu izgledati drugačije na sajtu."
+
+#: src/Admin/SettingsPage.php:1264
+msgid "Conversation log"
+msgstr "Evidencija razgovora"
+
+#: src/Admin/SettingsPage.php:1265
+msgid "Save visitor conversations"
+msgstr "Čuvaj razgovore sa posetiocima"
+
+#. translators: %s: name of the Visitor chats screen.
+#: src/Admin/SettingsPage.php:1269
+#, php-format
+msgid "Conversations and the contact details visitors leave are stored on the server and listed under %s. No cookie is stored. Mention it in your privacy policy. When off, conversations are not stored and contact details cannot be collected; issue reports are still saved."
+msgstr "Razgovori i podaci za kontakt koje posetioci ostave čuvaju se na serveru i prikazuju u odeljku %s. Kolačići se ne čuvaju. Navedite ovo u politici privatnosti. Ako isključite opciju, razgovori se ne čuvaju i prikupljanje podataka za kontakt nije moguće. Prijave problema se i dalje čuvaju."
+
+#: src/Admin/SettingsPage.php:1270
+msgid "Cortex > Visitor chats"
+msgstr "Cortex > Razgovori sa posetiocima"
+
+#: src/Admin/SettingsPage.php:1274 assets/js/visitor-chats.js:629
+msgid "IP address"
+msgid_plural "IP addresses"
+msgstr[0] "IP adresa"
+msgstr[1] "IP adrese"
+msgstr[2] "IP adresa"
+
+#: src/Admin/SettingsPage.php:1275
+msgid "Store the visitor's IP address with the conversation"
+msgstr "Sačuvaj IP adresu posetioca uz razgovor"
+
+#: src/Admin/SettingsPage.php:1276
+msgid "Behind a proxy or CDN, read the visitor IP from"
+msgstr "Ako koristite proksi ili CDN, očitaj IP adresu posetioca iz"
+
+#: src/Admin/SettingsPage.php:1278
+msgid "the connection (REMOTE_ADDR, no proxy)"
+msgstr "veze (REMOTE_ADDR, bez proksija)"
+
+#: src/Admin/SettingsPage.php:1287
+msgid "Detected on this request:"
+msgstr "Otkriveno u ovom zahtevu:"
+
+#: src/Admin/SettingsPage.php:1288
+msgid "Choose a header only if your site is behind a proxy or CDN that sets it (for example CF-Connecting-IP for Cloudflare); otherwise visitors could fake their IP. The chosen address is also used for the message limit. Addresses reported by other proxy headers are stored separately as unverified."
+msgstr "Izaberite zaglavlje samo ako ga postavlja proksi ili CDN koji koristite (npr. CF-Connecting-IP za Cloudflare). U suprotnom posetioci mogu da lažiraju IP adresu. Izabrana adresa se koristi i za ograničenje broja poruka. Adrese iz ostalih proksi zaglavlja čuvaju se zasebno kao neproverene."
+
+#: src/Admin/SettingsPage.php:1290
+msgid "Keep conversations"
+msgstr "Čuvaj razgovore"
+
+#: src/Admin/SettingsPage.php:1292 src/Admin/SettingsPage.php:1352
+msgid "days"
+msgstr "dana"
+
+#: src/Admin/SettingsPage.php:1293
+msgid "Conversations without visitor activity for this many days are deleted automatically (daily). 0 keeps them until you delete them."
+msgstr "Razgovori bez aktivnosti posetilaca tokom navedenog broja dana automatski se brišu jednom dnevno. Vrednost 0 čuva razgovore dok ih sami ne izbrišete."
+
+#: src/Admin/SettingsPage.php:1302
+msgid "Take visitors to a page when they ask or confirm"
+msgstr "Otvori stranicu kada posetilac to zatraži ili potvrdi"
+
+#: src/Admin/SettingsPage.php:1304
+msgid "Collect contact details from visitors who want to be contacted"
+msgstr "Prikupi podatke za kontakt posetilaca koji žele da im se javimo"
+
+#: src/Admin/SettingsPage.php:1305
+msgid "The assistant may offer to open a published page (for example the contact page) and opens it only after the visitor agrees. Contact details (name, email, phone, website URL(s), address, company and the request) are saved as soon as the visitor gives them, and the assistant repeats an email or phone number so the visitor can correct it; they require the conversation log."
+msgstr "Asistent može da ponudi otvaranje objavljene stranice (npr. stranice za kontakt) i otvara je tek uz saglasnost posetioca. Podaci za kontakt (ime, adresa e-pošte, telefon, veb-adrese, adresa, firma i upit) čuvaju se čim ih posetilac navede. Asistent ponavlja adresu e-pošte ili telefon radi provere. Za čuvanje je potrebna evidencija razgovora."
+
+#: src/Admin/SettingsPage.php:1308
+msgid "Let visitors report problems on the site"
+msgstr "Dozvoli posetiocima da prijave probleme na sajtu"
+
+#. translators: %s: name of the Issue reports screen.
+#: src/Admin/SettingsPage.php:1312
+#, php-format
+msgid "When a visitor points out a problem (for example a typo, a broken image or link, or outdated information), the assistant reports it with the page it is about. Reports are listed under %s, also when the conversation log is off."
+msgstr "Kada posetilac ukaže na problem (npr. grešku u kucanju, neispravnu sliku ili vezu ili zastarele informacije), asistent ga prijavljuje uz stranicu na koju se odnosi. Prijave su u odeljku %s čak i kada je evidencija razgovora isključena."
+
+#: src/Admin/SettingsPage.php:1313
+msgid "Cortex > Issue reports"
+msgstr "Cortex > Prijave problema"
+
+#: src/Admin/SettingsPage.php:1317
+msgid "Email new reports to"
+msgstr "Šalji nove prijave e-poštom na"
+
+#: src/Admin/SettingsPage.php:1322 src/Admin/VisitorChatsPage.php:140
+msgid "name@example.com, other@example.com"
+msgstr "ime@example.com, drugo@example.com"
+
+#. translators: %d: maximum number of addresses.
+#: src/Admin/SettingsPage.php:1327
+#, php-format
+msgid "Optional. Up to %d addresses, separated by commas, notified of each new report through the site's mail setup. Leave empty to only list reports in the admin."
+msgstr "Opciono. Najviše %d adresa odvojenih zarezima. Obaveštenja o svakoj novoj prijavi šalju se preko sistema e-pošte sajta. Ostavite prazno za prikaz prijava samo u administraciji."
+
+#: src/Admin/SettingsPage.php:1338
+msgid "Track visitors who leave contact details as leads"
+msgstr "Prati posetioce koji ostave podatke za kontakt kao potencijalne klijente"
+
+#: src/Admin/SettingsPage.php:1339
+msgid "Adds the Cortex > Leads screen (key figures, leads over time, lead quality and the leads list with status tracking, AI rating and CSV export) and the Lead card to visitor conversations. When off, the Leads screen, the lead status, AI rating and attribution are gone and nothing is recorded about how visitors found the site; contact details are still stored with the conversation. Requires the conversation log."
+msgstr "Dodaje ekran Cortex > Potencijalni klijenti (ključni pokazatelji, kretanje broja klijenata, kvalitet i spisak klijenata sa praćenjem statusa, AI ocenom i izvozom u CSV) i karticu potencijalnog klijenta u razgovore. Isključivanjem se uklanjaju ekran, status, AI ocena i pripisivanje izvora. Podaci o tome kako su posetioci pronašli sajt se ne beleže, ali se podaci za kontakt i dalje čuvaju uz razgovor. Potrebna je evidencija razgovora."
+
+#: src/Admin/SettingsPage.php:1347
+msgid "Record how visitors who chat arrived on the site"
+msgstr "Beleži kako su posetioci koji koriste čet došli na sajt"
+
+#: src/Admin/SettingsPage.php:1348
+msgid "Stored with the conversation when the visitor writes in the chat: campaign parameters (utm_source, utm_medium, utm_campaign, utm_term, utm_content, utm_id), ad click IDs (gclid, gbraid, wbraid, msclkid, fbclid, li_fat_id, ttclid, twclid), the referring site, the landing page, the first and the latest visit, the pages viewed in the visit, the device type, browser language and, when the host or CDN reports it, the country. Query strings of URLs are never stored. Adds channels, sources, campaigns and landing pages to Cortex > Leads. Off by default: turn it on only if the site's privacy policy covers it. Requires leads and the conversation log."
+msgstr "Kada posetilac piše u četu, uz razgovor se čuvaju parametri kampanje (utm_source, utm_medium, utm_campaign, utm_term, utm_content, utm_id), identifikatori klikova na oglase (gclid, gbraid, wbraid, msclkid, fbclid, li_fat_id, ttclid, twclid), sajt sa kog dolazi, odredišna stranica, prva i poslednja poseta, pregledane stranice tokom posete, vrsta uređaja, jezik pregledača i država ako je prijavi server ili CDN. Nikada se ne čuva ceo deo URL-a sa parametrima upita. Dodaje kanale, izvore, kampanje i odredišne stranice u Cortex > Potencijalni klijenti. Podrazumevano je isključeno. Uključite samo ako je ovo obuhvaćeno politikom privatnosti sajta. Potrebno je praćenje potencijalnih klijenata i evidencija razgovora."
+
+#: src/Admin/SettingsPage.php:1350
+msgid "Remember the first visit"
+msgstr "Zapamti prvu posetu"
+
+#: src/Admin/SettingsPage.php:1353
+msgid "The first visit (first touch) is kept in the browser's local storage for this many days, so a visitor who comes back later is still credited to the campaign that brought them. 0 keeps it for the browser session only (no local storage)."
+msgstr "Prva poseta (prvi kontakt) čuva se u lokalnom skladištu pregledača ovoliko dana da bi se povratak posetioca pripisao prvobitnoj kampanji. Vrednost 0 čuva podatke samo tokom sesije pregledača, bez lokalnog skladišta."
+
+#: src/Admin/SettingsPage.php:1355
+msgid "Consent"
+msgstr "Saglasnost"
+
+#: src/Admin/SettingsPage.php:1359
+msgid "Respect the consent manager; record when there is none"
+msgstr "Poštuj sistem za saglasnost, a ako ga nema, beleži podatke"
+
+#: src/Admin/SettingsPage.php:1360
+msgid "Record only with marketing consent from a consent manager"
+msgstr "Beleži samo uz saglasnost za marketing dobijenu preko sistema za saglasnost"
+
+#: src/Admin/SettingsPage.php:1361
+msgid "Always record (ignore consent)"
+msgstr "Uvek beleži (zanemari saglasnost)"
+
+#. translators: %s: consent manager name, for example Osano.
+#: src/Admin/SettingsPage.php:1369
+#, php-format
+msgid "Consent manager found by the chat on the site in the latest conversation: %s."
+msgstr "Sistem za saglasnost koji je čet otkrio na sajtu tokom poslednjeg razgovora: %s."
+
+#: src/Admin/SettingsPage.php:1371
+msgid "No conversation with attribution yet, so the consent manager on the site is not known."
+msgstr "Još nema razgovora sa podacima o izvoru, pa sistem za saglasnost na sajtu nije poznat."
+
+#: src/Admin/SettingsPage.php:1374
+msgid "Osano, OneTrust, Cookiebot and banners that report through the WP Consent API plugin (for example Complianz or CookieYes) are recognized in the visitor's browser. With one of them, nothing is recorded, stored in the browser or sent until the visitor accepts marketing, recording starts when they accept on the page and everything stored in the browser is removed when they withdraw it. The chat works either way; conversations without consent appear under Unknown in Cortex > Leads. If the consent manager blocks scripts by category, classify the Cortex chat script as essential or functional, or the chat is blocked too."
+msgstr "U pregledaču posetioca prepoznaju se Osano, OneTrust, Cookiebot i baneri koji koriste dodatak WP Consent API (npr. Complianz ili CookieYes). Kada su prisutni, ništa se ne beleži, ne čuva u pregledaču i ne šalje dok posetilac ne pristane na marketing. Beleženje počinje čim pristane na stranici. Kada povuče saglasnost, svi ovi podaci se brišu iz pregledača. Čet radi u oba slučaja. Razgovori bez saglasnosti prikazuju se pod „Nepoznato“ u odeljku Cortex > Potencijalni klijenti. Ako sistem blokira skripte po kategoriji, označite skriptu za Cortex čet kao neophodnu ili funkcionalnu da ne bi blokirao i čet."
+
+#: src/Admin/SettingsPage.php:1376
+msgid "OneTrust marketing category"
+msgstr "OneTrust kategorija za marketing"
+
+#. translators: %s: default OneTrust category ID.
+#: src/Admin/SettingsPage.php:1385
+#, php-format
+msgid "Only with OneTrust: the ID of the cookie category that stands for marketing consent. %s (\"Targeting cookies\") by default; check the categories of the site's OneTrust script if they were changed."
+msgstr "Samo za OneTrust: ID kategorije kolačića za saglasnost za marketing. Podrazumevano je %s („Targeting cookies“). Proverite kategorije u OneTrust skripti sajta ako su menjane."
+
+#: src/Admin/SettingsPage.php:1390
+msgid "Extra parameters"
+msgstr "Dodatni parametri"
+
+#: src/Admin/SettingsPage.php:1395
+msgid "ref, aff_id, promo"
+msgstr "ref, aff_id, promo"
+
+#. translators: %d: maximum number of parameters.
+#: src/Admin/SettingsPage.php:1400
+#, php-format
+msgid "Optional. Up to %d more URL parameters to record, separated by commas, for example partner or affiliate codes."
+msgstr "Opciono. Najviše %d dodatnih URL parametara za beleženje, odvojenih zarezima, npr. partnerski ili promotivni kodovi."
+
+#: src/Admin/SettingsPage.php:1411
+msgid "Leads are off, so no lead is sent. Turn them on under Leads."
+msgstr "Praćenje potencijalnih klijenata je isključeno, pa se podaci ne šalju. Uključite ga u odeljku Potencijalni klijenti."
+
+#: src/Admin/SettingsPage.php:1415
+msgid "WP-Cron is disabled on this site (DISABLE_WP_CRON), so leads are sent when the server's cron job runs."
+msgstr "WP-Cron je isključen na ovom sajtu (DISABLE_WP_CRON), pa se podaci o klijentima šalju kada se pokrene cron zadatak na serveru."
+
+#: src/Admin/SettingsPage.php:1428
+msgid "Developers can add their own integration with a PHP file in the theme's wp-cortex/integrations/ folder or the wp_cortex_lead_integrations filter (see docs/integrations.md in the plugin)."
+msgstr "Programeri mogu dodati integraciju preko PHP fajla u direktorijumu teme wp-cortex/integrations/ ili filtera wp_cortex_lead_integrations (pogledajte docs/integrations.md u dodatku)."
+
+#: src/Admin/SettingsPage.php:1454
+msgid "Incomplete"
+msgstr "Nepotpuno"
+
+#: src/Admin/SettingsPage.php:1456
+msgid "Failing"
+msgstr "Greška pri slanju"
+
+#: src/Admin/SettingsPage.php:1458 src/Admin/SkillsPage.php:72 assets/js/skills.js:98 assets/js/visitor-chats.js:160
+msgid "Active"
+msgstr "Aktivno"
+
+#. translators: %s: integration name.
+#: src/Admin/SettingsPage.php:1478
+#, php-format
+msgid "Send leads to %s"
+msgstr "Šalji podatke o potencijalnim klijentima u %s"
+
+#: src/Admin/SettingsPage.php:1482 src/Admin/VisitorChatsPage.php:154 src/Frontend/ChatAppearance.php:40 assets/js/chat.js:1996 assets/js/public-chat.js:869 assets/js/visitor-chats.js:926
+msgid "Send"
+msgstr "Pošalji"
+
+#: src/Admin/SettingsPage.php:1485
+msgid "New leads"
+msgstr "Novi potencijalni klijenti"
+
+#: src/Admin/SettingsPage.php:1486
+msgid "Changes to leads (contact details, status, AI rating)"
+msgstr "Izmene podataka o klijentima (kontakt, status, AI ocena)"
+
+#: src/Admin/SettingsPage.php:1501
+msgid "A change sends the whole lead again with the same ID, so the receiver can update its record instead of creating a new one."
+msgstr "Posle izmene ponovo se šalju svi podaci sa istim ID-jem da bi primalac ažurirao postojeći zapis umesto da napravi novi."
+
+#: src/Admin/SettingsPage.php:1502
+msgid "This integration cannot update a lead it has sent, so later changes are not sent."
+msgstr "Ova integracija ne može da ažurira već poslate podatke o klijentu, pa se naknadne izmene ne šalju."
+
+#: src/Admin/SettingsPage.php:1511 src/Admin/SettingsPage.php:1571
+msgid "Test"
+msgstr "Provera"
+
+#: src/Admin/SettingsPage.php:1512
+msgid "Send test lead"
+msgstr "Pošalji probnog klijenta"
+
+#: src/Admin/SettingsPage.php:1513
+msgid "Sends a made-up lead (marked \"test\": true) with the values above, saved or not."
+msgstr "Šalje izmišljene podatke o klijentu (sa oznakom \"test\": true) koristeći gornje vrednosti, čak i ako nisu sačuvane."
+
+#: src/Admin/SettingsPage.php:1547
+msgid "Saved; leave empty to keep it"
+msgstr "Sačuvano. Ostavite prazno da zadržite vrednost."
+
+#: src/Admin/SettingsPage.php:1561
+msgid "Latest deliveries"
+msgstr "Poslednje isporuke"
+
+#: src/Admin/SettingsPage.php:1564
+msgid "Nothing sent yet."
+msgstr "Još ništa nije poslato."
+
+#. translators: %s: lead name.
+#: src/Admin/SettingsPage.php:1569 src/Integrations/LeadSummary.php:62
+msgid "New lead"
+msgstr "Novi potencijalni klijent"
+
+#: src/Admin/SettingsPage.php:1570
+msgid "Lead changed"
+msgstr "Podaci o klijentu su izmenjeni"
+
+#: src/Admin/SettingsPage.php:1575
+msgid "Time (UTC)"
+msgstr "Vreme (UTC)"
+
+#: src/Admin/SettingsPage.php:1575
+msgid "Integration"
+msgstr "Integracija"
+
+#: src/Admin/SettingsPage.php:1575 src/Admin/VisitorChatsPage.php:129 assets/js/leads.js:625
+msgid "Lead"
+msgstr "Potencijalni klijent"
+
+#: src/Admin/SettingsPage.php:1575
+msgid "Event"
+msgstr "Događaj"
+
+#: src/Admin/SettingsPage.php:1575
+msgid "Result"
+msgstr "Rezultat"
+
+#: src/Admin/SettingsPage.php:1586
+msgid "Sent"
+msgstr "Poslato"
+
+#: src/Admin/SettingsPage.php:1591
+msgid "(will retry)"
+msgstr "(pokušaće ponovo)"
+
+#. translators: %d: attempt number.
+#: src/Admin/SettingsPage.php:1597
+#, php-format
+msgid "attempt %d"
+msgstr "pokušaj %d"
+
+#: src/Admin/SettingsPage.php:1634
+msgid "Search indexed posts and pages by keyword, meaning or field value."
+msgstr "Pretražuje indeksirane objave i stranice po ključnim rečima, značenju ili vrednosti polja."
+
+#: src/Admin/SettingsPage.php:1635
+msgid "Find posts with matching titles, field values or content."
+msgstr "Pronalazi objave sa istim naslovima, vrednostima polja ili sadržajem."
+
+#: src/Admin/SettingsPage.php:1636
+msgid "Read the indexed details of one post by ID."
+msgstr "Čita indeksirane podatke o jednoj objavi na osnovu njenog ID-ja."
+
+#: src/Admin/SettingsPage.php:1637
+msgid "List searchable fields and the number of documents containing each one."
+msgstr "Prikazuje polja za pretragu i broj dokumenata koji sadrže svako polje."
+
+#: src/Admin/SettingsPage.php:1638
+msgid "Open an indexed post in the editor or on the site."
+msgstr "Otvara indeksiranu objavu u uređivaču ili na sajtu."
+
+#: src/Admin/SettingsPage.php:1639
+msgid "Go to a WordPress administration screen or a Cortex settings section."
+msgstr "Otvara ekran WordPress administracije ili odeljak Cortex podešavanja."
+
+#: src/Admin/SettingsPage.php:1640
+msgid "Switch to a tab or section on the current screen."
+msgstr "Prelazi na drugu karticu ili odeljak na trenutnom ekranu."
+
+#: src/Admin/SettingsPage.php:1641
+msgid "Reload the current page if there are no unsaved changes."
+msgstr "Ponovo učitava trenutnu stranicu ako nema nesačuvanih izmena."
+
+#: src/Admin/SettingsPage.php:1642
+msgid "Start a new draft and open it in the editor."
+msgstr "Pravi novi nacrt i otvara ga u uređivaču."
+
+#: src/Admin/SettingsPage.php:1643
+msgid "Change the title, author, featured image or other post settings in the editor."
+msgstr "Menja naslov, autora, izdvojenu sliku i druga podešavanja objave u uređivaču."
+
+#: src/Admin/SettingsPage.php:1644
+msgid "Create and assign new categories, tags or other terms."
+msgstr "Pravi i dodeljuje nove kategorije, oznake ili druge termine."
+
+#: src/Admin/SettingsPage.php:1645
+msgid "Change the SEO title, meta description or focus keyphrase."
+msgstr "Menja SEO naslov, meta opis ili ključnu frazu."
+
+#: src/Admin/SettingsPage.php:1646
+msgid "Change supported Advanced Custom Fields values on the open post."
+msgstr "Menja vrednosti podržanih ACF polja u otvorenoj objavi."
+
+#: src/Admin/SettingsPage.php:1647
+msgid "Read the current blocks, including unsaved edits."
+msgstr "Čita trenutne blokove, uključujući nesačuvane izmene."
+
+#: src/Admin/SettingsPage.php:1648
+msgid "Show available blocks and patterns for the open post."
+msgstr "Prikazuje dostupne blokove i obrasce za otvorenu objavu."
+
+#: src/Admin/SettingsPage.php:1649
+msgid "Insert, edit, move or remove blocks in the open post."
+msgstr "Umeće, menja, premešta ili uklanja blokove u otvorenoj objavi."
+
+#: src/Admin/SettingsPage.php:1650
+msgid "Save changes to the open post through the WordPress editor."
+msgstr "Čuva izmene otvorene objave preko WordPress uređivača."
+
+#: src/Admin/SettingsPage.php:1651
+msgid "Publish the open post now or schedule it for later."
+msgstr "Objavljuje otvorenu objavu odmah ili zakazuje objavljivanje za kasnije."
+
+#: src/Admin/SettingsPage.php:1652
+msgid "Save the open post as a draft or submit it for review."
+msgstr "Čuva otvorenu objavu kao nacrt ili je šalje na pregled."
+
+#: src/Admin/SettingsPage.php:1653
+msgid "Prepare a preview link for the current editor content."
+msgstr "Priprema vezu za pregled trenutnog sadržaja uređivača."
+
+#: src/Admin/SettingsPage.php:1654
+msgid "Clear cached data for one post or the entire site."
+msgstr "Briše keširane podatke jedne objave ili celog sajta."
+
+#: src/Admin/SettingsPage.php:1655
+msgid "Suggest a procedure to save for future conversations."
+msgstr "Predlaže postupak koji možete da sačuvate za buduće razgovore."
+
+#: src/Admin/SettingsPage.php:1656
+msgid "Load instructions from a saved skill for the current task."
+msgstr "Učitava uputstva iz sačuvane veštine za trenutni zadatak."
+
+#: src/Admin/SettingsPage.php:1657
+msgid "Search published content in the public index."
+msgstr "Pretražuje objavljeni sadržaj javnog indeksa."
+
+#: src/Admin/SettingsPage.php:1658
+msgid "Read a published page from the public index."
+msgstr "Čita objavljenu stranicu iz javnog indeksa."
+
+#: src/Admin/SettingsPage.php:1659
+msgid "Open a public page or author archive for the visitor."
+msgstr "Otvara javnu stranicu ili arhivu autora za posetioca."
+
+#: src/Admin/SettingsPage.php:1660
+msgid "Save contact details supplied by the visitor with the conversation."
+msgstr "Čuva podatke za kontakt koje je posetilac dao uz razgovor."
+
+#: src/Admin/SettingsPage.php:1661
+msgid "Record or update a problem reported by the visitor."
+msgstr "Beleži ili ažurira problem koji je prijavio posetilac."
+
+#: src/Admin/SettingsPage.php:1676
+msgid "Theme"
+msgstr "Tema"
+
+#: src/Admin/SettingsPage.php:1677
+msgid "Plugin"
+msgstr "Dodatak"
+
+#: src/Admin/SettingsPage.php:1682
+msgid "Tool"
+msgstr "Alat"
+
+#: src/Admin/SettingsPage.php:1683 src/Admin/SkillsPage.php:85 assets/js/leads.js:627
+msgid "Source"
+msgstr "Izvor"
+
+#: src/Admin/SettingsPage.php:1684
+msgid "Kind"
+msgstr "Vrsta"
+
+#: src/Admin/SettingsPage.php:1685 src/Admin/SettingsPage.php:1780
+msgid "Limit per message"
+msgstr "Ograničenje po poruci"
+
+#: src/Admin/SettingsPage.php:1693 src/Admin/SettingsPage.php:1777
+msgid "Ability"
+msgstr "Funkcija"
+
+#: src/Admin/SettingsPage.php:1693
+msgid "A WordPress ability: also available outside the chat, for example to MCP clients."
+msgstr "WordPress funkcija dostupna i izvan četa, npr. MCP klijentima."
+
+#: src/Admin/SettingsPage.php:1694
+msgid "Chat tool"
+msgstr "Alat četa"
+
+#: src/Admin/SettingsPage.php:1694
+msgid "Only works inside the chat panel."
+msgstr "Radi samo u panelu četa."
+
+#. translators: %s: Theme or Plugin.
+#: src/Admin/SettingsPage.php:1716
+#, php-format
+msgid "changed by: %s"
+msgstr "izmenu izvršio: %s"
+
+#. translators: %s: theme folder.
+#: src/Admin/SettingsPage.php:1732
+#, php-format
+msgid "A theme adds or changes tools with PHP files in %s; plugins use a filter. See docs/chat-tools.md in the plugin."
+msgstr "Tema dodaje ili menja alate preko PHP fajlova u %s, a dodaci koriste filter. Pogledajte docs/chat-tools.md u dodatku."
+
+#. translators: %s: tool function name.
+#: src/Admin/SettingsPage.php:1751
+#, php-format
+msgid "Limit per message for %s"
+msgstr "Ograničenje po poruci za %s"
+
+#: src/Admin/SettingsPage.php:1763
+msgid "The WordPress Abilities API is not available on this site."
+msgstr "WordPress Abilities API nije dostupan na ovom sajtu."
+
+#: src/Admin/SettingsPage.php:1768
+msgid "No other plugin has registered abilities yet. The abilities of Cortex itself are listed under Admin chat > Tools & limits."
+msgstr "Drugi dodaci još nisu registrovali funkcije. Cortex funkcije su navedene u odeljku Administratorski čet > Alati i ograničenja."
+
+#: src/Admin/SettingsPage.php:1778
+msgid "Category"
+msgstr "Kategorija"
+
+#: src/Admin/SettingsPage.php:1779
+msgid "Effect"
+msgstr "Dejstvo"
+
+#: src/Admin/SettingsPage.php:1787
+msgid "Read-only"
+msgstr "Samo za čitanje"
+
+#: src/Admin/SettingsPage.php:1789 assets/js/chat.js:1430
+msgid "Destructive"
+msgstr "Destruktivno"
+
+#: src/Admin/SettingsPage.php:1791
+msgid "Changes the site"
+msgstr "Menja sajt"
+
+#: src/Admin/SettingsPage.php:1810
+msgid "The name is too long to be offered to AI models."
+msgstr "Naziv je predugačak da bi se ponudio AI modelima."
+
+#: src/Admin/SettingsPage.php:1842
+msgid "Reasoning"
+msgstr "Rasuđivanje"
+
+#: src/Admin/SettingsPage.php:1849
+msgid "Model default"
+msgstr "Podrazumevano za model"
+
+#: src/Admin/SkillsPage.php:40 src/Admin/SkillsPage.php:46 assets/js/skills.js:135
+msgid "Add skill"
+msgstr "Dodaj veštinu"
+
+#: src/Admin/SkillsPage.php:49 src/Integrations/LeadSummary.php:90 assets/js/chat.js:503
+msgid "Name"
+msgstr "Naziv"
+
+#: src/Admin/SkillsPage.php:52
+msgid "Lowercase words joined by hyphens, for example open-chat-settings."
+msgstr "Reči malim slovima spojene crticama, npr. otvori-podesavanja-ceta."
+
+#: src/Admin/SkillsPage.php:56 assets/js/chat.js:506
+msgid "When to use"
+msgstr "Kada se koristi"
+
+#: src/Admin/SkillsPage.php:59
+msgid "One sentence the assistant uses to decide whether the skill matches a request."
+msgstr "Jedna rečenica na osnovu koje asistent procenjuje da li veština odgovara zahtevu."
+
+#: src/Admin/SkillsPage.php:63 assets/js/chat.js:509 assets/js/skills.js:74
+msgid "Instructions"
+msgstr "Uputstva"
+
+#: src/Admin/SkillsPage.php:66
+msgid "Numbered steps naming the tools and their arguments, for example: 1. Call open_admin_page with page \"admin.php?page=wp-cortex\" and tab \"Admin chat\"."
+msgstr "Numerisani koraci sa nazivima alata i argumentima, npr. 1. Pozovi open_admin_page sa stranicom \"admin.php?page=wp-cortex\" i karticom „Administratorski čet“."
+
+#: src/Admin/SkillsPage.php:76 assets/js/chat.js:515
+msgid "Save skill"
+msgstr "Sačuvaj veštinu"
+
+#: src/Admin/SkillsPage.php:84
+msgid "Skill"
+msgstr "Veština"
+
+#: src/Admin/SkillsPage.php:86
+msgid "Uses"
+msgstr "Broj korišćenja"
+
+#: src/Admin/SkillsPage.php:87
+msgid "Last used"
+msgstr "Poslednje korišćenje"
+
+#: src/Admin/VisitorChatsPage.php:39
+msgid "Conversations visitors had with the visitor chat on the front end, with the contact details they chose to leave. Open a conversation to read it, add a note for your team or delete it."
+msgstr "Razgovori posetilaca sa asistentom na sajtu i podaci za kontakt koje su odlučili da ostave. Otvorite razgovor da biste ga pročitali, dodali belešku za tim ili ga izbrisali."
+
+#. translators: %s: link to the Settings screen.
+#: src/Admin/VisitorChatsPage.php:47
+#, php-format
+msgid "New conversations are not being saved: the visitor chat or its conversation log is turned off in %s."
+msgstr "Novi razgovori se ne čuvaju jer je čet za posetioce ili evidencija razgovora isključena u odeljku %s."
+
+#: src/Admin/VisitorChatsPage.php:60 src/Admin/VisitorChatsPage.php:62
+msgid "Search conversations"
+msgstr "Pretraži razgovore"
+
+#: src/Admin/VisitorChatsPage.php:70 assets/js/visitor-chats.js:1025
+msgid "Mark as read"
+msgstr "Označi kao pročitano"
+
+#: src/Admin/VisitorChatsPage.php:71 assets/js/visitor-chats.js:1025
+msgid "Mark as unread"
+msgstr "Označi kao nepročitano"
+
+#: src/Admin/VisitorChatsPage.php:87
+msgid "Activity"
+msgstr "Aktivnost"
+
+#: src/Admin/VisitorChatsPage.php:88 src/Admin/VisitorChatsPage.php:118 src/Chat/VisitorChatMailer.php:146 assets/js/chat.js:1972
+msgid "Conversation"
+msgstr "Razgovor"
+
+#: src/Admin/VisitorChatsPage.php:89
+msgid "Contact"
+msgstr "Kontakt"
+
+#: src/Admin/VisitorChatsPage.php:90
+msgid "Messages"
+msgstr "Poruke"
+
+#: src/Admin/VisitorChatsPage.php:91
+msgid "Last activity"
+msgstr "Poslednja aktivnost"
+
+#: src/Admin/VisitorChatsPage.php:102
+msgid "Back to visitor chats"
+msgstr "Nazad na razgovore sa posetiocima"
+
+#: src/Admin/VisitorChatsPage.php:110 src/Chat/VisitorChatMailer.php:130
+msgid "Summary"
+msgstr "Sažetak"
+
+#: src/Admin/VisitorChatsPage.php:124 src/Chat/VisitorChatMailer.php:140
+msgid "Contact details"
+msgstr "Podaci za kontakt"
+
+#: src/Admin/VisitorChatsPage.php:133
+msgid "How the visitor found the site"
+msgstr "Kako je posetilac pronašao sajt"
+
+#: src/Admin/VisitorChatsPage.php:138
+msgid "Forward by email"
+msgstr "Prosledi e-poštom"
+
+#. translators: %d: maximum number of recipients.
+#: src/Admin/VisitorChatsPage.php:145
+#, php-format
+msgid "Up to %d addresses. Sent with the contact details, note, full conversation and, if available, the summary through the site's mail setup (for example an SMTP plugin); replies go to the visitor's email when known."
+msgstr "Najviše %d adresa. Preko sistema e-pošte sajta (npr. SMTP dodatka) šalju se podaci za kontakt, beleška, ceo razgovor i sažetak ako postoji. Odgovori idu na adresu e-pošte posetioca ako je poznata."
+
+#: src/Admin/VisitorChatsPage.php:150 assets/js/chat.js:1995 assets/js/public-chat.js:868
+msgid "Message"
+msgstr "Poruka"
+
+#: src/Admin/VisitorChatsPage.php:151
+msgid "Optional message, for example: Please call this client back."
+msgstr "Neobavezna poruka, npr. Pozovite ovog klijenta."
+
+#: src/Admin/VisitorChatsPage.php:152
+msgid "Include an up-to-date summary"
+msgstr "Uključi ažuriran sažetak"
+
+#: src/Admin/VisitorChatsPage.php:152
+msgid "(a new summary is generated if needed)"
+msgstr "(po potrebi se generiše novi sažetak)"
+
+#: src/Admin/VisitorChatsPage.php:158 src/Chat/VisitorChatMailer.php:143 assets/js/issue-reports.js:252
+msgid "Note"
+msgstr "Beleška"
+
+#: src/Admin/VisitorChatsPage.php:159
+msgid "For example: forwarded to the sales team."
+msgstr "Na primer: Prosleđeno prodajnom timu."
+
+#: src/Admin/VisitorChatsPage.php:160 assets/js/issue-reports.js:260
+msgid "Save note"
+msgstr "Sačuvaj belešku"
+
+#: src/Admin/VisitorChatsPage.php:163
+msgid "Actions"
+msgstr "Radnje"
+
+#: src/Admin/VisitorChatsPage.php:166 assets/js/chat.js:1985
+msgid "Delete conversation"
+msgstr "Izbriši razgovor"
+
+#: src/Chat/ChatAgent.php:144 src/Chat/PublicChatAgent.php:78 src/Rest/PublicChatController.php:157
+msgid "The message is empty."
+msgstr "Poruka je prazna."
+
+#: src/Chat/ChatAgent.php:151 src/Chat/ChatAgent.php:200 src/Rest/ChatController.php:213 src/Rest/ChatController.php:272 src/Rest/VisitorChatController.php:407
+msgid "Conversation not found."
+msgstr "Razgovor nije pronađen."
+
+#: src/Chat/ChatAgent.php:157
+msgid "Could not create the conversation."
+msgstr "Nije moguće napraviti razgovor."
+
+#: src/Chat/ChatAgent.php:213
+msgid "Action not found."
+msgstr "Radnja nije pronađena."
+
+#: src/Chat/ChatAgent.php:219
+msgid "This action was already run or cancelled."
+msgstr "Ova radnja je već izvršena ili otkazana."
+
+#: src/Chat/ChatAgent.php:235
+msgid "The action expired. Ask the assistant again."
+msgstr "Radnja je istekla. Ponovo pitajte asistenta."
+
+#: src/Chat/ChatAgent.php:235
+msgid "This tool is no longer allowed for the chat."
+msgstr "Ovaj alat više nije dozvoljen u četu."
+
+#: src/Chat/ChatAgent.php:235
+msgid "This ability is no longer allowed for the chat."
+msgstr "Ova funkcija više nije dozvoljena u četu."
+
+#: src/Chat/ChatAgent.php:249
+msgid "The action could not finish. Check the site before trying again."
+msgstr "Radnja nije dovršena. Proverite sajt pre novog pokušaja."
+
+#: src/Chat/ChatAgent.php:295
+msgid "Could not save the conversation. Reload it and check the action status before trying again."
+msgstr "Čuvanje razgovora nije uspelo. Učitajte ga ponovo i proverite status radnje pre novog pokušaja."
+
+#: src/Chat/ChatAgent.php:397 src/Chat/PublicChatAgent.php:122
+msgid "I could not produce an answer. Please try rephrasing your question."
+msgstr "Nisam uspeo da odgovorim. Pokušajte da preformulišete pitanje."
+
+#. translators: 1: site name, 2: report ID, 3: issue category.
+#: src/Chat/IssueReportMailer.php:39
+#, php-format
+msgid "[%1$s] Issue report #%2$d: %3$s"
+msgstr "[%1$s] Prijava problema br. %2$d: %3$s"
+
+#: src/Chat/IssueReportMailer.php:55
+msgid "A visitor reported an issue through the visitor chat."
+msgstr "Posetilac je prijavio problem preko četa."
+
+#: src/Chat/IssueReportMailer.php:57
+msgid "Issue:"
+msgstr "Problem:"
+
+#: src/Chat/IssueReportMailer.php:58
+msgid "Description:"
+msgstr "Opis:"
+
+#: src/Chat/IssueReportMailer.php:62
+msgid "Affected text or element:"
+msgstr "Sporni tekst ili element:"
+
+#: src/Chat/IssueReportMailer.php:69
+msgid "Page:"
+msgstr "Stranica:"
+
+#: src/Chat/IssueReportMailer.php:74
+msgid "Edit the page:"
+msgstr "Uredi stranicu:"
+
+#. translators: %d: number of images.
+#: src/Chat/IssueReportMailer.php:79
+#, php-format
+msgid "The visitor attached %d image (see the report in the admin)."
+msgid_plural "The visitor attached %d images (see the report in the admin)."
+msgstr[0] "Posetilac je priložio %d sliku (pogledajte prijavu u administraciji)."
+msgstr[1] "Posetilac je priložio %d slike (pogledajte prijavu u administraciji)."
+msgstr[2] "Posetilac je priložio %d slika (pogledajte prijavu u administraciji)."
+
+#: src/Chat/IssueReportMailer.php:83 src/Chat/VisitorChatMailer.php:155
+msgid "Open in the admin:"
+msgstr "Otvori u administraciji:"
+
+#: src/Chat/IssueReportMailer.php:86
+msgid "Conversation:"
+msgstr "Razgovor:"
+
+#: src/Chat/IssueReportStore.php:105
+msgid "Typo or grammar"
+msgstr "Greška u kucanju ili gramatici"
+
+#: src/Chat/IssueReportStore.php:106
+msgid "Broken or missing image"
+msgstr "Neispravna slika ili slika nedostaje"
+
+#: src/Chat/IssueReportStore.php:107
+msgid "Broken link"
+msgstr "Neispravna veza"
+
+#: src/Chat/IssueReportStore.php:108
+msgid "Wrong or outdated information"
+msgstr "Netačni ili zastareli podaci"
+
+#: src/Chat/IssueReportStore.php:109
+msgid "Display or layout problem"
+msgstr "Problem sa prikazom ili rasporedom"
+
+#: src/Chat/IssueReportStore.php:110
+msgid "Something does not work"
+msgstr "Nešto ne radi"
+
+#: src/Chat/IssueReportStore.php:111 src/Leads/LeadQualifier.php:65
+msgid "Other"
+msgstr "Ostalo"
+
+#: src/Chat/ModelCatalog.php:37
+msgid "No provider selected."
+msgstr "Provajder nije izabran."
+
+#: src/Chat/ModelCatalog.php:80 src/Chat/PromptFactory.php:39
+msgid "The WordPress AI Client is not available. WordPress 7.0 or later is required."
+msgstr "WordPress AI Client nije dostupan. Potreban je WordPress 7.0 ili noviji."
+
+#: src/Chat/ModelCatalog.php:87
+msgid "Unknown AI provider."
+msgstr "Nepoznat AI provajder."
+
+#: src/Chat/ModelCatalog.php:91
+msgid "This provider has no API key. Add one under Settings > Connectors."
+msgstr "Ovaj provajder nema API ključ. Dodajte ga u odeljku Podešavanja > Konektori."
+
+#. translators: %s: error message.
+#: src/Chat/ModelCatalog.php:114
+#, php-format
+msgid "Could not load the model list: %s"
+msgstr "Učitavanje spiska modela nije uspelo: %s"
+
+#. translators: 1: model ID, 2: error message
+#: src/Chat/PromptFactory.php:63
+#, php-format
+msgid "The chat model \"%1$s\" is not available: %2$s"
+msgstr "Model za čet „%1$s“ nije dostupan: %2$s"
+
+#: src/Chat/PromptFactory.php:145
+msgid "No AI provider is configured. Add an API key under Settings > Connectors."
+msgstr "Nijedan AI provajder nije podešen. Dodajte API ključ u odeljku Podešavanja > Konektori."
+
+#. translators: %s: provider name.
+#: src/Chat/PromptFactory.php:150
+#, php-format
+msgid "The selected AI provider (%s) has no API key. Add one under Settings > Connectors or choose another provider in Cortex > Settings."
+msgstr "Izabrani AI provajder (%s) nema API ključ. Dodajte ga u odeljku Podešavanja > Konektori ili izaberite drugog provajdera u odeljku Cortex > Podešavanja."
+
+#: src/Chat/PromptFactory.php:153
+msgid "The selected AI provider or model does not support text generation with tool calls. Check the Chat settings under Cortex > Settings."
+msgstr "Izabrani AI provajder ili model ne podržava generisanje teksta uz pozive alata. Proverite podešavanja četa u odeljku Cortex > Podešavanja."
+
+#: src/Chat/PublicChatAgent.php:99
+msgid "Sorry, the assistant is not available right now. Please try again later."
+msgstr "Asistent trenutno nije dostupan. Pokušajte kasnije."
+
+#: src/Chat/Reasoning.php:37
+msgid "None"
+msgstr "Bez"
+
+#: src/Chat/Reasoning.php:38
+msgid "Minimal"
+msgstr "Minimalno"
+
+#: src/Chat/Reasoning.php:39
+msgid "Low"
+msgstr "Nisko"
+
+#: src/Chat/Reasoning.php:40
+msgid "Medium"
+msgstr "Srednje"
+
+#: src/Chat/Reasoning.php:41
+msgid "High"
+msgstr "Visoko"
+
+#: src/Chat/Reasoning.php:42
+msgid "Extra high"
+msgstr "Veoma visoko"
+
+#: src/Chat/Reasoning.php:43
+msgid "Max"
+msgstr "Maksimalno"
+
+#: src/Chat/SkillStore.php:105
+msgid "The skill name is required (letters, digits and hyphens)."
+msgstr "Naziv veštine je obavezan (slova, cifre i crtice)."
+
+#: src/Chat/SkillStore.php:109
+msgid "The skill description is required."
+msgstr "Opis veštine je obavezan."
+
+#: src/Chat/SkillStore.php:113
+msgid "The skill instructions are required."
+msgstr "Uputstva za veštinu su obavezna."
+
+#: src/Chat/SkillStore.php:214 src/Chat/SkillStore.php:263
+msgid "Could not save the skill."
+msgstr "Čuvanje veštine nije uspelo."
+
+#: src/Chat/SkillStore.php:233 src/Rest/ChatController.php:245 src/Rest/SkillController.php:223
+msgid "Skill not found."
+msgstr "Veština nije pronađena."
+
+#: src/Chat/SkillStore.php:297
+msgid "A skill with this name already exists."
+msgstr "Veština sa ovim nazivom već postoji."
+
+#: src/Chat/Tools/Admin/AbilityTool.php:110
+msgid "May change the site: runs only after you confirm it in the chat."
+msgstr "Može da izmeni sajt. Pokreće se tek nakon potvrde u četu."
+
+#: src/Chat/Tools/Admin/ClearCache.php:32
+msgid "Clear cache"
+msgstr "Očisti keš"
+
+#: src/Chat/Tools/Admin/ClearCache.php:39
+msgid "Clearing the cache of one post runs right away; clearing the whole site runs only after you confirm it in the chat."
+msgstr "Keš jedne objave se čisti odmah, a celog sajta tek nakon potvrde u četu."
+
+#: src/Chat/Tools/Admin/ClearCache.php:151
+msgid "Clear the site cache"
+msgstr "Očisti keš sajta"
+
+#: src/Chat/Tools/Admin/ClearCache.php:175
+msgid "You are not allowed to clear the site cache."
+msgstr "Nemate dozvolu da očistite keš sajta."
+
+#: src/Chat/Tools/Admin/ClearCache.php:205
+msgid "Flush the object cache."
+msgstr "Isprazni keš objekata."
+
+#: src/Chat/Tools/Admin/ClearCache.php:208
+msgid "Delete every transient, also unexpired ones."
+msgstr "Izbriši sve privremene zapise, uključujući one koji nisu istekli."
+
+#: src/Chat/Tools/Admin/ClearCache.php:209
+msgid "Delete expired transients."
+msgstr "Izbriši istekle privremene zapise."
+
+#: src/Chat/Tools/Admin/ClearCache.php:212
+msgid "Regenerate the permalink rules."
+msgstr "Ponovo generiši pravila za stalne veze."
+
+#: src/Chat/Tools/Admin/CreatePost.php:34
+msgid "Create post"
+msgstr "Napravi objavu"
+
+#: src/Chat/Tools/Admin/CreatePost.php:50
+msgid "Only post types you can create. The draft is created only after you confirm it in the chat, and is never published by this tool."
+msgstr "Samo za vrste objava koje možete da napravite. Nacrt se pravi tek nakon potvrde u četu. Ovaj alat ga nikada ne objavljuje."
+
+#. translators: %s: post title
+#: src/Chat/Tools/Admin/CreatePost.php:158
+#, php-format
+msgid "Title: “%s”."
+msgstr "Naslov: „%s“."
+
+#. translators: %d: number of paragraphs
+#: src/Chat/Tools/Admin/CreatePost.php:164
+#, php-format
+msgid "Content: %d paragraph."
+msgid_plural "Content: %d paragraphs."
+msgstr[0] "Sadržaj: %d pasus."
+msgstr[1] "Sadržaj: %d pasusa."
+msgstr[2] "Sadržaj: %d pasusa."
+
+#: src/Chat/Tools/Admin/CreatePost.php:168
+msgid "With an excerpt."
+msgstr "Sa odlomkom."
+
+#: src/Chat/Tools/Admin/CreatePost.php:171
+msgid "Running this creates a draft (not published) and opens it in the editor."
+msgstr "Ova radnja pravi neobjavljeni nacrt i otvara ga u uređivaču."
+
+#. translators: %s: singular post type name, for example "Testimonial"
+#: src/Chat/Tools/Admin/CreatePost.php:181
+#, php-format
+msgid "Create a new %s draft"
+msgstr "Napravi novi nacrt (%s)"
+
+#: src/Chat/Tools/Admin/CreatePost.php:220
+msgid "You are not allowed to create posts of this type."
+msgstr "Nemate dozvolu da pravite objave ove vrste."
+
+#: src/Chat/Tools/Admin/CreatePost.php:254
+msgid "The draft could not be created."
+msgstr "Pravljenje nacrta nije uspelo."
+
+#: src/Chat/Tools/Admin/CreateTerms.php:33
+msgid "Create tags and categories"
+msgstr "Napravi oznake i kategorije"
+
+#: src/Chat/Tools/Admin/CreateTerms.php:52
+msgid "Only while the block editor of a post is open. The terms are created only after you confirm them in the chat."
+msgstr "Samo dok je otvoren uređivač blokova objave. Termini se prave tek nakon potvrde u četu."
+
+#. translators: %s: taxonomy name, for example "Tags"
+#: src/Chat/Tools/Admin/CreateTerms.php:170
+#, php-format
+msgid "Create new terms in %s"
+msgstr "Napravi nove termine u taksonomiji %s"
+
+#. translators: 1: comma-separated term names, 2: parent term name
+#: src/Chat/Tools/Admin/CreateTerms.php:173
+#, php-format
+msgid "New: %1$s (under “%2$s”). Running this creates them on the site and adds them to the post in the editor."
+msgstr "Novo: %1$s (u okviru „%2$s“). Ova radnja pravi termine na sajtu i dodaje ih objavi u uređivaču."
+
+#. translators: %s: comma-separated term names
+#: src/Chat/Tools/Admin/CreateTerms.php:175
+#, php-format
+msgid "New: %s. Running this creates them on the site and adds them to the post in the editor."
+msgstr "Novo: %s. Ova radnja pravi termine na sajtu i dodaje ih objavi u uređivaču."
+
+#: src/Chat/Tools/Admin/CreateTerms.php:214
+msgid "You are not allowed to create these terms."
+msgstr "Nemate dozvolu da napravite ove termine."
+
+#: src/Chat/Tools/Admin/CreateTerms.php:234
+msgid "The terms could not be created."
+msgstr "Pravljenje termina nije uspelo."
+
+#: src/Chat/Tools/Admin/EditContent.php:56
+msgid "Edit content in the editor"
+msgstr "Izmeni sadržaj u uređivaču"
+
+#: src/Chat/Tools/Admin/EditContent.php:74 src/Chat/Tools/Admin/EditPost.php:60 src/Chat/Tools/Admin/GetEditorContent.php:50 src/Chat/Tools/Admin/ListBlockTypes.php:52
+msgid "Only while the block editor of a post is open."
+msgstr "Samo dok je otvoren uređivač blokova objave."
+
+#. translators: %d: maximum number of operations
+#: src/Chat/Tools/Admin/EditContent.php:202
+#, php-format
+msgid "Pass 1 to %d operations."
+msgstr "Navedite od 1 do %d radnji."
+
+#: src/Chat/Tools/Admin/EditFields.php:32
+msgid "Edit ACF fields in the editor"
+msgstr "Izmeni ACF polja u uređivaču"
+
+#: src/Chat/Tools/Admin/EditFields.php:50
+msgid "Only while the block editor shows ACF fields of a simple type (text, number, select, ...)."
+msgstr "Samo kada uređivač blokova prikazuje jednostavna ACF polja (tekst, broj, izbor itd.)."
+
+#. translators: %s: field key
+#: src/Chat/Tools/Admin/EditFields.php:156
+#, php-format
+msgid "Unknown field: %s. Use one of the listed field keys."
+msgstr "Nepoznato polje: %s. Koristite jedan od navedenih ključeva polja."
+
+#. translators: %s: field label
+#: src/Chat/Tools/Admin/EditFields.php:163
+#, php-format
+msgid "The value is not valid for the field “%s”; nothing was changed."
+msgstr "Vrednost nije ispravna za polje „%s“. Ništa nije izmenjeno."
+
+#: src/Chat/Tools/Admin/EditFields.php:175 src/Chat/Tools/Admin/EditPost.php:371 src/Chat/Tools/Admin/EditSeo.php:139
+msgid "Nothing to change. Pass at least one field."
+msgstr "Nema izmena. Navedite bar jedno polje."
+
+#: src/Chat/Tools/Admin/EditorSave.php:165 assets/js/chat.js:395
+msgid "(no title)"
+msgstr "(bez naslova)"
+
+#: src/Chat/Tools/Admin/EditorSave.php:234
+msgid "The post no longer exists."
+msgstr "Objava više ne postoji."
+
+#: src/Chat/Tools/Admin/EditorSave.php:238
+msgid "You are not allowed to do this with the post."
+msgstr "Nemate dozvolu za ovu radnju nad objavom."
+
+#: src/Chat/Tools/Admin/EditPost.php:44
+msgid "Edit post in the editor"
+msgstr "Izmeni objavu u uređivaču"
+
+#. translators: %d: maximum number of characters
+#: src/Chat/Tools/Admin/EditPost.php:252
+#, php-format
+msgid "The title must be plain text of 1 to %d characters."
+msgstr "Naslov mora biti običan tekst dužine od 1 do %d znakova."
+
+#: src/Chat/Tools/Admin/EditPost.php:256
+msgid "title"
+msgstr "naslov"
+
+#. translators: %d: maximum number of characters
+#: src/Chat/Tools/Admin/EditPost.php:264
+#, php-format
+msgid "The excerpt may have at most %d characters."
+msgstr "Odlomak može imati najviše %d znakova."
+
+#: src/Chat/Tools/Admin/EditPost.php:268
+msgid "excerpt"
+msgstr "odlomak"
+
+#. translators: %d: maximum number of characters
+#: src/Chat/Tools/Admin/EditPost.php:276
+#, php-format
+msgid "The slug must have 1 to %d characters."
+msgstr "Deo URL-a mora imati od 1 do %d znakova."
+
+#: src/Chat/Tools/Admin/EditPost.php:280
+msgid "slug"
+msgstr "deo URL-a"
+
+#: src/Chat/Tools/Admin/EditPost.php:289
+msgid "Unknown template. Use one of the listed templates."
+msgstr "Nepoznat šablon. Koristite jedan od navedenih šablona."
+
+#: src/Chat/Tools/Admin/EditPost.php:293
+msgid "template"
+msgstr "šablon"
+
+#: src/Chat/Tools/Admin/EditPost.php:301
+msgid "The parent must be another post of the same type that is not below this post."
+msgstr "Nadređena objava mora biti druga objava iste vrste koja nije podređena ovoj objavi."
+
+#: src/Chat/Tools/Admin/EditPost.php:305
+msgid "parent"
+msgstr "nadređena objava"
+
+#: src/Chat/Tools/Admin/EditPost.php:310
+msgid "order"
+msgstr "redosled"
+
+#: src/Chat/Tools/Admin/EditPost.php:321
+msgid "author"
+msgstr "autor"
+
+#: src/Chat/Tools/Admin/EditPost.php:332
+msgid "featured image"
+msgstr "izdvojena slika"
+
+#. translators: %s: taxonomy name
+#: src/Chat/Tools/Admin/EditPost.php:341
+#, php-format
+msgid "Unknown taxonomy: %s."
+msgstr "Nepoznata taksonomija: %s."
+
+#. translators: %s: comma-separated term names
+#: src/Chat/Tools/Admin/EditPost.php:364
+#, php-format
+msgid "These terms do not exist: %s. edit_post only assigns existing terms; nothing was changed. If the user wants new terms and create_terms is available, use it."
+msgstr "Ovi termini ne postoje: %s. edit_post dodeljuje samo postojeće termine. Ništa nije izmenjeno. Ako korisnik želi nove termine i dostupan je create_terms, upotrebite ga."
+
+#. translators: %s: comma-separated user names
+#: src/Chat/Tools/Admin/EditPost.php:443
+#, php-format
+msgid "No such author. Users who can be the author: %s. Nothing was changed."
+msgstr "Autor ne postoji. Mogući autori: %s. Ništa nije izmenjeno."
+
+#: src/Chat/Tools/Admin/EditPost.php:460
+msgid "That ID is not an image in the Media Library. Nothing was changed."
+msgstr "Taj ID ne označava sliku u biblioteci medija. Ništa nije izmenjeno."
+
+#: src/Chat/Tools/Admin/EditPost.php:495
+msgid "No image in the Media Library matches. Nothing was changed; ask the user for other words or to upload the image."
+msgstr "Nema odgovarajuće slike u biblioteci medija. Ništa nije izmenjeno. Zatražite drugi opis ili otpremanje slike."
+
+#. translators: %s: list of images
+#: src/Chat/Tools/Admin/EditPost.php:499
+#, php-format
+msgid "Several images match, newest first: %s. Nothing was changed; ask the user which one, then pass its ID."
+msgstr "Pronađeno je više slika, od najnovije: %s. Ništa nije izmenjeno. Pitajte korisnika koju želi i prosledite njen ID."
+
+#: src/Chat/Tools/Admin/EditSeo.php:25
+msgid "Edit Yoast SEO fields in the editor"
+msgstr "Izmeni Yoast SEO polja u uređivaču"
+
+#: src/Chat/Tools/Admin/EditSeo.php:43
+msgid "Only while the block editor of a post is open and Yoast SEO is active."
+msgstr "Samo dok je otvoren uređivač blokova objave i aktivan Yoast SEO."
+
+#: src/Chat/Tools/Admin/EditSeo.php:112 src/Indexing/Extractors/YoastExtractor.php:60
+msgid "SEO title"
+msgstr "SEO naslov"
+
+#: src/Chat/Tools/Admin/EditSeo.php:113
+msgid "meta description"
+msgstr "meta opis"
+
+#: src/Chat/Tools/Admin/EditSeo.php:114
+msgid "focus keyphrase"
+msgstr "ključna fraza"
+
+#. translators: 1: field name, 2: maximum number of characters
+#: src/Chat/Tools/Admin/EditSeo.php:128
+#, php-format
+msgid "The %1$s may have at most %2$d characters."
+msgstr "Polje „%1$s“ može imati najviše %2$d znakova."
+
+#: src/Chat/Tools/Admin/GetEditorContent.php:32
+msgid "Read the content in the editor"
+msgstr "Pročitaj sadržaj u uređivaču"
+
+#: src/Chat/Tools/Admin/ListBlockTypes.php:34
+msgid "List the blocks and patterns of the editor"
+msgstr "Prikaži blokove i obrasce uređivača"
+
+#: src/Chat/Tools/Admin/OpenAdminPage.php:26
+msgid "Open admin screen"
+msgstr "Otvori ekran administracije"
+
+#: src/Chat/Tools/Admin/OpenAdminPage.php:42
+msgid "Only in the admin, not on the front end."
+msgstr "Samo u administraciji sajta."
+
+#: src/Chat/Tools/Admin/OpenAdminPage.php:116
+msgid "Unknown admin screen. Use one of the listed page values."
+msgstr "Nepoznat ekran administracije. Izaberite jednu od navedenih stranica."
+
+#: src/Chat/Tools/Admin/OpenPost.php:25
+msgid "Open post"
+msgstr "Otvori objavu"
+
+#: src/Chat/Tools/Admin/OpenPost.php:86
+msgid "Unknown post ID. Only open posts returned by search-content or get-document; search first."
+msgstr "Nepoznat ID objave. Otvarajte samo objave koje vrate search-content ili get-document. Prvo pokrenite pretragu."
+
+#: src/Chat/Tools/Admin/OpenPost.php:88
+msgid "Post not found."
+msgstr "Objava nije pronađena."
+
+#: src/Chat/Tools/Admin/OpenPost.php:93
+msgid "This post cannot be viewed."
+msgstr "Ova objava se ne može prikazati."
+
+#: src/Chat/Tools/Admin/OpenPost.php:98
+msgid "You are not allowed to edit this post."
+msgstr "Nemate dozvolu za uređivanje ove objave."
+
+#: src/Chat/Tools/Admin/OpenPost.php:107
+msgid "No URL available for this post."
+msgstr "URL ove objave nije dostupan."
+
+#: src/Chat/Tools/Admin/PreviewPost.php:31
+msgid "Preview post"
+msgstr "Pregledaj objavu"
+
+#: src/Chat/Tools/Admin/PreviewPost.php:47
+msgid "Only while the block editor of a post is open. Like the Preview button of the editor, it saves a draft; a published post is not changed."
+msgstr "Samo dok je otvoren uređivač blokova objave. Kao i dugme za pregled u uređivaču, čuva nacrt bez izmene već objavljene verzije."
+
+#: src/Chat/Tools/Admin/PreviewPost.php:80 src/Chat/Tools/Admin/PublishPost.php:105 src/Chat/Tools/Admin/SavePost.php:76 src/Chat/Tools/Admin/SetPostStatus.php:102
+msgid "No post is open in the editor."
+msgstr "Nijedna objava nije otvorena u uređivaču."
+
+#: src/Chat/Tools/Admin/PreviewPost.php:84
+msgid "Posts of this type have no page on the site, so there is nothing to preview."
+msgstr "Objave ove vrste nemaju stranicu na sajtu, pa pregled nije dostupan."
+
+#: src/Chat/Tools/Admin/ProposeSkill.php:27
+msgid "Propose skill"
+msgstr "Predloži veštinu"
+
+#: src/Chat/Tools/Admin/ProposeSkill.php:43
+msgid "Needs Skills > Settings > Use chat skills."
+msgstr "Potrebno je uključiti opciju Veštine > Podešavanja > Koristi veštine četa."
+
+#: src/Chat/Tools/Admin/PublishPost.php:31
+msgid "Publish or schedule post"
+msgstr "Objavi ili zakaži objavu"
+
+#: src/Chat/Tools/Admin/PublishPost.php:49
+msgid "Only while the block editor of a post you can publish is open. The post is published or scheduled only after you confirm it in the chat."
+msgstr "Samo dok je otvoren uređivač blokova za objavu koju možete da objavite. Objavljivanje ili zakazivanje sledi tek nakon potvrde u četu."
+
+#: src/Chat/Tools/Admin/PublishPost.php:109
+msgid "The current user cannot publish this post. It can be submitted for review with set_post_status."
+msgstr "Trenutni korisnik ne može da objavi ovu objavu. Može je poslati na pregled preko set_post_status."
+
+#: src/Chat/Tools/Admin/PublishPost.php:113
+msgid "The post is already published. Use save_post to put its changes online."
+msgstr "Objava je već objavljena. Koristite save_post da izmene postanu vidljive."
+
+#: src/Chat/Tools/Admin/PublishPost.php:130
+msgid "Publish the post"
+msgstr "Objavi"
+
+#. translators: %s: post title
+#: src/Chat/Tools/Admin/PublishPost.php:132
+#, php-format
+msgid "“%s” is published with everything changed in the editor and becomes visible on the site."
+msgstr "„%s“ se objavljuje sa svim izmenama iz uređivača i postaje vidljivo na sajtu."
+
+#: src/Chat/Tools/Admin/PublishPost.php:148
+msgid "Schedule the post"
+msgstr "Zakaži objavu"
+
+#. translators: 1: post title, 2: date and time
+#: src/Chat/Tools/Admin/PublishPost.php:151
+#, php-format
+msgid "“%1$s” is saved with everything changed in the editor and published automatically on %2$s (site time)."
+msgstr "„%1$s“ se čuva sa svim izmenama iz uređivača i automatski objavljuje %2$s (po vremenu sajta)."
+
+#: src/Chat/Tools/Admin/PublishPost.php:197
+msgid "The date must be given as \"YYYY-MM-DD HH:MM\" in site time."
+msgstr "Unesite datum u formatu „YYYY-MM-DD HH:MM“ po vremenu sajta."
+
+#: src/Chat/Tools/Admin/PublishPost.php:201
+msgid "Choose a time at least two minutes in the future."
+msgstr "Izaberite termin najmanje dva minuta unapred."
+
+#: src/Chat/Tools/Admin/ReloadPage.php:30
+msgid "Reload page"
+msgstr "Ponovo učitaj stranicu"
+
+#: src/Chat/Tools/Admin/ReloadPage.php:82
+msgid "The page has unsaved changes, so it was not reloaded. Ask the user to save them first."
+msgstr "Stranica ima nesačuvane izmene, pa nije ponovo učitana. Zamolite korisnika da ih prvo sačuva."
+
+#: src/Chat/Tools/Admin/SavePost.php:26
+msgid "Save post"
+msgstr "Sačuvaj objavu"
+
+#: src/Chat/Tools/Admin/SavePost.php:42
+msgid "Only while the block editor of a post is open. A draft is saved right away; changes to a published or scheduled post are saved only after you confirm them in the chat."
+msgstr "Samo dok je otvoren uređivač blokova objave. Nacrt se čuva odmah, a izmene objavljene ili zakazane objave tek nakon potvrde u četu."
+
+#: src/Chat/Tools/Admin/SavePost.php:91
+msgid "Save changes to the scheduled post"
+msgstr "Sačuvaj izmene zakazane objave"
+
+#. translators: %s: post title
+#: src/Chat/Tools/Admin/SavePost.php:93
+#, php-format
+msgid "Save all editor changes to “%s”, including any change to the publication schedule or status."
+msgstr "Sačuvaj sve izmene iz uređivača za „%s“, uključujući izmene termina objavljivanja ili statusa."
+
+#: src/Chat/Tools/Admin/SavePost.php:117
+msgid "Update the published post"
+msgstr "Ažuriraj objavljenu objavu"
+
+#: src/Chat/Tools/Admin/SavePost.php:117
+msgid "Save and publish the post"
+msgstr "Sačuvaj i objavi"
+
+#. translators: %s: post title
+#: src/Chat/Tools/Admin/SavePost.php:120
+#, php-format
+msgid "“%s” is live on the site. Saving puts every change made in the editor online right away."
+msgstr "„%s“ je vidljivo na sajtu. Čuvanjem sve izmene iz uređivača odmah postaju javne."
+
+#. translators: %s: post title
+#: src/Chat/Tools/Admin/SavePost.php:122
+#, php-format
+msgid "The status of “%s” was changed to published in the editor. Saving publishes the post."
+msgstr "Status objave „%s“ je u uređivaču promenjen u objavljeno. Čuvanjem će se objava objaviti."
+
+#: src/Chat/Tools/Admin/SelectTab.php:26
+msgid "Select tab"
+msgstr "Izaberi karticu"
+
+#: src/Chat/Tools/Admin/SelectTab.php:42
+msgid "Only on admin screens that have tabs."
+msgstr "Samo na ekranima administracije koji imaju kartice."
+
+#: src/Chat/Tools/Admin/SelectTab.php:114
+msgid "Unknown tab. Use one of the listed tab values."
+msgstr "Nepoznata kartica. Izaberite jednu od navedenih kartica."
+
+#: src/Chat/Tools/Admin/SetPostStatus.php:31
+msgid "Switch post to draft or pending review"
+msgstr "Vrati objavu u nacrte ili je pošalji na pregled"
+
+#: src/Chat/Tools/Admin/SetPostStatus.php:47
+msgid "Only while the block editor of a post is open. Taking a published post offline runs only after you confirm it in the chat."
+msgstr "Samo dok je otvoren uređivač blokova objave. Uklanjanje objave sa sajta zahteva potvrdu u četu."
+
+#: src/Chat/Tools/Admin/SetPostStatus.php:106 src/Chat/Tools/Admin/SetPostStatus.php:154
+msgid "The status must be \"draft\" or \"pending\"."
+msgstr "Status mora biti \"draft\" ili \"pending\"."
+
+#. translators: %s: post status
+#: src/Chat/Tools/Admin/SetPostStatus.php:111
+#, php-format
+msgid "The post already has the status \"%s\". Use save_post to save its changes."
+msgstr "Objava već ima status „%s“. Koristite save_post da sačuvate izmene."
+
+#: src/Chat/Tools/Admin/SetPostStatus.php:134
+msgid "Switch the post to draft"
+msgstr "Vrati objavu u nacrte"
+
+#: src/Chat/Tools/Admin/SetPostStatus.php:134
+msgid "Switch the post to pending review"
+msgstr "Pošalji objavu na pregled"
+
+#. translators: %s: post title
+#: src/Chat/Tools/Admin/SetPostStatus.php:136
+#, php-format
+msgid "This takes “%s” offline or cancels its schedule and saves everything changed in the editor."
+msgstr "Ova radnja povlači „%s“ sa sajta ili otkazuje zakazivanje i čuva sve izmene iz uređivača."
+
+#: src/Chat/Tools/Admin/UseSkill.php:25
+msgid "Use skill"
+msgstr "Upotrebi veštinu"
+
+#: src/Chat/Tools/Admin/UseSkill.php:41
+msgid "Needs Skills > Settings > Use chat skills and at least one active skill."
+msgstr "Potrebno je uključiti opciju Veštine > Podešavanja > Koristi veštine četa i imati bar jednu aktivnu veštinu."
+
+#: src/Chat/Tools/Admin/UseSkill.php:103
+msgid "Unknown skill. Use one of the listed skill names."
+msgstr "Nepoznata veština. Izaberite jednu od navedenih veština."
+
+#: src/Chat/Tools/AgentLoop.php:70
+msgid "I ran out of steps before I could finish this request. Ask me to continue, or split the request into smaller parts."
+msgstr "Dostignut je najveći broj koraka pre završetka zahteva. Zatražite nastavak ili podelite zahtev na manje delove."
+
+#: src/Chat/Tools/AgentLoop.php:105
+msgid "The assistant needed too many steps to answer. Please try a more specific question."
+msgstr "Asistentu je bilo potrebno previše koraka za odgovor. Pokušajte sa konkretnijim pitanjem."
+
+#: src/Chat/Tools/Public/GetPage.php:26
+msgid "Read a page"
+msgstr "Pročitaj stranicu"
+
+#: src/Chat/Tools/Public/GoToPage.php:27
+msgid "Go to page"
+msgstr "Otvori stranicu"
+
+#: src/Chat/Tools/Public/GoToPage.php:43
+msgid "Needs Visitor chat > Assistant actions > Take visitors to a page."
+msgstr "Potrebno je uključiti opciju Čet za posetioce > Radnje asistenta > Otvori stranicu."
+
+#. translators: %s: author name.
+#: src/Chat/Tools/Public/GoToPage.php:159
+#, php-format
+msgid "Author: %s"
+msgstr "Autor: %s"
+
+#: src/Chat/Tools/Public/ReportIssue.php:45
+msgid "Report an issue"
+msgstr "Prijavi problem"
+
+#: src/Chat/Tools/Public/ReportIssue.php:61
+msgid "Needs Visitor chat > Assistant actions > Issue reports."
+msgstr "Potrebno je uključiti opciju Čet za posetioce > Radnje asistenta > Prijave problema."
+
+#. translators: %d: issue report ID.
+#: src/Chat/Tools/Public/ReportIssue.php:250
+#, php-format
+msgid "Issue report #%d updated."
+msgstr "Prijava problema br. %d je ažurirana."
+
+#. translators: %d: issue report ID.
+#: src/Chat/Tools/Public/ReportIssue.php:252
+#, php-format
+msgid "Issue report #%d saved."
+msgstr "Prijava problema br. %d je sačuvana."
+
+#: src/Chat/Tools/Public/SaveContactDetails.php:27
+msgid "Save contact details"
+msgstr "Sačuvaj podatke za kontakt"
+
+#: src/Chat/Tools/Public/SaveContactDetails.php:43
+msgid "Needs Visitor chat > Assistant actions > Collect contact details and the conversation log."
+msgstr "Potrebno je uključiti prikupljanje podataka za kontakt u odeljku Čet za posetioce > Radnje asistenta i evidenciju razgovora."
+
+#: src/Chat/Tools/Public/SaveContactDetails.php:127
+msgid "Contact details saved."
+msgstr "Podaci za kontakt su sačuvani."
+
+#: src/Chat/Tools/Public/SearchSite.php:27
+msgid "Search the site"
+msgstr "Pretraži sajt"
+
+#. translators: %s: email address.
+#: src/Chat/VisitorChatMailer.php:42
+#, php-format
+msgid "\"%s\" is not a valid email address."
+msgstr "„%s“ nije ispravna adresa e-pošte."
+
+#: src/Chat/VisitorChatMailer.php:49 src/Integrations/Builtin/Email.php:68
+msgid "Enter at least one email address."
+msgstr "Unesite bar jednu adresu e-pošte."
+
+#. translators: %d: maximum number of recipients.
+#. translators: %d: number of addresses.
+#: src/Chat/VisitorChatMailer.php:54 src/Integrations/Builtin/Email.php:73
+#, php-format
+msgid "Enter at most %d email addresses."
+msgstr "Unesite najviše %d adresa e-pošte."
+
+#. translators: 1: site name, 2: conversation ID, 3: visitor name.
+#: src/Chat/VisitorChatMailer.php:74
+#, php-format
+msgid "[%1$s] Visitor chat #%2$d: %3$s"
+msgstr "[%1$s] Razgovor sa posetiocem br. %2$d: %3$s"
+
+#. translators: 1: site name, 2: conversation ID.
+#: src/Chat/VisitorChatMailer.php:76
+#, php-format
+msgid "[%1$s] Visitor chat #%2$d"
+msgstr "[%1$s] Razgovor sa posetiocem br. %2$d"
+
+#. translators: %s: email subject.
+#: src/Chat/VisitorChatMailer.php:80
+#, php-format
+msgid "%s (update)"
+msgstr "%s (dopuna)"
+
+#: src/Chat/VisitorChatMailer.php:102 src/Integrations/Builtin/Email.php:125
+msgid "The email could not be sent. Check the site's mail settings (for example an SMTP plugin)."
+msgstr "Slanje e-pošte nije uspelo. Proverite podešavanja e-pošte na sajtu (npr. SMTP dodatak)."
+
+#. translators: %s: date and time (UTC) the summary was generated.
+#: src/Chat/VisitorChatMailer.php:134
+#, php-format
+msgid "(outdated: generated %s UTC, the conversation continued afterwards)"
+msgstr "(zastarelo: generisano %s UTC, razgovor je potom nastavljen)"
+
+#: src/Chat/VisitorChatMailer.php:140 assets/js/visitor-chats.js:577
+msgid "The visitor did not leave contact details."
+msgstr "Posetilac nije ostavio podatke za kontakt."
+
+#. translators: 1: number of attached images, 2: number of images in the conversation.
+#: src/Chat/VisitorChatMailer.php:152
+#, php-format
+msgid "The latest %1$d of %2$d images are attached; open the conversation in the admin to see all of them."
+msgstr "U prilogu su najnovije slike (%1$d od %2$d). Otvorite razgovor u administraciji da vidite sve slike."
+
+#. translators: 1: date and time (UTC) of the previous email, 2: number of new visitor messages.
+#: src/Chat/VisitorChatMailer.php:172
+#, php-format
+msgid "Update: this conversation was already sent on %1$s UTC and has continued since then (%2$d new visitor message)."
+msgid_plural "Update: this conversation was already sent on %1$s UTC and has continued since then (%2$d new visitor messages)."
+msgstr[0] "Dopuna: ovaj razgovor je već poslat %1$s UTC i od tada je nastavljen (%2$d nova poruka posetioca)."
+msgstr[1] "Dopuna: ovaj razgovor je već poslat %1$s UTC i od tada je nastavljen (%2$d nove poruke posetioca)."
+msgstr[2] "Dopuna: ovaj razgovor je već poslat %1$s UTC i od tada je nastavljen (%2$d novih poruka posetioca)."
+
+#. translators: %s: date and time (UTC) of the previous email.
+#: src/Chat/VisitorChatMailer.php:174
+#, php-format
+msgid "Update: this conversation was already sent on %s UTC and has changed since then."
+msgstr "Dopuna: ovaj razgovor je već poslat %s UTC i od tada je izmenjen."
+
+#: src/Chat/VisitorChatMailer.php:178
+msgid "The visitor was still in the chat when this was sent: the conversation may continue."
+msgstr "Posetilac je još bio u četu u trenutku slanja. Razgovor se može nastaviti."
+
+#: src/Chat/VisitorChatReport.php:39 assets/js/visitor-chats.js:28
+msgid "First name"
+msgstr "Ime"
+
+#: src/Chat/VisitorChatReport.php:40 assets/js/visitor-chats.js:29
+msgid "Last name"
+msgstr "Prezime"
+
+#: src/Chat/VisitorChatReport.php:41 src/Integrations/LeadSummary.php:91 src/Leads/Attribution.php:160 assets/js/visitor-chats.js:30
+msgid "Email"
+msgstr "E-pošta"
+
+#: src/Chat/VisitorChatReport.php:42 src/Integrations/LeadSummary.php:92 assets/js/visitor-chats.js:31
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/Chat/VisitorChatReport.php:43 src/Integrations/LeadSummary.php:95 assets/js/visitor-chats.js:32
+msgid "Address"
+msgstr "Adresa"
+
+#: src/Chat/VisitorChatReport.php:44 src/Integrations/LeadSummary.php:93 assets/js/visitor-chats.js:33 assets/js/visitor-chats.js:735
+msgid "Company"
+msgstr "Firma"
+
+#: src/Chat/VisitorChatReport.php:45 assets/js/visitor-chats.js:34
+msgid "Website URL(s)"
+msgstr "Adrese sajtova"
+
+#: src/Chat/VisitorChatReport.php:46 src/Integrations/LeadSummary.php:96 assets/js/visitor-chats.js:35
+msgid "Request"
+msgstr "Upit"
+
+#. translators: %s: date and time (UTC).
+#: src/Chat/VisitorChatReport.php:68
+#, php-format
+msgid "Started: %s UTC"
+msgstr "Početak: %s UTC"
+
+#. translators: %s: date and time (UTC).
+#: src/Chat/VisitorChatReport.php:70
+#, php-format
+msgid "Last activity: %s UTC"
+msgstr "Poslednja aktivnost: %s UTC"
+
+#. translators: 1: page title, 2: page URL.
+#: src/Chat/VisitorChatReport.php:75
+#, php-format
+msgid "Started on: %1$s (%2$s)"
+msgstr "Započeto na stranici: %1$s (%2$s)"
+
+#. translators: %s: IP address.
+#: src/Chat/VisitorChatReport.php:84
+#, php-format
+msgid "IP address: %s"
+msgstr "IP adresa: %s"
+
+#. translators: %s: IP addresses.
+#: src/Chat/VisitorChatReport.php:89
+#, php-format
+msgid "Reported by proxy headers (unverified): %s"
+msgstr "Prema proksi zaglavljima (neprovereno): %s"
+
+#. translators: %s: campaign name.
+#: src/Chat/VisitorChatReport.php:117
+#, php-format
+msgid "campaign \"%s\""
+msgstr "kampanja „%s“"
+
+#. translators: %s: page path.
+#: src/Chat/VisitorChatReport.php:122
+#, php-format
+msgid "landed on %s"
+msgstr "odredišna stranica %s"
+
+#. translators: 1: date and time (UTC), 2: channel, source, campaign and landing page.
+#: src/Chat/VisitorChatReport.php:127
+#, php-format
+msgid "Visit that led to the chat: %1$s UTC, %2$s"
+msgstr "Poseta koja je dovela do četa: %1$s UTC, %2$s"
+
+#. translators: 1: date and time (UTC), 2: channel, source, campaign and landing page.
+#: src/Chat/VisitorChatReport.php:129
+#, php-format
+msgid "First visit: %1$s UTC, %2$s"
+msgstr "Prva poseta: %1$s UTC, %2$s"
+
+#. translators: %d: number of visits.
+#: src/Chat/VisitorChatReport.php:134
+#, php-format
+msgid "Visits to the site: %d"
+msgstr "Broj poseta sajtu: %d"
+
+#. translators: %s: page title.
+#: src/Chat/VisitorChatReport.php:154
+#, php-format
+msgid "on \"%s\""
+msgstr "na stranici „%s“"
+
+#. translators: %s: image file name.
+#: src/Chat/VisitorChatReport.php:155
+#, php-format
+msgid "image attached: %s"
+msgstr "priložena slika: %s"
+
+#. translators: %s: image file name.
+#: src/Chat/VisitorChatReport.php:156 assets/js/visitor-chats.js:841
+msgid "Visitor"
+msgstr "Posetilac"
+
+#: src/Chat/VisitorChatReport.php:159 assets/js/skills.js:93
+msgid "Assistant"
+msgstr "Asistent"
+
+#: src/Chat/VisitorChatReport.php:163
+msgid "Sources shown:"
+msgstr "Prikazani izvori:"
+
+#: src/Chat/VisitorChatReport.php:167
+msgid "Page reloaded:"
+msgstr "Ponovo učitana stranica:"
+
+#: src/Chat/VisitorChatReport.php:170
+msgid "Visitor taken to:"
+msgstr "Posetilac je upućen na:"
+
+#: src/Chat/VisitorChatReport.php:176
+msgid "Error shown to the visitor:"
+msgstr "Greška prikazana posetiocu:"
+
+#: src/Chat/VisitorChatStore.php:988
+msgid "(image)"
+msgstr "(slika)"
+
+#: src/Chat/VisitorChatSummarizer.php:39
+msgid "The conversation has no messages to summarize."
+msgstr "U razgovoru nema poruka za sažimanje."
+
+#: src/Chat/VisitorChatSummarizer.php:75
+msgid "The AI model returned an empty summary."
+msgstr "AI model je vratio prazan sažetak."
+
+#: src/Chat/VisitorImages.php:81 assets/js/public-chat.js:327
+msgid "The image could not be read. Please use a PNG, JPEG, WebP or GIF image."
+msgstr "Čitanje slike nije uspelo. Koristite sliku u formatu PNG, JPEG, WebP ili GIF."
+
+#: src/Chat/VisitorImages.php:105 assets/js/public-chat.js:306 assets/js/public-chat.js:320
+msgid "The image is too large. Please send a smaller image."
+msgstr "Slika je prevelika. Pošaljite manju sliku."
+
+#: src/Frontend/ChatAppearance.php:37
+msgid "Ask a question"
+msgstr "Postavite pitanje"
+
+#: src/Frontend/ChatAppearance.php:38
+msgid "Hi! Ask me anything about this website."
+msgstr "Zdravo! Pitajte me šta god vas zanima o ovom sajtu."
+
+#: src/Frontend/ChatAppearance.php:39 assets/js/public-chat.js:867
+msgid "Type your question…"
+msgstr "Unesite pitanje…"
+
+#: src/Indexing/Extractors/AcfExtractor.php:148
+msgid "Other ACF fields (not listed here or added later)"
+msgstr "Ostala ACF polja (nenavedena ili naknadno dodata)"
+
+#: src/Indexing/Extractors/CoreExtractor.php:27
+msgid "Post details"
+msgstr "Detalji objave"
+
+#: src/Indexing/Extractors/CoreExtractor.php:33
+msgid "Parent post ID"
+msgstr "ID nadređene objave"
+
+#: src/Indexing/Extractors/CoreExtractor.php:37
+msgid "Page template"
+msgstr "Šablon stranice"
+
+#: src/Indexing/Extractors/CoreExtractor.php:41
+msgid "Featured image URL"
+msgstr "URL izdvojene slike"
+
+#: src/Indexing/Extractors/MediaExtractor.php:52
+msgid "MIME type"
+msgstr "MIME tip"
+
+#: src/Indexing/Extractors/MediaExtractor.php:53
+msgid "File type (image, video, audio...)"
+msgstr "Vrsta fajla (slika, video, zvuk…)"
+
+#: src/Indexing/Extractors/MediaExtractor.php:54
+msgid "File name"
+msgstr "Naziv fajla"
+
+#: src/Indexing/Extractors/MediaExtractor.php:55
+msgid "File size"
+msgstr "Veličina fajla"
+
+#: src/Indexing/Extractors/MediaExtractor.php:58
+msgid "Duration (audio, video)"
+msgstr "Trajanje (zvuk, video)"
+
+#: src/Indexing/Extractors/MediaExtractor.php:59
+msgid "Artist (audio, video)"
+msgstr "Izvođač (zvuk, video)"
+
+#: src/Indexing/Extractors/MediaExtractor.php:60
+msgid "Album (audio, video)"
+msgstr "Album (zvuk, video)"
+
+#: src/Indexing/Extractors/MediaExtractor.php:61
+msgid "Credit (image metadata)"
+msgstr "Zasluge (metapodaci slike)"
+
+#: src/Indexing/Extractors/MediaExtractor.php:62
+msgid "Copyright (image metadata)"
+msgstr "Autorska prava (metapodaci slike)"
+
+#: src/Indexing/Extractors/MediaExtractor.php:63
+msgid "Camera (image metadata)"
+msgstr "Fotoaparat (metapodaci slike)"
+
+#: src/Indexing/Extractors/MediaExtractor.php:64
+msgid "Alt text"
+msgstr "Alternativni tekst"
+
+#: src/Indexing/Extractors/MediaExtractor.php:65
+msgid "Caption (searchable text)"
+msgstr "Natpis (tekst za pretragu)"
+
+#: src/Indexing/Extractors/TaxonomyExtractor.php:27
+msgid "Taxonomies"
+msgstr "Taksonomije"
+
+#: src/Indexing/Extractors/YoastExtractor.php:61
+msgid "Meta description"
+msgstr "Meta opis"
+
+#: src/Indexing/Extractors/YoastExtractor.php:62
+msgid "Focus keyphrase"
+msgstr "Ključna fraza"
+
+#: src/Indexing/Extractors/YoastExtractor.php:63
+msgid "Related keyphrases"
+msgstr "Povezane ključne fraze"
+
+#: src/Indexing/Extractors/YoastExtractor.php:64
+msgid "Keyphrase synonyms"
+msgstr "Sinonimi ključne fraze"
+
+#: src/Indexing/Extractors/YoastExtractor.php:65
+msgid "SEO score"
+msgstr "SEO ocena"
+
+#: src/Indexing/Extractors/YoastExtractor.php:66
+msgid "Readability score"
+msgstr "Ocena čitljivosti"
+
+#: src/Indexing/Extractors/YoastExtractor.php:67
+msgid "Cornerstone content"
+msgstr "Ključni sadržaj"
+
+#: src/Indexing/Extractors/YoastExtractor.php:68
+msgid "Noindex"
+msgstr "Noindex"
+
+#: src/Indexing/Extractors/YoastExtractor.php:69
+msgid "Nofollow"
+msgstr "Nofollow"
+
+#: src/Indexing/Extractors/YoastExtractor.php:70
+msgid "Canonical URL"
+msgstr "Kanonski URL"
+
+#: src/Indexing/Extractors/YoastExtractor.php:71
+msgid "Breadcrumb title"
+msgstr "Naslov u navigacionoj putanji"
+
+#: src/Indexing/Extractors/YoastExtractor.php:72
+msgid "Social title (Open Graph)"
+msgstr "Naslov za društvene mreže (Open Graph)"
+
+#: src/Indexing/Extractors/YoastExtractor.php:73
+msgid "Social description (Open Graph)"
+msgstr "Opis za društvene mreže (Open Graph)"
+
+#: src/Indexing/Extractors/YoastExtractor.php:74
+msgid "X (Twitter) title"
+msgstr "Naslov za X (Twitter)"
+
+#: src/Indexing/Extractors/YoastExtractor.php:75
+msgid "X (Twitter) description"
+msgstr "Opis za X (Twitter)"
+
+#: src/Indexing/Extractors/YoastExtractor.php:87
+msgid "Primary terms"
+msgstr "Primarni termini"
+
+#: src/Indexing/Indexer.php:116
+msgid "Could not read eligible post IDs. Index cleanup was skipped."
+msgstr "Nije moguće pročitati identifikatore objava za indeksiranje. Čišćenje indeksa je preskočeno."
+
+#: src/Indexing/Indexer.php:149
+msgid "OpenAI API key is not configured; documents were indexed without embeddings."
+msgstr "OpenAI API ključ nije podešen. Dokumenti su indeksirani bez vektorizacije."
+
+#: src/Indexing/Indexer.php:237
+msgid "Could not load the post."
+msgstr "Učitavanje objave nije uspelo."
+
+#: src/Indexing/Indexer.php:362
+msgid "The embedding provider returned an incomplete batch."
+msgstr "Provajder za vektorizaciju vratio je nepotpunu grupu rezultata."
+
+#: src/Indexing/IndexRun.php:110
+msgid "An indexing batch is in progress. Try again when it finishes."
+msgstr "Indeksiranje grupe objava je u toku. Pokušajte ponovo kada se završi."
+
+#: src/Indexing/IndexRun.php:115
+msgid "Resume or cancel the current index run first."
+msgstr "Prvo nastavite ili otkažite trenutno indeksiranje."
+
+#: src/Indexing/IndexRun.php:162
+msgid "Could not save the index run."
+msgstr "Čuvanje podataka o indeksiranju nije uspelo."
+
+#: src/Indexing/IndexRun.php:201
+msgid "Storage changed after verification. Check the directory before starting a manual sync."
+msgstr "Skladište se promenilo posle provere. Proverite direktorijum pre ručne sinhronizacije."
+
+#: src/Indexing/IndexRun.php:208
+msgid "Some posts failed. Stale cleanup was skipped. Fix the errors and run Sync again."
+msgstr "Obrada nekih objava nije uspela. Čišćenje zastarelih zapisa je preskočeno. Otklonite greške i ponovo pokrenite sinhronizaciju."
+
+#: src/Indexing/IndexRun.php:218
+msgid "Index lock lost. Cleanup stopped."
+msgstr "Indeks više nije zaključan. Čišćenje je zaustavljeno."
+
+#: src/Indexing/IndexRun.php:276
+msgid "Could not persist index progress. Check the WordPress database."
+msgstr "Čuvanje napretka indeksiranja nije uspelo. Proverite WordPress bazu podataka."
+
+#: src/Integrations/Builtin/Email.php:33
+msgid "Email notification"
+msgstr "Obaveštenje e-poštom"
+
+#: src/Integrations/Builtin/Email.php:37
+msgid "Emails each lead to the addresses you choose, with its contact details, request, status, AI rating and source."
+msgstr "Šalje podatke o svakom potencijalnom klijentu na izabrane adrese, uključujući kontakt, upit, status, AI ocenu i izvor."
+
+#: src/Integrations/Builtin/Email.php:49
+msgid "Send to"
+msgstr "Pošalji na"
+
+#. translators: %d: number of addresses.
+#: src/Integrations/Builtin/Email.php:51
+#, php-format
+msgid "One or more email addresses, separated by commas (up to %d). The email is sent by the site, like its other notifications; replying to it writes to the visitor when they left an email address."
+msgstr "Jedna ili više adresa e-pošte odvojenih zarezima (najviše %d). Sajt šalje poruku kao i ostala obaveštenja. Odgovor se šalje posetiocu ako je ostavio adresu e-pošte."
+
+#. translators: %s: what was entered.
+#: src/Integrations/Builtin/Email.php:79
+#, php-format
+msgid "\"%s\" is not an email address."
+msgstr "„%s“ nije adresa e-pošte."
+
+#: src/Integrations/Builtin/Email.php:155
+msgid "This is a test with a made-up lead. Emails for real leads look like this one."
+msgstr "Ovo je proba sa izmišljenim klijentom. Ovako izgledaju poruke za stvarne potencijalne klijente."
+
+#. translators: %s: what changed, for example "contact details, status".
+#: src/Integrations/Builtin/Email.php:159 src/Integrations/Builtin/Slack.php:156
+#, php-format
+msgid "Changed: %s."
+msgstr "Izmenjeno: %s."
+
+#. translators: %s: URL.
+#: src/Integrations/Builtin/Email.php:170 src/Integrations/Builtin/Salesforce.php:217
+#, php-format
+msgid "Conversation: %s"
+msgstr "Razgovor: %s"
+
+#: src/Integrations/Builtin/HubSpot.php:76
+msgid "Creates or updates a HubSpot contact for each lead, with its status, AI rating, campaign parameters and ad click IDs."
+msgstr "Za svakog potencijalnog klijenta pravi ili ažurira kontakt u HubSpot-u sa statusom, AI ocenom, parametrima kampanje i identifikatorima klikova na oglase."
+
+#: src/Integrations/Builtin/HubSpot.php:88
+msgid "Access token"
+msgstr "Pristupni token"
+
+#: src/Integrations/Builtin/HubSpot.php:89
+msgid "Access token of a HubSpot private app (Development > Legacy apps, or Settings > Integrations > Private apps) with the scopes crm.objects.contacts.read, crm.objects.contacts.write, crm.schemas.contacts.read and crm.schemas.contacts.write. The first delivery creates the \"WP Cortex\" contact properties. Send test lead creates or updates a contact named Test Lead (test@example.com), which you can delete."
+msgstr "Pristupni token privatne HubSpot aplikacije (Development > Legacy apps ili Settings > Integrations > Private apps) sa dozvolama crm.objects.contacts.read, crm.objects.contacts.write, crm.schemas.contacts.read i crm.schemas.contacts.write. Prvo slanje pravi svojstva kontakta „WP Cortex“. Probno slanje pravi ili ažurira kontakt Test Lead (test@example.com) koji možete da izbrišete."
+
+#: src/Integrations/Builtin/HubSpot.php:444
+msgid "HubSpot refused the access token."
+msgstr "HubSpot je odbio pristupni token."
+
+#. translators: %s: HubSpot's message.
+#: src/Integrations/Builtin/HubSpot.php:447
+#, php-format
+msgid "The access token is missing a scope (crm.objects.contacts.read, crm.objects.contacts.write, crm.schemas.contacts.read, crm.schemas.contacts.write). %s"
+msgstr "Pristupnom tokenu nedostaje dozvola (crm.objects.contacts.read, crm.objects.contacts.write, crm.schemas.contacts.read, crm.schemas.contacts.write). %s"
+
+#. translators: %d: HTTP status code.
+#: src/Integrations/Builtin/HubSpot.php:450
+#, php-format
+msgid "HubSpot answered with HTTP status %d."
+msgstr "HubSpot je vratio HTTP status %d."
+
+#: src/Integrations/Builtin/Salesforce.php:100
+msgid "Creates a Salesforce lead for each new lead through Web-to-Lead, with campaign parameters and ad click IDs in the custom fields you map."
+msgstr "Za svakog novog potencijalnog klijenta pravi zapis u Salesforce-u preko Web-to-Lead, sa parametrima kampanje i identifikatorima klikova na oglase u povezanim prilagođenim poljima."
+
+#: src/Integrations/Builtin/Salesforce.php:112
+msgid "Organization ID"
+msgstr "ID organizacije"
+
+#: src/Integrations/Builtin/Salesforce.php:113
+msgid "Salesforce Setup > Company Information > Salesforce.com Organization ID (starts with 00D). Web-to-Lead must be on (Setup > Web-to-Lead). Send test lead creates a lead named Test Lead (test@example.com), which you can delete."
+msgstr "Salesforce Setup > Company Information > Salesforce.com Organization ID (počinje sa 00D). Uključite Web-to-Lead (Setup > Web-to-Lead). Probno slanje pravi klijenta Test Lead (test@example.com) kojeg možete da izbrišete."
+
+#: src/Integrations/Builtin/Salesforce.php:119
+msgid "This is a sandbox organization"
+msgstr "Ovo je organizacija u probnom okruženju"
+
+#: src/Integrations/Builtin/Salesforce.php:123
+msgid "Lead source"
+msgstr "Izvor potencijalnog klijenta"
+
+#: src/Integrations/Builtin/Salesforce.php:124
+msgid "Value of the Lead Source field of every lead. Leave empty to send none."
+msgstr "Vrednost polja Lead Source za svakog klijenta. Ostavite prazno ako ne želite da je šaljete."
+
+#: src/Integrations/Builtin/Salesforce.php:129
+msgid "Custom fields"
+msgstr "Prilagođena polja"
+
+#. translators: %s: list of value names.
+#: src/Integrations/Builtin/Salesforce.php:132
+#, php-format
+msgid "Optional. One per line: a value of the lead, \"=\", and the Salesforce field that receives it. Web-to-Lead identifies a custom field by its ID (Setup > Object Manager > Lead > Fields & Relationships > the field; the ID starting with 00N is in the address bar). Values: %s; the campaign parameters (utm_source, utm_medium, utm_campaign, …), the ad click IDs (gclid, msclkid, fbclid, …) and your extra parameters, all from the latest visit; add \"first_\" for the first visit (first_utm_source)."
+msgstr "Opciono. U svaki red unesite vrednost klijenta, znak „=“ i odredišno Salesforce polje. Web-to-Lead prepoznaje prilagođeno polje po ID-ju (Setup > Object Manager > Lead > Fields & Relationships > polje, ID počinje sa 00N i nalazi se u adresnoj traci). Vrednosti: %s, parametri kampanje (utm_source, utm_medium, utm_campaign, …), identifikatori klikova na oglase (gclid, msclkid, fbclid, …) i dodatni parametri poslednje posete. Za prvu posetu dodajte „first_“ (first_utm_source)."
+
+#: src/Integrations/Builtin/Salesforce.php:139
+msgid "Debug email"
+msgstr "Adresa e-pošte za dijagnostiku"
+
+#: src/Integrations/Builtin/Salesforce.php:140
+msgid "Optional, for setting up. Salesforce emails this address what it received for each lead and why a lead was not created. Salesforce does not tell the site when it drops a lead later (a validation rule, a duplicate rule or the daily Web-to-Lead limit), so the delivery log shows such a lead as sent. Empty it when everything works."
+msgstr "Opciono, tokom podešavanja. Salesforce na ovu adresu šalje primljene podatke za svakog klijenta i razlog ako zapis nije napravljen. Salesforce ne obaveštava sajt ako naknadno odbaci zapis (zbog provere ispravnosti, duplikata ili dnevnog ograničenja Web-to-Lead), pa je u evidenciji isporuke prikazan kao poslat. Ispraznite polje kada sve proradi."
+
+#: src/Integrations/Builtin/Salesforce.php:164
+msgid "Enter the Salesforce organization ID: 15 or 18 letters and digits starting with 00D."
+msgstr "Unesite ID Salesforce organizacije od 15 ili 18 slova i cifara koji počinje sa 00D."
+
+#: src/Integrations/Builtin/Salesforce.php:170
+msgid "The debug email is not an email address."
+msgstr "Adresa za dijagnostiku nije ispravna adresa e-pošte."
+
+#: src/Integrations/Builtin/Salesforce.php:195
+msgid "Web-to-Lead can only create leads, not update them."
+msgstr "Web-to-Lead može samo da napravi nove zapise o klijentima. Ažuriranje nije podržano."
+
+#. translators: %s: the line as entered.
+#: src/Integrations/Builtin/Salesforce.php:333
+#, php-format
+msgid "Custom fields: \"%s\" is not \"value = Salesforce field\" (for example gclid = 00N5g00000AbCdE)."
+msgstr "Prilagođena polja: „%s“ nije u obliku „vrednost = Salesforce polje“ (npr. gclid = 00N5g00000AbCdE)."
+
+#. translators: %d: HTTP status code.
+#: src/Integrations/Builtin/Salesforce.php:382
+#, php-format
+msgid "Salesforce answered with HTTP status %d."
+msgstr "Salesforce je vratio HTTP status %d."
+
+#. translators: %s: Salesforce's answer.
+#: src/Integrations/Builtin/Salesforce.php:391
+#, php-format
+msgid "Salesforce did not accept the lead. Check the organization ID, the sandbox setting and that Web-to-Lead is on. (%s)"
+msgstr "Salesforce nije prihvatio podatke o klijentu. Proverite ID organizacije, probno okruženje i da li je Web-to-Lead uključen. (%s)"
+
+#: src/Integrations/Builtin/Slack.php:52
+msgid "Posts each lead to a Slack channel, with its contact details, request, status, AI rating and source."
+msgstr "Šalje podatke o svakom potencijalnom klijentu na Slack kanal, uključujući kontakt, upit, status, AI ocenu i izvor."
+
+#: src/Integrations/Builtin/Slack.php:64
+msgid "Webhook URL"
+msgstr "URL za webhook"
+
+#: src/Integrations/Builtin/Slack.php:65
+msgid "URL of an incoming webhook of a Slack app (api.slack.com/apps > your app > Incoming Webhooks > Add New Webhook), which also chooses the channel. Anyone with this URL can post to that channel, so it is not shown again once saved."
+msgstr "URL dolaznog webhook-a Slack aplikacije (api.slack.com/apps > vaša aplikacija > Incoming Webhooks > Add New Webhook), gde birate i kanal. Svako ko ima ovaj URL može da šalje poruke na kanal, pa se posle čuvanja više ne prikazuje."
+
+#: src/Integrations/Builtin/Slack.php:82
+msgid "Enter the URL of a Slack incoming webhook (https://hooks.slack.com/services/…)."
+msgstr "Unesite URL dolaznog Slack webhook-a (https://hooks.slack.com/services/…)."
+
+#. translators: %s: Slack's error code.
+#: src/Integrations/Builtin/Slack.php:130
+#, php-format
+msgid "Slack no longer accepts this webhook (removed, or its channel is archived). Create a new one. %s"
+msgstr "Slack više ne prihvata ovaj webhook jer je uklonjen ili je kanal arhiviran. Napravite novi. %s"
+
+#. translators: 1: HTTP status code, 2: Slack's error code.
+#: src/Integrations/Builtin/Slack.php:134
+#, php-format
+msgid "Slack answered with HTTP status %1$d. %2$s"
+msgstr "Slack je vratio HTTP status %1$d. %2$s"
+
+#: src/Integrations/Builtin/Slack.php:153
+msgid "This is a test with a made-up lead. Messages for real leads look like this one."
+msgstr "Ovo je proba sa izmišljenim klijentom. Ovako izgledaju poruke za stvarne potencijalne klijente."
+
+#: src/Integrations/Builtin/Slack.php:181
+msgid "Open conversation"
+msgstr "Otvori razgovor"
+
+#: src/Integrations/Builtin/Webhook.php:32
+msgid "Webhook"
+msgstr "Webhook"
+
+#: src/Integrations/Builtin/Webhook.php:36
+msgid "Sends each lead as JSON to a URL, for Zapier, Make, n8n, a CRM that accepts webhooks or your own code."
+msgstr "Šalje podatke o svakom potencijalnom klijentu u JSON formatu na URL za Zapier, Make, n8n, CRM koji prihvata webhook pozive ili vaš kod."
+
+#: src/Integrations/Builtin/Webhook.php:48
+msgid "URL"
+msgstr "URL"
+
+#: src/Integrations/Builtin/Webhook.php:49
+msgid "HTTPS address that receives a POST request with the lead as JSON. Addresses on the local network are refused."
+msgstr "HTTPS adresa na koju se šalje POST zahtev sa podacima o klijentu u JSON formatu. Adrese u lokalnoj mreži nisu dozvoljene."
+
+#: src/Integrations/Builtin/Webhook.php:55
+msgid "Signing secret"
+msgstr "Tajna za potpisivanje"
+
+#: src/Integrations/Builtin/Webhook.php:56
+msgid "Optional. When set, the X-Cortex-Signature header holds \"sha256=\" followed by the HMAC-SHA256 of the request body with this secret, so the receiver can check that the request comes from this site."
+msgstr "Opciono. Ako unesete tajnu, zaglavlje X-Cortex-Signature sadrži „sha256=“ i HMAC-SHA256 tela zahteva izračunat pomoću te tajne. Primalac tako može da proveri da li zahtev dolazi sa ovog sajta."
+
+#: src/Integrations/Builtin/Webhook.php:71
+msgid "Enter an HTTPS URL."
+msgstr "Unesite HTTPS adresu."
+
+#. translators: %d: HTTP status code.
+#: src/Integrations/Builtin/Webhook.php:132
+#, php-format
+msgid "The URL answered with HTTP status %d."
+msgstr "URL je vratio HTTP status %d."
+
+#: src/Integrations/Dispatcher.php:152
+msgid "Fill in the required fields first."
+msgstr "Prvo popunite obavezna polja."
+
+#: src/Integrations/Dispatcher.php:178
+msgid "The integration did not report whether the lead was sent."
+msgstr "Integracija nije prijavila da li su podaci o klijentu poslati."
+
+#: src/Integrations/IntegrationRegistry.php:77
+msgid "Lead integrations must extend WPCortex\\Integrations\\Integration."
+msgstr "Integracije za potencijalne klijente moraju da naslede klasu WPCortex\\Integrations\\Integration."
+
+#. translators: 1: integration name, 2: reason.
+#: src/Integrations/IntegrationRegistry.php:191
+#, php-format
+msgid "%1$s was not switched on. %2$s"
+msgstr "Integracija %1$s nije uključena. %2$s"
+
+#. translators: %s: lead name.
+#: src/Integrations/LeadSummary.php:53
+#, php-format
+msgid "Test lead: %s"
+msgstr "Probni klijent: %s"
+
+#. translators: %s: lead name.
+#: src/Integrations/LeadSummary.php:58
+#, php-format
+msgid "Lead updated: %s"
+msgstr "Podaci o klijentu su ažurirani: %s"
+
+#. translators: %s: lead name.
+#: src/Integrations/LeadSummary.php:58
+msgid "Lead updated"
+msgstr "Podaci o klijentu su ažurirani"
+
+#. translators: %s: lead name.
+#: src/Integrations/LeadSummary.php:62
+#, php-format
+msgid "New lead: %s"
+msgstr "Novi potencijalni klijent: %s"
+
+#: src/Integrations/LeadSummary.php:73
+msgid "status"
+msgstr "status"
+
+#: src/Integrations/LeadSummary.php:74 src/Integrations/LeadSummary.php:111 assets/js/visitor-chats.js:732
+msgid "AI rating"
+msgstr "AI ocena"
+
+#: src/Integrations/LeadSummary.php:94
+msgid "Website"
+msgstr "Veb-sajt"
+
+#: src/Integrations/LeadSummary.php:112 assets/js/visitor-chats.js:733
+msgid "Intent"
+msgstr "Namera"
+
+#: src/Integrations/LeadSummary.php:113 assets/js/leads.js:629 assets/js/visitor-chats.js:734
+msgid "Interest"
+msgstr "Interesovanje"
+
+#: src/Integrations/LeadSummary.php:114 assets/js/visitor-chats.js:737
+msgid "Budget"
+msgstr "Budžet"
+
+#: src/Integrations/LeadSummary.php:115 assets/js/visitor-chats.js:738
+msgid "Timeline"
+msgstr "Rok"
+
+#: src/Integrations/LeadSummary.php:116 assets/js/visitor-chats.js:739
+msgid "Next step"
+msgstr "Sledeći korak"
+
+#: src/Integrations/LeadSummary.php:126 assets/js/visitor-chats.js:781
+msgid "Campaign"
+msgstr "Kampanja"
+
+#: src/Integrations/LeadSummary.php:127 assets/js/leads.js:588 assets/js/leads.js:628 assets/js/visitor-chats.js:798
+msgid "Landing page"
+msgstr "Odredišna stranica"
+
+#: src/Integrations/LeadSummary.php:128 assets/js/visitor-chats.js:799
+msgid "Referrer"
+msgstr "Prethodni sajt"
+
+#: src/Leads/Attribution.php:139
+msgid "Osano"
+msgstr "Osano"
+
+#: src/Leads/Attribution.php:140
+msgid "OneTrust"
+msgstr "OneTrust"
+
+#: src/Leads/Attribution.php:141
+msgid "Cookiebot"
+msgstr "Cookiebot"
+
+#: src/Leads/Attribution.php:142
+msgid "WP Consent API"
+msgstr "WP Consent API"
+
+#: src/Leads/Attribution.php:143
+msgid "None detected"
+msgstr "Nije otkriven"
+
+#: src/Leads/Attribution.php:154
+msgid "Paid search"
+msgstr "Plaćena pretraga"
+
+#: src/Leads/Attribution.php:155
+msgid "Paid social"
+msgstr "Plaćeni oglasi na društvenim mrežama"
+
+#: src/Leads/Attribution.php:156
+msgid "Display"
+msgstr "Baneri"
+
+#: src/Leads/Attribution.php:157
+msgid "Organic search"
+msgstr "Organska pretraga"
+
+#: src/Leads/Attribution.php:158
+msgid "Organic social"
+msgstr "Organske posete sa društvenih mreža"
+
+#: src/Leads/Attribution.php:159
+msgid "AI assistants"
+msgstr "AI asistenti"
+
+#: src/Leads/Attribution.php:161
+msgid "Affiliate"
+msgstr "Partnerski program"
+
+#: src/Leads/Attribution.php:162
+msgid "Referral"
+msgstr "Preporuka"
+
+#: src/Leads/Attribution.php:163
+msgid "Other campaigns"
+msgstr "Ostale kampanje"
+
+#: src/Leads/Attribution.php:164
+msgid "Direct"
+msgstr "Direktno"
+
+#: src/Leads/Attribution.php:165
+msgid "Unknown"
+msgstr "Nepoznato"
+
+#: src/Leads/LeadQualifier.php:58
+msgid "New business"
+msgstr "Novi posao"
+
+#: src/Leads/LeadQualifier.php:59
+msgid "Quote / pricing"
+msgstr "Ponuda ili cena"
+
+#: src/Leads/LeadQualifier.php:60
+msgid "Support"
+msgstr "Podrška"
+
+#: src/Leads/LeadQualifier.php:61
+msgid "Partnership"
+msgstr "Partnerstvo"
+
+#: src/Leads/LeadQualifier.php:62
+msgid "Job / career"
+msgstr "Posao ili karijera"
+
+#: src/Leads/LeadQualifier.php:63
+msgid "Information"
+msgstr "Informacije"
+
+#: src/Leads/LeadQualifier.php:79
+msgid "The conversation has no messages to rate."
+msgstr "U razgovoru nema poruka za ocenjivanje."
+
+#: src/Leads/LeadQualifier.php:113
+msgid "The AI model did not return a valid rating. Try again."
+msgstr "AI model nije vratio ispravnu ocenu. Pokušajte ponovo."
+
+#: src/Plugin.php:124
+msgid "This site offers a chat assistant that answers questions using an AI service. The messages you send in the chat are sent to that service to generate the answers."
+msgstr "Ovaj sajt nudi asistenta za čet koji odgovara na pitanja pomoću AI usluge. Poruke iz četa šalju se toj usluzi radi generisanja odgovora."
+
+#: src/Plugin.php:127
+msgid "If you report a problem with the site in the chat (for example a typo or a broken image), the report is stored on this site with the address of the page it is about, so that the site team can fix it."
+msgstr "Ako u četu prijavite problem sa sajtom (npr. grešku u kucanju ili neispravnu sliku), prijava se čuva na ovom sajtu sa adresom stranice na koju se odnosi kako bi tim mogao da otkloni problem."
+
+#: src/Plugin.php:131
+msgid "You can attach images to your chat messages, for example screenshots. They are sent to the AI service together with your message; if conversations are stored, they are stored with the conversation and deleted with it. Avoid sending images that show personal data you do not want to share."
+msgstr "Uz poruke možete priložiti slike, na primer snimke ekrana. Šalju se AI usluzi zajedno sa porukom. Ako se razgovori čuvaju, slike se čuvaju i brišu zajedno sa razgovorom. Izbegavajte slanje slika sa ličnim podacima koje ne želite da delite."
+
+#: src/Plugin.php:135
+msgid "Chat conversations are stored on this site so that the site team can read them. If you choose to leave contact details in the chat (such as your name, email address, phone number, address or website URL(s)), they are stored with the conversation and used only to get back to you. No cookie is stored."
+msgstr "Razgovori se čuvaju na ovom sajtu kako bi tim sajta mogao da ih pročita. Ako u četu ostavite podatke za kontakt (ime, adresu e-pošte, broj telefona, adresu ili veb-adrese), oni se čuvaju uz razgovor i koriste samo da bismo vam se javili. Kolačići se ne čuvaju."
+
+#: src/Plugin.php:138
+msgid "Your IP address is stored with the conversation to protect the chat from abuse and to help the site team handle your request."
+msgstr "Vaša IP adresa se čuva uz razgovor radi zaštite od zloupotrebe četa i da bi tim sajta lakše obradio vaš zahtev."
+
+#: src/Plugin.php:142
+msgid "If you leave contact details in the chat, they are passed on, with what you asked for and how you found the site, to the tools the site team uses to handle inquiries (for example its customer relationship management system)."
+msgstr "Ako u četu ostavite podatke za kontakt, oni se zajedno sa vašim upitom i podacima o tome kako ste pronašli sajt prosleđuju alatima koje tim sajta koristi za obradu upita (npr. sistemu za upravljanje odnosima sa klijentima)."
+
+#: src/Plugin.php:146
+msgid "If you accept marketing cookies (or the site asks for no consent), when you write in the chat the site also stores how you found it, to learn which of its marketing brings inquiries: the campaign parameters and ad click identifiers of the link you followed (such as utm_source or gclid), the website you came from, the page you arrived on, the pages you viewed during your visit, the number of visits, your device type, browser and language and, if the hosting provider reports it, your country."
+msgstr "Ako prihvatite marketinške kolačiće (ili sajt ne traži saglasnost), kada pišete u četu sajt beleži i kako ste ga pronašli da bi utvrdio koje marketinške aktivnosti donose upite. Čuvaju se parametri kampanje i identifikatori klikova na oglase iz veze koju ste pratili (npr. utm_source ili gclid), prethodni sajt, odredišna stranica, stranice pregledane tokom posete, broj poseta, vrsta uređaja, pregledač i jezik i, ako pružalac hostinga dostavi taj podatak, vaša država."
+
+#. translators: %d: number of days.
+#: src/Plugin.php:150
+#, php-format
+msgid "To credit a later visit to the campaign that first brought you, your browser's local storage keeps your first visit (its date, the page you arrived on, the website you came from and the campaign parameters) and the number of visits for %d days. This data stays in your browser and is only sent to the site if you write in the chat. If you decline or withdraw marketing consent, nothing is recorded and this data is removed from your browser; the chat still works."
+msgstr "Da bismo kasniju posetu pripisali kampanji koja vas je prvi put dovela na sajt, lokalno skladište pregledača čuva podatke o prvoj poseti (datum, odredišnu stranicu, prethodni sajt i parametre kampanje) i broj poseta tokom %d dana. Podaci ostaju u pregledaču i šalju se sajtu samo ako pišete u četu. Ako odbijete ili povučete saglasnost za marketing, ništa se ne beleži i ovi podaci se uklanjaju iz pregledača. Čet i dalje radi."
+
+#: src/Plugin.php:175
+msgid "WP Cortex paused automatic indexing because it could not verify private, writable storage. Check storage again or run Sync manually after verifying the directory."
+msgstr "WP Cortex je pauzirao automatsko indeksiranje jer nije mogao da potvrdi da je skladište privatno i da je upis dozvoljen. Ponovo proverite skladište ili ručno pokrenite sinhronizaciju nakon provere direktorijuma."
+
+#: src/Plugin.php:177
+msgid "Check storage"
+msgstr "Proveri skladište"
+
+#: src/Rest/ChatController.php:238
+msgid "Invalid skill proposal status."
+msgstr "Neispravan status predloga veštine."
+
+#: src/Rest/ChatController.php:258
+msgid "Skill proposal not found."
+msgstr "Predlog veštine nije pronađen."
+
+#: src/Rest/IntegrationController.php:68 src/Rest/LeadController.php:172
+msgid "Leads are turned off in Cortex > Settings > Leads."
+msgstr "Praćenje potencijalnih klijenata je isključeno u odeljku Cortex > Podešavanja > Potencijalni klijenti."
+
+#: src/Rest/IntegrationController.php:84
+msgid "Integration not found."
+msgstr "Integracija nije pronađena."
+
+#: src/Rest/IssueReportController.php:239
+msgid "Issue report not found."
+msgstr "Prijava problema nije pronađena."
+
+#: src/Rest/LeadController.php:290
+msgid "Lead not found."
+msgstr "Potencijalni klijent nije pronađen."
+
+#: src/Rest/LeadController.php:300
+msgid "Could not save the lead rating. Bulk rating stopped."
+msgstr "Čuvanje ocene klijenta nije uspelo. Grupno ocenjivanje je prekinuto."
+
+#: src/Rest/PublicChatController.php:138
+msgid "The chat is not available."
+msgstr "Čet nije dostupan."
+
+#: src/Rest/PublicChatController.php:161
+msgid "Images are not accepted in this chat."
+msgstr "Ovaj čet ne prihvata slike."
+
+#: src/Rest/PublicChatController.php:165
+msgid "You have sent too many messages. Please try again later."
+msgstr "Poslali ste previše poruka. Pokušajte kasnije."
+
+#: src/Rest/PublicChatController.php:169
+msgid "You have sent too many images. Please try again later or describe the problem in words."
+msgstr "Poslali ste previše slika. Pokušajte kasnije ili opišite problem rečima."
+
+#: src/Rest/PublicChatController.php:211
+msgid "Could not save the message. Please try again."
+msgstr "Čuvanje poruke nije uspelo. Pokušajte ponovo."
+
+#: src/Rest/SkillController.php:117
+msgid "Skills are turned off in Cortex > Settings > Admin chat > Skills."
+msgstr "Veštine su isključene u odeljku Cortex > Podešavanja > Administratorski čet > Veštine."
+
+#: src/Rest/VisitorChatController.php:253
+msgid "Image not found."
+msgstr "Slika nije pronađena."
+
+#. translators: %s: error message.
+#: src/Rest/VisitorChatController.php:362
+#, php-format
+msgid "The summary could not be generated, so nothing was sent: %s Uncheck \"Include an up-to-date summary\" to send without it."
+msgstr "Sažetak nije mogao da se generiše, pa ništa nije poslato: %s Isključite „Uključi ažuriran sažetak“ da biste poslali poruku bez njega."
+
+#: src/Storage/Storage.php:157
+msgid "set by WP_CORTEX_DATA_DIR"
+msgstr "podešeno pomoću WP_CORTEX_DATA_DIR"
+
+#: src/Storage/Storage.php:159
+msgid "WP Engine private directory (_wpeprivate)"
+msgstr "Privatni direktorijum WP Engine (_wpeprivate)"
+
+#: src/Storage/Storage.php:161
+msgid "Pantheon private directory (uploads/private)"
+msgstr "Privatni direktorijum Pantheon (uploads/private)"
+
+#: src/Storage/Storage.php:163
+msgid "outside the web root"
+msgstr "izvan glavnog veb-direktorijuma"
+
+#: src/Storage/Storage.php:165
+msgid "uploads directory"
+msgstr "direktorijum za otpremanje"
+
+#. translators: %s: data directory path.
+#: src/Storage/Storage.php:196
+#, php-format
+msgid "WP Cortex could not create its data directory: %s"
+msgstr "WP Cortex nije uspeo da napravi direktorijum sa podacima: %s"
+
+#: src/Update/PluginUpdater.php:124
+msgid "WP Cortex indexes WordPress content into protected local SQLite databases for structured search, full-text search, vector search and AI chat."
+msgstr "WP Cortex indeksira WordPress sadržaj u zaštićene lokalne SQLite baze za strukturiranu, tekstualnu i vektorsku pretragu i AI čet."
+
+#: src/Update/PluginUpdater.php:125
+msgid "Install the ZIP from the WordPress Plugins screen, activate WP Cortex, then open Cortex > Settings."
+msgstr "Instalirajte ZIP preko WordPress ekrana Dodaci, uključite WP Cortex i otvorite Cortex > Podešavanja."
+
+#: src/Update/PluginUpdater.php:137
+msgid "A local memory layer for WordPress content, search and AI chat."
+msgstr "Lokalna memorija za WordPress sadržaj, pretragu i AI čet."
+
+#: src/Update/PluginUpdater.php:303
+msgid "See the GitHub release for details."
+msgstr "Detalje potražite u izdanju na GitHub-u."
+
+#: wp-cortex.php:58
+msgid "WP Cortex requires the pdo_sqlite PHP extension. The plugin is inactive until it is available."
+msgstr "WP Cortex zahteva PHP proširenje pdo_sqlite. Dodatak je neaktivan dok proširenje ne bude dostupno."
+
+#: assets/js/chat.js:412 assets/js/issue-reports.js:345 assets/js/skills.js:79
+msgid "Edit"
+msgstr "Uredi"
+
+#: assets/js/chat.js:417
+msgid "View"
+msgstr "Pogledaj"
+
+#: assets/js/chat.js:467
+msgid "Skill proposal dismissed."
+msgstr "Predlog veštine je odbačen."
+
+#: assets/js/chat.js:467
+msgid "Skill already saved."
+msgstr "Veština je već sačuvana."
+
+#: assets/js/chat.js:467 assets/js/chat.js:566 assets/js/skills.js:151
+msgid "Skill saved."
+msgstr "Veština je sačuvana."
+
+#: assets/js/chat.js:470 assets/js/chat.js:531
+msgid "Manage skills"
+msgstr "Upravljaj veštinama"
+
+#: assets/js/chat.js:493
+msgid "Update this skill?"
+msgstr "Ažurirati ovu veštinu?"
+
+#: assets/js/chat.js:493
+msgid "Save as a skill?"
+msgstr "Sačuvati kao veštinu?"
+
+#: assets/js/chat.js:515
+msgid "Update skill"
+msgstr "Ažuriraj veštinu"
+
+#: assets/js/chat.js:543
+msgid "Not saved."
+msgstr "Nije sačuvano."
+
+#: assets/js/chat.js:546
+msgid "Could not remember this decision."
+msgstr "Pamćenje odluke nije uspelo."
+
+#: assets/js/chat.js:571
+msgid "Skill saved. This card will be finalized when the conversation is reloaded."
+msgstr "Veština je sačuvana. Kartica će se ažurirati pri ponovnom učitavanju razgovora."
+
+#: assets/js/chat.js:575 assets/js/chat.js:1479 assets/js/chat.js:1910 assets/js/issue-reports.js:73 assets/js/leads.js:98 assets/js/skills.js:47 assets/js/visitor-chats.js:120
+msgid "Something went wrong."
+msgstr "Došlo je do greške."
+
+#: assets/js/chat.js:842
+msgid "The change could not be applied: the post is no longer open in the editor."
+msgstr "Izmena nije primenjena jer objava više nije otvorena u uređivaču."
+
+#: assets/js/chat.js:865
+msgid "The change could not be applied in the editor."
+msgstr "Izmena nije mogla da se primeni u uređivaču."
+
+#: assets/js/chat.js:871
+#, js-format
+msgid "Changed in the editor: %s. Review the changes and save the post to keep them."
+msgstr "Izmenjeno u uređivaču: %s. Pregledajte izmene i sačuvajte objavu da ih zadržite."
+
+#: assets/js/chat.js:1028
+msgid "Content changed in the editor. Review the changes and save the post to keep them."
+msgstr "Sadržaj je izmenjen u uređivaču. Pregledajte izmene i sačuvajte objavu da ih zadržite."
+
+#: assets/js/chat.js:1029
+msgid "The block is selected in the editor."
+msgstr "Blok je izabran u uređivaču."
+
+#. translators: %d: number of changes
+#: assets/js/chat.js:1032
+#, js-format
+msgid "%d changes could not be applied: their blocks no longer exist, or the editor does not allow the block in that place."
+msgstr "Broj neprimenjenih izmena: %d. Blokovi više ne postoje ili ih uređivač ne dozvoljava na tom mestu."
+
+#: assets/js/chat.js:1218
+msgid "The post is scheduled."
+msgstr "Objava je zakazana."
+
+#: assets/js/chat.js:1218
+msgid "The post is published."
+msgstr "Objava je objavljena."
+
+#: assets/js/chat.js:1221
+msgid "The post is saved as pending review."
+msgstr "Objava je sačuvana i čeka pregled."
+
+#: assets/js/chat.js:1221
+msgid "The post is switched to draft and saved."
+msgstr "Objava je vraćena u nacrte i sačuvana."
+
+#: assets/js/chat.js:1224
+msgid "The post is updated; the changes are live."
+msgstr "Objava je ažurirana. Izmene su vidljive na sajtu."
+
+#: assets/js/chat.js:1226
+msgid "The draft is saved."
+msgstr "Nacrt je sačuvan."
+
+#: assets/js/chat.js:1226
+msgid "The post is saved."
+msgstr "Objava je sačuvana."
+
+#: assets/js/chat.js:1241
+msgid "The post was not saved: it is no longer open in the editor."
+msgstr "Objava nije sačuvana jer više nije otvorena u uređivaču."
+
+#: assets/js/chat.js:1248
+msgid "Choose a later publication time and request a new schedule."
+msgstr "Izaberite kasniji termin objavljivanja i zatražite novo zakazivanje."
+
+#: assets/js/chat.js:1269
+msgid "The post was not saved: some blocks are invalid (\"Block contains unexpected or invalid content\"). Ask the assistant to recover, remove or show them, or fix them in the editor."
+msgstr "Objava nije sačuvana jer su neki blokovi neispravni („Blok sadrži neočekivan ili neispravan sadržaj“). Zatražite od asistenta da ih oporavi, ukloni ili prikaže ili ih popravite u uređivaču."
+
+#: assets/js/chat.js:1272
+msgid "The post was not saved: this change affects the published post and needs your confirmation. Ask again to get a confirmation card."
+msgstr "Objava nije sačuvana jer izmena utiče na objavljeni sadržaj i zahteva potvrdu. Ponovite zahtev da dobijete karticu za potvrdu."
+
+#: assets/js/chat.js:1275
+msgid "The post was not saved: another user is editing it."
+msgstr "Objava nije sačuvana jer je uređuje drugi korisnik."
+
+#: assets/js/chat.js:1278
+msgid "The post is already being saved. Try again in a moment."
+msgstr "Čuvanje objave je već u toku. Pokušajte ponovo za trenutak."
+
+#: assets/js/chat.js:1281
+msgid "The post was not saved: it has no title or content yet."
+msgstr "Objava nije sačuvana jer još nema naslov ili sadržaj."
+
+#: assets/js/chat.js:1284
+msgid "The post could not be saved from the chat. Save it in the editor."
+msgstr "Čuvanje objave iz četa nije uspelo. Sačuvajte je u uređivaču."
+
+#: assets/js/chat.js:1293
+msgid "The post could not be saved. Check the notices in the editor."
+msgstr "Čuvanje objave nije uspelo. Proverite obaveštenja u uređivaču."
+
+#: assets/js/chat.js:1299
+msgid "Saving the post…"
+msgstr "Čuvanje objave…"
+
+#. translators: %s: saved WordPress post status
+#: assets/js/chat.js:1323
+#, js-format
+msgid "WordPress saved the post with an unexpected status of %s. Check the editor."
+msgstr "WordPress je sačuvao objavu sa neočekivanim statusom „%s“. Proverite uređivač."
+
+#: assets/js/chat.js:1347
+msgid "No preview: the post is no longer open in the editor."
+msgstr "Pregled nije dostupan jer objava više nije otvorena u uređivaču."
+
+#: assets/js/chat.js:1358
+msgid "The preview could not be prepared. Use the Preview button of the editor."
+msgstr "Priprema pregleda nije uspela. Koristite dugme za pregled u uređivaču."
+
+#: assets/js/chat.js:1361
+msgid "The preview is ready:"
+msgstr "Pregled je spreman:"
+
+#: assets/js/chat.js:1362
+msgid "Open preview"
+msgstr "Otvori pregled"
+
+#: assets/js/chat.js:1401
+msgid "Sent to the editor."
+msgstr "Poslato uređivaču."
+
+#: assets/js/chat.js:1401
+msgid "Done."
+msgstr "Gotovo."
+
+#: assets/js/chat.js:1403
+msgid "Cancelled."
+msgstr "Otkazano."
+
+#: assets/js/chat.js:1405 assets/js/chat.js:1464
+msgid "Running…"
+msgstr "Izvršavanje…"
+
+#. translators: %s: error message
+#: assets/js/chat.js:1408
+#, js-format
+msgid "Failed: %s"
+msgstr "Neuspešno: %s"
+
+#: assets/js/chat.js:1409
+msgid "unknown error"
+msgstr "nepoznata greška"
+
+#: assets/js/chat.js:1422
+msgid "Run this action?"
+msgstr "Pokrenuti ovu radnju?"
+
+#: assets/js/chat.js:1446
+msgid "Run"
+msgstr "Pokreni"
+
+#: assets/js/chat.js:1456
+msgid "Some edits failed. Cancel this card and request a new save after review."
+msgstr "Neke izmene nisu uspele. Otkažite ovu karticu i zatražite novo čuvanje posle pregleda."
+
+#: assets/js/chat.js:1527
+msgid "Ask me about your site content, for example: find posts about a topic without a meta description."
+msgstr "Pitajte me o sadržaju sajta. Na primer, zatražite da pronađem objave o nekoj temi kojima nedostaje meta opis."
+
+#: assets/js/chat.js:1545 assets/js/public-chat.js:259
+msgid "Thinking…"
+msgstr "Razmišljam…"
+
+#: assets/js/chat.js:1563 assets/js/chat.js:1973 assets/js/public-chat.js:857
+msgid "New conversation"
+msgstr "Novi razgovor"
+
+#: assets/js/chat.js:1567
+msgid "Untitled"
+msgstr "Bez naslova"
+
+#: assets/js/chat.js:1597
+msgid "Could not load the conversation."
+msgstr "Učitavanje razgovora nije uspelo."
+
+#: assets/js/chat.js:1618
+msgid "Delete this conversation?"
+msgstr "Izbrisati ovaj razgovor?"
+
+#: assets/js/chat.js:1625
+msgid "Could not delete the conversation."
+msgstr "Brisanje razgovora nije uspelo."
+
+#: assets/js/chat.js:1694
+#, js-format
+msgid "Switched to the “%s” tab."
+msgstr "Otvorena je kartica „%s“."
+
+#: assets/js/chat.js:1696
+#, js-format
+msgid "The “%s” tab was not found on this page."
+msgstr "Kartica „%s“ nije pronađena na ovoj stranici."
+
+#: assets/js/chat.js:1763
+msgid "Some edits failed. Review the post in the editor before requesting a new save or preview."
+msgstr "Neke izmene nisu uspele. Pregledajte objavu u uređivaču pre nego što ponovo zatražite čuvanje ili pregled."
+
+#. translators: %s: post title or admin screen name
+#: assets/js/chat.js:1824
+#, js-format
+msgid "Opening “%s”…"
+msgstr "Otvaram „%s“…"
+
+#: assets/js/chat.js:1842
+msgid "The page was not reloaded because it has unsaved changes. Save them first."
+msgstr "Stranica nije ponovo učitana jer ima nesačuvane izmene. Prvo ih sačuvajte."
+
+#: assets/js/chat.js:1846
+msgid "Reloading the page…"
+msgstr "Ponovno učitavanje stranice…"
+
+#: assets/js/chat.js:1947
+msgid "Toggle Cortex chat"
+msgstr "Prikaži ili sakrij Cortex čet"
+
+#: assets/js/chat.js:1948
+msgid "Drag to move the chat"
+msgstr "Prevucite da pomerite čet"
+
+#: assets/js/chat.js:1967
+msgid "Cortex chat"
+msgstr "Cortex čet"
+
+#: assets/js/chat.js:1984
+msgid "New chat"
+msgstr "Novi čet"
+
+#: assets/js/chat.js:1986 assets/js/public-chat.js:858
+msgid "Close"
+msgstr "Zatvori"
+
+#: assets/js/chat.js:1994
+msgid "Ask about your content…"
+msgstr "Pitajte o svom sadržaju…"
+
+#: assets/js/chat.js:2013
+msgid "Drag to resize, double-click to reset"
+msgstr "Prevucite za promenu veličine, dvaput kliknite za vraćanje na početnu veličinu"
+
+#: assets/js/indexing.js:116
+msgid "Statistics are unavailable."
+msgstr "Statistika nije dostupna."
+
+#: assets/js/indexing.js:147
+msgid "Running"
+msgstr "U toku"
+
+#: assets/js/indexing.js:148
+msgid "Paused"
+msgstr "Pauzirano"
+
+#: assets/js/indexing.js:149
+msgid "Completed"
+msgstr "Završeno"
+
+#: assets/js/indexing.js:150
+msgid "Cancelled"
+msgstr "Otkazano"
+
+#: assets/js/indexing.js:153 assets/js/visitor-chats.js:163
+msgid "Idle"
+msgstr "Miruje"
+
+#: assets/js/indexing.js:166
+#, js-format
+msgid "Post #%d"
+msgstr "Objava br. %d"
+
+#: assets/js/indexing.js:190
+#, js-format
+msgid "%1$s / %2$s posts"
+msgstr "%1$s / %2$s objava"
+
+#: assets/js/indexing.js:191
+msgid "No indexing run yet."
+msgstr "Indeksiranje još nije pokrenuto."
+
+#: assets/js/indexing.js:219
+#, js-format
+msgid "Eligible posts: %s"
+msgstr "Objave za indeksiranje: %s"
+
+#: assets/js/indexing.js:277
+msgid "Could not load the indexing status."
+msgstr "Učitavanje statusa indeksiranja nije uspelo."
+
+#: assets/js/indexing.js:296
+msgid "Could not start indexing."
+msgstr "Pokretanje indeksiranja nije uspelo."
+
+#: assets/js/indexing.js:309
+msgid "This deletes both index databases and indexes all content again. Continue?"
+msgstr "Ovim se brišu obe baze indeksa i sav sadržaj se indeksira ponovo. Nastaviti?"
+
+#: assets/js/indexing.js:328
+msgid "Could not pause."
+msgstr "Pauziranje nije uspelo."
+
+#: assets/js/indexing.js:332
+msgid "Could not resume."
+msgstr "Nastavak nije uspeo."
+
+#: assets/js/indexing.js:336
+msgid "Could not cancel."
+msgstr "Otkazivanje nije uspelo."
+
+#: assets/js/integrations.js:43 assets/js/visitor-chats.js:904
+msgid "Sending…"
+msgstr "Slanje…"
+
+#: assets/js/integrations.js:50
+msgid "Test lead sent."
+msgstr "Probni podaci o klijentu su poslati."
+
+#: assets/js/integrations.js:53
+msgid "The test lead could not be sent."
+msgstr "Slanje probnih podataka o klijentu nije uspelo."
+
+#: assets/js/issue-reports.js:162 assets/js/visitor-chats.js:497
+msgid "Loading image…"
+msgstr "Učitavanje slike…"
+
+#: assets/js/issue-reports.js:168 assets/js/visitor-chats.js:503
+msgid "Image attached by the visitor"
+msgstr "Slika koju je priložio posetilac"
+
+#: assets/js/issue-reports.js:171 assets/js/visitor-chats.js:506
+msgid "Open the full image"
+msgstr "Otvori celu sliku"
+
+#: assets/js/issue-reports.js:174 assets/js/visitor-chats.js:509
+msgid "The image is no longer available."
+msgstr "Slika više nije dostupna."
+
+#: assets/js/issue-reports.js:189 assets/js/leads.js:666 assets/js/visitor-chats.js:269
+msgid "All"
+msgstr "Sve"
+
+#: assets/js/issue-reports.js:213 assets/js/visitor-chats.js:295
+#, js-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s stavka"
+msgstr[1] "%s stavke"
+msgstr[2] "%s stavki"
+
+#: assets/js/issue-reports.js:229 assets/js/leads.js:707 assets/js/visitor-chats.js:311
+msgid "Previous page"
+msgstr "Prethodna stranica"
+
+#: assets/js/issue-reports.js:230 assets/js/leads.js:708 assets/js/visitor-chats.js:312
+#, js-format
+msgid "%1$d of %2$d"
+msgstr "%1$d od %2$d"
+
+#: assets/js/issue-reports.js:231 assets/js/leads.js:709 assets/js/visitor-chats.js:313
+msgid "Next page"
+msgstr "Sledeća stranica"
+
+#: assets/js/issue-reports.js:259
+msgid "For example: fixed in the page text."
+msgstr "Na primer: Ispravljeno u tekstu stranice."
+
+#: assets/js/issue-reports.js:270 assets/js/visitor-chats.js:1161
+msgid "Note saved."
+msgstr "Beleška je sačuvana."
+
+#: assets/js/issue-reports.js:290
+#, js-format
+msgid "Select report %d"
+msgstr "Izaberi prijavu br. %d"
+
+#: assets/js/issue-reports.js:312
+msgid "Report marked as resolved."
+msgstr "Prijava je označena kao rešena."
+
+#: assets/js/issue-reports.js:317
+msgid "Report dismissed."
+msgstr "Prijava je odbačena."
+
+#: assets/js/issue-reports.js:322
+msgid "Report reopened."
+msgstr "Prijava je ponovo otvorena."
+
+#: assets/js/issue-reports.js:325
+msgid "Edit note"
+msgstr "Uredi belešku"
+
+#: assets/js/issue-reports.js:325
+msgid "Add note"
+msgstr "Dodaj belešku"
+
+#: assets/js/issue-reports.js:332
+msgid "View conversation"
+msgstr "Pogledaj razgovor"
+
+#: assets/js/issue-reports.js:377
+msgid "No reports match."
+msgstr "Nema odgovarajućih prijava."
+
+#: assets/js/issue-reports.js:377
+msgid "No reports here."
+msgstr "Ovde nema prijava."
+
+#: assets/js/issue-reports.js:378
+msgid "No issue reports yet."
+msgstr "Još nema prijava problema."
+
+#: assets/js/issue-reports.js:447
+msgid "Delete this report? This cannot be undone."
+msgstr "Izbrisati ovu prijavu? Ova radnja je nepovratna."
+
+#: assets/js/issue-reports.js:452
+msgid "Report deleted."
+msgstr "Prijava je izbrisana."
+
+#: assets/js/issue-reports.js:473
+#, js-format
+msgid "Delete %d report? This cannot be undone."
+msgid_plural "Delete %d reports? This cannot be undone."
+msgstr[0] "Izbrisati %d prijavu? Ova radnja je nepovratna."
+msgstr[1] "Izbrisati %d prijave? Ova radnja je nepovratna."
+msgstr[2] "Izbrisati %d prijava? Ova radnja je nepovratna."
+
+#: assets/js/issue-reports.js:479
+#, js-format
+msgid "%d report updated."
+msgid_plural "%d reports updated."
+msgstr[0] "Ažurirana je %d prijava."
+msgstr[1] "Ažurirane su %d prijave."
+msgstr[2] "Ažurirano je %d prijava."
+
+#: assets/js/leads.js:197
+msgid "pts"
+msgstr "poena"
+
+#: assets/js/leads.js:199
+msgid "new"
+msgstr "novi"
+
+#: assets/js/leads.js:210
+msgid "Visitors who left a way to reach them"
+msgstr "Posetioci koji su ostavili podatke za kontakt"
+
+#: assets/js/leads.js:211 assets/js/leads.js:282 assets/js/leads.js:395
+msgid "Conversations"
+msgstr "Razgovori"
+
+#: assets/js/leads.js:211
+msgid "Visitor chats started"
+msgstr "Započeti razgovori sa posetiocima"
+
+#: assets/js/leads.js:212
+msgid "Chat to lead rate"
+msgstr "Stopa konverzije razgovora"
+
+#: assets/js/leads.js:212
+msgid "Leads per conversation"
+msgstr "Potencijalni klijenti po razgovoru"
+
+#: assets/js/leads.js:213
+msgid "Hot leads"
+msgstr "Veoma zainteresovani klijenti"
+
+#: assets/js/leads.js:213
+msgid "Rated hot by AI"
+msgstr "AI ocena visoke zainteresovanosti"
+
+#: assets/js/leads.js:214
+msgid "Days to lead"
+msgstr "Dani do konverzije"
+
+#: assets/js/leads.js:214
+msgid "Average from first visit to contact"
+msgstr "Prosek od prve posete do kontakta"
+
+#: assets/js/leads.js:219
+#, js-format
+msgid "vs previous %d days"
+msgstr "u odnosu na prethodnih %d dana"
+
+#: assets/js/leads.js:304
+msgid "Conversations and leads over time"
+msgstr "Razgovori i potencijalni klijenti tokom vremena"
+
+#: assets/js/leads.js:373
+#, js-format
+msgid "Week of %s"
+msgstr "Nedelja od %s"
+
+#: assets/js/leads.js:376 assets/js/leads.js:475
+#, js-format
+msgid "Conversations: %s"
+msgstr "Razgovori: %s"
+
+#: assets/js/leads.js:377 assets/js/leads.js:474
+#, js-format
+msgid "Leads: %s"
+msgstr "Potencijalni klijenti: %s"
+
+#: assets/js/leads.js:378 assets/js/leads.js:476
+#, js-format
+msgid "Chat to lead rate: %s"
+msgstr "Stopa konverzije razgovora: %s"
+
+#: assets/js/leads.js:393
+msgid "Show as table"
+msgstr "Prikaži kao tabelu"
+
+#: assets/js/leads.js:457
+msgid "No data for this period yet."
+msgstr "Još nema podataka za ovaj period."
+
+#: assets/js/leads.js:471 assets/js/leads.js:527 assets/js/leads.js:691
+#, js-format
+msgid "%s lead"
+msgid_plural "%s leads"
+msgstr[0] "%s potencijalni klijent"
+msgstr[1] "%s potencijalna klijenta"
+msgstr[2] "%s potencijalnih klijenata"
+
+#: assets/js/leads.js:480
+msgid "Lead counts use the conversion date. Rates show the share of conversations started in each group that converted by the end of the report period."
+msgstr "Broj klijenata se računa po datumu konverzije. Stope prikazuju udeo razgovora započetih u svakoj grupi koji su doveli do konverzije do kraja izveštajnog perioda."
+
+#: assets/js/leads.js:509
+#, js-format
+msgid "%1$s of %2$s leads (%3$s)"
+msgstr "%1$s od %2$s potencijalnih klijenata (%3$s)"
+
+#: assets/js/leads.js:520
+msgid "What leads want"
+msgstr "Šta klijenti žele"
+
+#: assets/js/leads.js:532
+#, js-format
+msgid "%s lead is not rated yet."
+msgid_plural "%s leads are not rated yet."
+msgstr[0] "%s potencijalni klijent još nije ocenjen."
+msgstr[1] "%s potencijalna klijenta još nisu ocenjena."
+msgstr[2] "%s potencijalnih klijenata još nije ocenjeno."
+
+#: assets/js/leads.js:533
+msgid "Rate them with AI"
+msgstr "Oceni pomoću AI"
+
+#: assets/js/leads.js:565
+msgid "Source / medium · campaign"
+msgstr "Izvor / medij · kampanja"
+
+#: assets/js/leads.js:565 assets/js/leads.js:588
+msgid "Chats"
+msgstr "Razgovori"
+
+#: assets/js/leads.js:565 assets/js/leads.js:588
+msgid "Rate"
+msgstr "Stopa"
+
+#: assets/js/leads.js:626
+msgid "Received"
+msgstr "Primljeno"
+
+#: assets/js/leads.js:726 assets/js/visitor-chats.js:747
+msgid "Rate again"
+msgstr "Oceni ponovo"
+
+#: assets/js/leads.js:726 assets/js/leads.js:736 assets/js/visitor-chats.js:747
+msgid "Rate with AI"
+msgstr "Oceni pomoću AI"
+
+#: assets/js/leads.js:730 assets/js/visitor-chats.js:752
+msgid "Rating…"
+msgstr "Ocenjivanje…"
+
+#: assets/js/leads.js:744 assets/js/visitor-chats.js:715
+msgid "Lead status"
+msgstr "Status potencijalnog klijenta"
+
+#: assets/js/leads.js:807
+#, js-format
+msgid "First visit: %s"
+msgstr "Prva poseta: %s"
+
+#: assets/js/leads.js:816
+#, js-format
+msgid "%d visit"
+msgid_plural "%d visits"
+msgstr[0] "%d poseta"
+msgstr[1] "%d posete"
+msgstr[2] "%d poseta"
+
+#: assets/js/leads.js:827
+#, js-format
+msgid "Lead #%d"
+msgstr "Potencijalni klijent br. %d"
+
+#: assets/js/leads.js:856
+msgid "Conversation continued"
+msgstr "Razgovor je nastavljen"
+
+#: assets/js/leads.js:878
+msgid "No leads match."
+msgstr "Nema odgovarajućih klijenata."
+
+#: assets/js/leads.js:878
+msgid "No leads in this period yet. A visitor becomes a lead when they leave an email address, phone number, postal address or website in the visitor chat."
+msgstr "Još nema potencijalnih klijenata u ovom periodu. Posetilac postaje potencijalni klijent kada u četu ostavi adresu e-pošte, telefon, poštansku adresu ili veb-sajt."
+
+#: assets/js/leads.js:916
+#, js-format
+msgid "Rating leads… %d done"
+msgstr "Ocenjivanje klijenata… Završeno: %d"
+
+#: assets/js/leads.js:920
+msgid "Bulk rating stopped because a lead is still unrated after saving."
+msgstr "Grupno ocenjivanje je zaustavljeno jer je klijent i posle čuvanja ostao neocenjen."
+
+#: assets/js/leads.js:931
+#, js-format
+msgid "%d lead rated."
+msgid_plural "%d leads rated."
+msgstr[0] "Ocenjen je %d potencijalni klijent."
+msgstr[1] "Ocenjena su %d potencijalna klijenta."
+msgstr[2] "Ocenjeno je %d potencijalnih klijenata."
+
+#: assets/js/leads.js:931
+msgid "Every lead is already rated."
+msgstr "Svi potencijalni klijenti su već ocenjeni."
+
+#: assets/js/leads.js:1016
+#, js-format
+msgid "Only the first %1$s of %2$s leads were exported. Narrow the filters to export the rest."
+msgstr "Izvezeno je samo prvih %1$s od ukupno %2$s potencijalnih klijenata. Suzite izbor pomoću filtera da izvezete ostale."
+
+#: assets/js/leads.js:1027
+msgid "All channels"
+msgstr "Svi kanali"
+
+#: assets/js/public-chat.js:162
+msgid "Attached image"
+msgstr "Priložena slika"
+
+#: assets/js/public-chat.js:165
+msgid "Image"
+msgstr "Slika"
+
+#: assets/js/public-chat.js:222 assets/js/visitor-chats.js:544
+msgid "Page reloaded"
+msgstr "Stranica je ponovo učitana"
+
+#: assets/js/public-chat.js:302
+msgid "Please use a PNG, JPEG, WebP or GIF image."
+msgstr "Koristite sliku u formatu PNG, JPEG, WebP ili GIF."
+
+#: assets/js/public-chat.js:347
+msgid "Image to send"
+msgstr "Slika za slanje"
+
+#: assets/js/public-chat.js:351 assets/js/public-chat.js:352
+msgid "Remove image"
+msgstr "Ukloni sliku"
+
+#: assets/js/public-chat.js:401
+msgid "Attach an image"
+msgstr "Priloži sliku"
+
+#: assets/js/public-chat.js:402
+msgid "Attach an image (you can also paste a screenshot)"
+msgstr "Priloži sliku (možete i nalepiti snimak ekrana)"
+
+#: assets/js/public-chat.js:722
+msgid "Sorry, something went wrong. Please try again."
+msgstr "Došlo je do greške. Pokušajte ponovo."
+
+#: assets/js/public-chat.js:836 assets/js/public-chat.js:853
+msgid "Chat"
+msgstr "Čet"
+
+#: assets/js/settings.js:96
+msgid "Without tool calling"
+msgstr "Bez poziva alata"
+
+#: assets/js/settings.js:192
+msgid "Select a provider to choose a model"
+msgstr "Izaberite provajdera da biste izabrali model"
+
+#: assets/js/settings.js:209
+msgid "Loading models…"
+msgstr "Učitavanje modela…"
+
+#. translators: 1: number of models, 2: cached or fresh.
+#: assets/js/settings.js:222
+#, js-format
+msgid "%1$d models · %2$s"
+msgstr "Broj modela: %1$d · %2$s"
+
+#: assets/js/settings.js:224
+msgid "cached"
+msgstr "iz keša"
+
+#: assets/js/settings.js:224
+msgid "fresh"
+msgstr "osveženo"
+
+#: assets/js/settings.js:231
+msgid "Could not load the model list."
+msgstr "Učitavanje spiska modela nije uspelo."
+
+#: assets/js/settings.js:417
+msgid "Changing the language will discard unsaved settings. Continue?"
+msgstr "Promenom jezika gubite nesačuvane izmene podešavanja. Nastaviti?"
+
+#: assets/js/skills.js:83
+msgid "Deactivate"
+msgstr "Isključi"
+
+#: assets/js/skills.js:83
+msgid "Activate"
+msgstr "Uključi"
+
+#: assets/js/skills.js:93
+msgid "User"
+msgstr "Korisnik"
+
+#: assets/js/skills.js:98
+msgid "Inactive"
+msgstr "Neaktivno"
+
+#: assets/js/skills.js:108
+msgid "No skills yet. Add one, or ask the assistant in the chat to remember how it did something."
+msgstr "Još nema veština. Dodajte veštinu ili zamolite asistenta u četu da zapamti kako je nešto uradio."
+
+#: assets/js/skills.js:135
+#, js-format
+msgid "Edit skill “%s”"
+msgstr "Uredi veštinu „%s“"
+
+#: assets/js/skills.js:161
+#, js-format
+msgid "Delete the skill “%s”?"
+msgstr "Izbrisati veštinu „%s“?"
+
+#: assets/js/skills.js:165
+msgid "Skill deleted."
+msgstr "Veština je izbrisana."
+
+#: assets/js/storage.js:27
+msgid "Hide data directory"
+msgstr "Sakrij direktorijum sa podacima"
+
+#: assets/js/storage.js:45
+msgid "Data directory"
+msgstr "Direktorijum sa podacima"
+
+#: assets/js/storage.js:53
+msgid "Blocked, files are not listed"
+msgstr "Blokirano, spisak fajlova nije vidljiv"
+
+#: assets/js/storage.js:54
+msgid "Reachable, but files are not listed"
+msgstr "Dostupno, ali spisak fajlova nije vidljiv"
+
+#: assets/js/storage.js:55
+msgid "Publicly reachable, the file list is visible!"
+msgstr "Javno dostupno, spisak fajlova je vidljiv!"
+
+#: assets/js/storage.js:56 assets/js/storage.js:62
+msgid "Could not be tested"
+msgstr "Provera nije bila moguća"
+
+#: assets/js/storage.js:59
+msgid "Not downloadable"
+msgstr "Preuzimanje nije moguće"
+
+#: assets/js/storage.js:60
+msgid "Publicly downloadable!"
+msgstr "Javno dostupno za preuzimanje!"
+
+#: assets/js/storage.js:61
+msgid "Not created yet"
+msgstr "Još nije napravljeno"
+
+#: assets/js/storage.js:77
+msgid "Not publicly accessible"
+msgstr "Nije javno dostupno"
+
+#: assets/js/storage.js:78
+msgid "Outside the web root, not publicly accessible"
+msgstr "Izvan glavnog veb-direktorijuma, nije javno dostupno"
+
+#: assets/js/storage.js:79
+msgid "Publicly accessible!"
+msgstr "Javno dostupno!"
+
+#: assets/js/storage.js:80
+msgid "Public access could not be fully tested"
+msgstr "Javni pristup nije mogao u potpunosti da se proveri"
+
+#: assets/js/storage.js:103
+#, js-format
+msgid "Checked %s."
+msgstr "Provereno %s."
+
+#: assets/js/storage.js:114
+msgid "The check failed."
+msgstr "Provera nije uspela."
+
+#: assets/js/visitor-chats.js:140
+msgid "just now"
+msgstr "upravo sada"
+
+#: assets/js/visitor-chats.js:143
+#, js-format
+msgid "%d minute ago"
+msgid_plural "%d minutes ago"
+msgstr[0] "pre %d minut"
+msgstr[1] "pre %d minuta"
+msgstr[2] "pre %d minuta"
+
+#: assets/js/visitor-chats.js:182
+msgid "The visitor has the chat open right now: the conversation may still be in progress."
+msgstr "Posetilac trenutno ima otvoren čet. Razgovor je možda još u toku."
+
+#: assets/js/visitor-chats.js:183
+#, js-format
+msgid "The visitor wrote %s: the conversation may still be in progress."
+msgstr "Posetilac je pisao %s. Razgovor je možda još u toku."
+
+#: assets/js/visitor-chats.js:187
+#, js-format
+msgid "The visitor closed the chat or left the page %s and may come back."
+msgstr "Posetilac je zatvorio čet ili napustio stranicu %s i možda će se vratiti."
+
+#: assets/js/visitor-chats.js:188
+#, js-format
+msgid "No activity since %s: the visitor may come back."
+msgstr "Nema aktivnosti od %s. Posetilac će se možda vratiti."
+
+#: assets/js/visitor-chats.js:190
+#, js-format
+msgid "Conversation ended: no activity since %s."
+msgstr "Razgovor je završen. Nema aktivnosti od %s."
+
+#: assets/js/visitor-chats.js:227
+msgid "Read"
+msgstr "Pročitano"
+
+#: assets/js/visitor-chats.js:271
+msgid "With contact details"
+msgstr "Sa podacima za kontakt"
+
+#: assets/js/visitor-chats.js:345
+#, js-format
+msgid "Select conversation %d"
+msgstr "Izaberi razgovor br. %d"
+
+#: assets/js/visitor-chats.js:351 assets/js/visitor-chats.js:999
+#, js-format
+msgid "Conversation #%d"
+msgstr "Razgovor br. %d"
+
+#: assets/js/visitor-chats.js:355
+#, js-format
+msgid "Started %s"
+msgstr "Početak: %s"
+
+#: assets/js/visitor-chats.js:378
+msgid "Changed since sent"
+msgstr "Izmenjeno posle slanja"
+
+#: assets/js/visitor-chats.js:392
+msgid "No conversations match."
+msgstr "Nema odgovarajućih razgovora."
+
+#: assets/js/visitor-chats.js:392
+msgid "No visitor conversations yet."
+msgstr "Još nema razgovora sa posetiocima."
+
+#: assets/js/visitor-chats.js:439
+#, js-format
+msgid "Delete %d conversation?"
+msgid_plural "Delete %d conversations?"
+msgstr[0] "Izbrisati %d razgovor?"
+msgstr[1] "Izbrisati %d razgovora?"
+msgstr[2] "Izbrisati %d razgovora?"
+
+#: assets/js/visitor-chats.js:443
+msgid "Conversations deleted."
+msgstr "Razgovori su izbrisani."
+
+#: assets/js/visitor-chats.js:443
+msgid "Conversations updated."
+msgstr "Razgovori su ažurirani."
+
+#: assets/js/visitor-chats.js:523
+msgid "on"
+msgstr "na"
+
+#: assets/js/visitor-chats.js:533
+msgid "Sources:"
+msgstr "Izvori:"
+
+#: assets/js/visitor-chats.js:551
+msgid "Visitor taken to"
+msgstr "Posetilac je upućen na"
+
+#: assets/js/visitor-chats.js:559
+msgid "View report"
+msgstr "Pogledaj prijavu"
+
+#: assets/js/visitor-chats.js:632
+msgid "Proxy headers (unverified)"
+msgstr "Proksi zaglavlja (neprovereno)"
+
+#: assets/js/visitor-chats.js:641
+msgid "Visited while chatting"
+msgstr "Posećeno tokom razgovora"
+
+#: assets/js/visitor-chats.js:642
+msgid "Taken to"
+msgstr "Odredište"
+
+#: assets/js/visitor-chats.js:643
+msgid "Suggested by the assistant"
+msgstr "Predlog asistenta"
+
+#: assets/js/visitor-chats.js:709
+msgid "Not a lead: the visitor has not left a way to reach them."
+msgstr "Posetilac još nije potencijalni klijent jer nije ostavio podatke za kontakt."
+
+#: assets/js/visitor-chats.js:723
+msgid "Lead status saved."
+msgstr "Status potencijalnog klijenta je sačuvan."
+
+#: assets/js/visitor-chats.js:726
+msgid "Lead since"
+msgstr "Potencijalni klijent od"
+
+#: assets/js/visitor-chats.js:731
+#, js-format
+msgid "%1$s · score %2$d"
+msgstr "%1$s · broj poena: %2$d"
+
+#: assets/js/visitor-chats.js:736
+msgid "Role"
+msgstr "Uloga"
+
+#: assets/js/visitor-chats.js:740
+msgid "Why"
+msgstr "Razlog"
+
+#: assets/js/visitor-chats.js:744
+msgid "The conversation continued after the rating: rate it again."
+msgstr "Razgovor je nastavljen posle ocenjivanja. Ocenite ga ponovo."
+
+#: assets/js/visitor-chats.js:770
+msgid "All leads"
+msgstr "Svi potencijalni klijenti"
+
+#: assets/js/visitor-chats.js:778
+msgid "Date"
+msgstr "Datum"
+
+#: assets/js/visitor-chats.js:780
+msgid "Source / medium"
+msgstr "Izvor / medij"
+
+#: assets/js/visitor-chats.js:782
+msgid "Campaign ID"
+msgstr "ID kampanje"
+
+#: assets/js/visitor-chats.js:783
+msgid "Term"
+msgstr "Pojam"
+
+#: assets/js/visitor-chats.js:784
+msgid "Content"
+msgstr "Sadržaj"
+
+#: assets/js/visitor-chats.js:790
+#, js-format
+msgid "Ad click: %s"
+msgstr "Klik na oglas: %s"
+
+#: assets/js/visitor-chats.js:809
+msgid "Not recorded: the conversation started before attribution was turned on, or it is off."
+msgstr "Nije zabeleženo. Razgovor je započet pre uključivanja pripisivanja izvora ili je ta opcija isključena."
+
+#: assets/js/visitor-chats.js:813
+msgid "Visit that led to the chat (also the first visit)"
+msgstr "Poseta koja je dovela do četa (ujedno i prva)"
+
+#: assets/js/visitor-chats.js:813
+msgid "Visit that led to the chat"
+msgstr "Poseta koja je dovela do četa"
+
+#: assets/js/visitor-chats.js:818
+msgid "First visit"
+msgstr "Prva poseta"
+
+#: assets/js/visitor-chats.js:826
+msgid "Visits"
+msgstr "Posete"
+
+#: assets/js/visitor-chats.js:830
+msgid "First visit to lead"
+msgstr "Od prve posete do konverzije"
+
+#: assets/js/visitor-chats.js:830
+#, js-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d dan"
+msgstr[1] "%d dana"
+msgstr[2] "%d dana"
+
+#: assets/js/visitor-chats.js:833
+msgid "Mobile"
+msgstr "Mobilni telefon"
+
+#: assets/js/visitor-chats.js:833
+msgid "Tablet"
+msgstr "Tablet"
+
+#: assets/js/visitor-chats.js:833
+msgid "Desktop"
+msgstr "Računar"
+
+#: assets/js/visitor-chats.js:833
+msgid "Bot"
+msgstr "Bot"
+
+#: assets/js/visitor-chats.js:834
+msgid "Device"
+msgstr "Uređaj"
+
+#: assets/js/visitor-chats.js:835
+msgid "Screen"
+msgstr "Ekran"
+
+#: assets/js/visitor-chats.js:837
+msgid "Time zone"
+msgstr "Vremenska zona"
+
+#: assets/js/visitor-chats.js:838
+msgid "Country"
+msgstr "Država"
+
+#: assets/js/visitor-chats.js:839
+msgid "Consent manager"
+msgstr "Sistem za saglasnost"
+
+#: assets/js/visitor-chats.js:846
+msgid "Pages viewed"
+msgstr "Pregledane stranice"
+
+#: assets/js/visitor-chats.js:860
+msgid "Refresh summary"
+msgstr "Osveži sažetak"
+
+#: assets/js/visitor-chats.js:860
+msgid "Summarize"
+msgstr "Sažmi"
+
+#: assets/js/visitor-chats.js:864
+msgid "Let the AI model summarize what the visitor wanted, asked and looked at."
+msgstr "Neka AI model sažme šta je posetilac želeo, pitao i pregledao."
+
+#: assets/js/visitor-chats.js:867
+#, js-format
+msgid "Generated %s. The conversation has continued since then: refresh the summary."
+msgstr "Generisano %s. Razgovor je od tada nastavljen. Osvežite sažetak."
+
+#: assets/js/visitor-chats.js:869
+#, js-format
+msgid "Generated %s."
+msgstr "Generisano %s."
+
+#: assets/js/visitor-chats.js:876
+msgid "Summarizing…"
+msgstr "Sažimanje…"
+
+#: assets/js/visitor-chats.js:898
+msgid "The visitor is still in the chat, so the conversation may not be finished. Send it anyway? You can send an update later."
+msgstr "Posetilac je još u četu, pa razgovor možda nije završen. Ipak ga poslati? Kasnije možete poslati dopunu."
+
+#: assets/js/visitor-chats.js:904
+msgid "Summarizing and sending…"
+msgstr "Sažimanje i slanje…"
+
+#: assets/js/visitor-chats.js:915
+#, js-format
+msgid "Conversation sent to %s."
+msgstr "Razgovor je poslat na %s."
+
+#: assets/js/visitor-chats.js:926
+msgid "Send update"
+msgstr "Pošalji dopunu"
+
+#: assets/js/visitor-chats.js:939
+#, js-format
+msgid "Last sent to %1$s on %2$s."
+msgstr "Poslednji put poslato na %1$s dana %2$s."
+
+#: assets/js/visitor-chats.js:942
+#, js-format
+msgid "The conversation has continued since then: %d new visitor message. Send an update so the recipients have the whole conversation."
+msgid_plural "The conversation has continued since then: %d new visitor messages. Send an update so the recipients have the whole conversation."
+msgstr[0] "Razgovor je od tada nastavljen. Posetilac je poslao %d novu poruku. Pošaljite dopunu da bi primaoci imali ceo razgovor."
+msgstr[1] "Razgovor je od tada nastavljen. Posetilac je poslao %d nove poruke. Pošaljite dopunu da bi primaoci imali ceo razgovor."
+msgstr[2] "Razgovor je od tada nastavljen. Posetilac je poslao %d novih poruka. Pošaljite dopunu da bi primaoci imali ceo razgovor."
+
+#: assets/js/visitor-chats.js:943
+msgid "The conversation has changed since then. Send an update so the recipients have the latest version."
+msgstr "Razgovor je od tada izmenjen. Pošaljite dopunu da bi primaoci imali najnoviju verziju."
+
+#: assets/js/visitor-chats.js:956
+msgid "The visitor is still in the chat: the conversation may not be finished yet. If you send it now, send an update when it ends."
+msgstr "Posetilac je još u četu. Razgovor možda nije završen. Ako ga pošaljete sada, pošaljite dopunu kada se završi."
+
+#: assets/js/visitor-chats.js:958
+#, js-format
+msgid "Last activity %s: the visitor may still come back to the conversation."
+msgstr "Poslednja aktivnost: %s. Posetilac se još može vratiti razgovoru."
+
+#: assets/js/visitor-chats.js:980
+msgid "A summary will be generated before sending."
+msgstr "Sažetak će biti generisan pre slanja."
+
+#: assets/js/visitor-chats.js:982
+msgid "The summary is outdated and will be refreshed before sending."
+msgstr "Sažetak je zastareo i biće osvežen pre slanja."
+
+#: assets/js/visitor-chats.js:986
+msgid "The summary is outdated: the conversation continued after it was generated. It will be sent marked as outdated."
+msgstr "Sažetak je zastareo jer je razgovor nastavljen posle njegovog generisanja. Biće poslat sa oznakom da je zastareo."
+
+#: assets/js/visitor-chats.js:988
+msgid "Sent without a summary."
+msgstr "Poslato bez sažetka."
+
+#: assets/js/visitor-chats.js:999
+#, js-format
+msgid "Conversation with %s"
+msgstr "Razgovor sa posetiocem %s"
+
+#: assets/js/visitor-chats.js:1003
+#, js-format
+msgid "Started %1$s · last activity %2$s · %3$s"
+msgstr "Početak: %1$s · poslednja aktivnost: %2$s · %3$s"
+
+#: assets/js/visitor-chats.js:1003
+#, js-format
+msgid "%d visitor message"
+msgid_plural "%d visitor messages"
+msgstr[0] "%d poruka posetioca"
+msgstr[1] "%d poruke posetioca"
+msgstr[2] "%d poruka posetioca"
+
+#: assets/js/visitor-chats.js:1005
+msgid "started on"
+msgstr "započeto na"
+
+#: assets/js/visitor-chats.js:1013
+msgid "No messages."
+msgstr "Nema poruka."
+
+#: assets/js/visitor-chats.js:1174
+msgid "Delete this conversation? This cannot be undone."
+msgstr "Izbrisati ovaj razgovor? Ova radnja je nepovratna."
+
+#: assets/js/visitor-chats.js:1179
+msgid "Conversation deleted."
+msgstr "Razgovor je izbrisan."

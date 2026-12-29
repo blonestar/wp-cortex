@@ -6,6 +6,7 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Added
 
+- Administrators can choose English, Serbian (Latin) or the default WordPress profile language for their own Cortex interface under Cortex > Settings. The Serbian translation ships with the plugin.
 - WooCommerce product indexing and automatic updates for prices, availability, attributes, variations, approved reviews and reviewer names. Products can also include YITH questions and answers and ThemeComplete material choices with fixed surcharges. Review text, names, variation details and the two optional integrations start in the admin index only.
 
 ### Changed

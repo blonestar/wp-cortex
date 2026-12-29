@@ -6,6 +6,7 @@
  */
 
 use WPCortex\Abilities\Abilities;
+use WPCortex\Admin\InterfaceLanguage;
 use WPCortex\Admin\Menu;
 use WPCortex\Admin\SettingsPage;
 use WPCortex\Chat\ConversationStore;
@@ -69,6 +70,17 @@ try {
 
 	$user->set_role( 'administrator' );
 	$check( 200 === rest_do_request( '/wp-cortex/v1/visitor-chats' )->get_status(), 'Allow site administrators to read visitor chats' );
+	$locale = determine_locale();
+	update_user_option( $test_user, 'wp_cortex_admin_language', 'sr_RS' );
+	$response = rest_do_request( '/wp-cortex/v1/chat/conversations/99999999' );
+	$check( 404 === $response->get_status() && 'Conversation not found.' !== $response->get_data()['message'], 'Translate private REST messages for the administrator' );
+	$check( $locale === determine_locale(), 'Preserve the WordPress locale' );
+	wp_register_script( 'wp-cortex-settings', WP_CORTEX_URL . 'assets/js/settings.js', array( 'wp-i18n' ), WP_CORTEX_VERSION, true );
+	$catalog = json_decode( (string) load_script_textdomain( 'wp-cortex-settings', 'wp-cortex' ), true );
+	$check( 'sr_RS' === ( $catalog['locale_data']['messages']['']['lang'] ?? '' ), 'Load the bundled settings script translations' );
+	wp_deregister_script( 'wp-cortex-settings' );
+	remove_filter( 'load_script_translation_file', array( InterfaceLanguage::class, 'script_file' ) );
+	unload_textdomain( 'wp-cortex' );
 	$user->add_cap( 'manage_options', false );
 	$check( 403 === rest_do_request( '/wp-cortex/v1/visitor-chats' )->get_status(), 'Honor revoked settings access for administrators' );
 } finally {

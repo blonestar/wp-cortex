@@ -117,7 +117,7 @@ final class Indexer {
 
 		$ids = $wpdb->get_col( $sql );
 		if ( $wpdb->last_error ) {
-			throw new \RuntimeException( 'Could not read eligible post IDs. Index cleanup was skipped.' );
+			throw new \RuntimeException( __( 'Could not read eligible post IDs. Index cleanup was skipped.', 'wp-cortex' ) );
 		}
 
 		return array_map( 'intval', (array) $ids ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
@@ -150,7 +150,7 @@ final class Indexer {
 		if ( $wanted && ! $active ) {
 			$result['errors'][] = array(
 				'post_id' => 0,
-				'message' => 'OpenAI API key is not configured; documents were indexed without embeddings.',
+				'message' => __( 'OpenAI API key is not configured; documents were indexed without embeddings.', 'wp-cortex' ),
 			);
 		}
 
@@ -238,7 +238,7 @@ final class Indexer {
 
 		$post = get_post( $post_id );
 		if ( ! $post && $wpdb->last_error ) {
-			throw new \RuntimeException( 'Could not load the post.' );
+			throw new \RuntimeException( __( 'Could not load the post.', 'wp-cortex' ) );
 		}
 		$status = $post instanceof WP_Post ? self::effective_status( $post ) : '';
 
@@ -363,7 +363,7 @@ final class Indexer {
 			$created = $this->embeddings->embed( array_values( $batch ) );
 			foreach ( array_keys( $batch ) as $i => $hash ) {
 				if ( ! isset( $created[ $i ] ) ) {
-					throw new \RuntimeException( 'The embedding provider returned an incomplete batch.' );
+					throw new \RuntimeException( __( 'The embedding provider returned an incomplete batch.', 'wp-cortex' ) );
 				}
 				$vectors[ $hash ] = VectorCodec::pack( $created[ $i ] );
 				++$result['embedded_chunks'];
