@@ -486,10 +486,10 @@ final class VisitorChatStore {
 	 * @param int   $id     Conversation ID.
 	 * @param array $rating Clean rating: rating, score, intent and the details.
 	 */
-	public function save_qualification( int $id, array $rating ): void {
+	public function save_qualification( int $id, array $rating ): bool {
 		global $wpdb;
 
-		$wpdb->update(
+		$updated = $wpdb->update(
 			self::table(),
 			array(
 				'lead_rating'   => in_array( $rating['rating'] ?? '', self::LEAD_RATINGS, true ) ? $rating['rating'] : '',
@@ -501,7 +501,18 @@ final class VisitorChatStore {
 			array( 'id' => $id )
 		);
 
-		LeadPayload::updated( $id, 'rating' );
+		if ( 1 === $updated ) {
+			LeadPayload::updated( $id, 'rating' );
+			return true;
+		}
+
+		if ( false === $updated ) {
+			return false;
+		}
+
+		// An identical rating within the same second changes no columns.
+		$table = self::table();
+		return wp_json_encode( $rating, self::JSON_FLAGS ) === $wpdb->get_var( $wpdb->prepare( "SELECT qualification FROM {$table} WHERE id = %d AND qualified_at IS NOT NULL", $id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
 
 	/**
@@ -787,7 +798,11 @@ final class VisitorChatStore {
 			$values[] = $value;
 		}
 
-		$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET " . implode( ', ', $set ) . " WHERE id IN ({$in})", $values ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
+		$updated = $wpdb->query( $wpdb->prepare( "UPDATE {$table} SET " . implode( ', ', $set ) . " WHERE id IN ({$in})", $values ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
+
+		if ( false === $updated ) {
+			return 0;
+		}
 
 		foreach ( $changed as $lead_id ) {
 			LeadPayload::updated( $lead_id, 'status' );

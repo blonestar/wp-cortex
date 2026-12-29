@@ -296,7 +296,9 @@ final class LeadController {
 			return $rating;
 		}
 
-		$store->save_qualification( $id, $rating );
+		if ( ! $store->save_qualification( $id, $rating ) ) {
+			return new WP_Error( 'wp_cortex_rating_failed', __( 'Could not save the lead rating. Bulk rating stopped.', 'wp-cortex' ), array( 'status' => 500 ) );
+		}
 
 		return true;
 	}

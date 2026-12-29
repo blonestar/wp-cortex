@@ -910,11 +910,16 @@
 		}
 		rating = true;
 		var done = 0;
+		var rated = new Set();
 		els.rateAll.disabled = true;
 		function next() {
 			els.rateAll.textContent = sprintf( __( 'Rating leads… %d done', 'wp-cortex' ), done );
 			return apiFetch( { path: PATH + '/rate-next', method: 'POST' } ).then( function ( res ) {
 				if ( res.rated ) {
+					if ( rated.has( res.rated ) ) {
+						throw new Error( __( 'Bulk rating stopped because a lead is still unrated after saving.', 'wp-cortex' ) );
+					}
+					rated.add( res.rated );
 					done++;
 				}
 				if ( res.rated && res.remaining ) {
