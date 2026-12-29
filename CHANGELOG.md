@@ -31,6 +31,7 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Changed
 
+- Settings now group tools and limits under the relevant chat, abilities and skills under Admin chat, and database access and uninstall under Storage. Existing section links still work.
 - Salesforce Web-to-Lead waits five minutes before the first delivery to include additional contact details. Test deliveries remain immediate.
 - Lead exports read batches of 100 and skip transcripts unless a custom payload filter needs the conversation summary.
 

@@ -183,7 +183,7 @@ final class ChatAgent {
 	 * the outcome.
 	 *
 	 * Only the arguments stored with the action card are used, never values from the
-	 * browser; the ability or tool must still be allowed under Settings > Chat tools and
+	 * browser; the ability or tool must still be allowed under Settings > Admin chat and
 	 * checks its own permissions.
 	 *
 	 * @param int    $conversation_id Conversation ID.
@@ -418,7 +418,7 @@ final class ChatAgent {
 	}
 
 	/**
-	 * Every admin chat tool for Settings > Chat tools, without the abilities of other
+	 * Every admin chat tool for Settings > Admin chat, without the abilities of other
 	 * plugins (those are listed by ability_catalog()).
 	 *
 	 * @return array<string, array<string, mixed>> See ToolRegistry::catalog().
@@ -431,7 +431,7 @@ final class ChatAgent {
 
 	/**
 	 * Registered abilities of other plugins and WordPress the admin chat can be allowed to
-	 * use, for Settings > Chat tools, ordered by category and label.
+	 * use, for Settings > Admin chat, ordered by category and label.
 	 *
 	 * @return array<string, array{name: string, function: string, label: string, description: string, category: string, read_only: bool, destructive: bool, usable: bool}>
 	 */
@@ -473,7 +473,7 @@ final class ChatAgent {
 	/**
 	 * Built-in tools of the admin chat, before the theme and the
 	 * wp_cortex_admin_chat_tools filter change them: the plugin's tools and abilities,
-	 * then the abilities of other plugins allowed under Settings > Chat tools.
+	 * then the abilities of other plugins allowed under Settings > Admin chat.
 	 *
 	 * @param bool $with_abilities Whether to add the allowed abilities of other plugins.
 	 * @return Tool[]

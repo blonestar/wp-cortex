@@ -146,7 +146,7 @@ final class PublicChatAgent {
 	}
 
 	/**
-	 * Every visitor chat tool for Settings > Chat tools.
+	 * Every visitor chat tool for Settings > Visitor chat > Tools & limits.
 	 *
 	 * @return array<string, array<string, mixed>> See ToolRegistry::catalog().
 	 */

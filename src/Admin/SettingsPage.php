@@ -66,15 +66,15 @@ final class SettingsPage {
 	 * @return array<string, array{label: string, icon: string, sections?: array<string, array{0: string, 1: string, 2: callable, 3?: bool}>, render?: callable}>
 	 */
 	private function tabs(): array {
-		return array(
+		$tabs = array(
 			'indexing'   => array(
 				'label'    => __( 'Indexing', 'wp-cortex' ),
 				'icon'     => 'dashicons-database',
 				'sections' => array(
 					'status'     => array( __( 'Status & stats', 'wp-cortex' ), __( 'Sync or rebuild the index and see what the public and admin indexes contain.', 'wp-cortex' ), array( new IndexStatus(), 'render' ), true ),
+					'sources'    => array( __( 'Data sources & sync', 'wp-cortex' ), __( 'Extra fields from plugins and post meta, and whether the index stays in sync automatically. Which index each field goes into is chosen under Admin index and Public index.', 'wp-cortex' ), array( $this, 'fields_sources' ) ),
 					'admin'      => array( __( 'Admin index', 'wp-cortex' ), __( 'Content and fields the admin chat, the abilities and WP-CLI search. Visitors never see this index.', 'wp-cortex' ), array( $this, 'fields_admin_index' ) ),
 					'public'     => array( __( 'Public index', 'wp-cortex' ), __( 'Content and fields the visitor chat answers from. Everything in this index can be shown to any site visitor.', 'wp-cortex' ), array( $this, 'fields_public_index' ) ),
-					'sources'    => array( __( 'Data sources & sync', 'wp-cortex' ), __( 'Extra fields from plugins and post meta, and whether the index stays in sync automatically. Which index each field goes into is chosen under Admin index and Public index.', 'wp-cortex' ), array( $this, 'fields_sources' ) ),
 					'chunking'   => array( __( 'Chunking & batching', 'wp-cortex' ), __( 'How content is split into chunks for search and how many posts are processed per request.', 'wp-cortex' ), array( $this, 'fields_chunking' ) ),
 					'embeddings' => array( __( 'Embeddings', 'wp-cortex' ), __( 'Vector embeddings power semantic search. They are created with the OpenAI API.', 'wp-cortex' ), array( $this, 'fields_embeddings' ) ),
 				),
@@ -83,18 +83,22 @@ final class SettingsPage {
 				'label'    => __( 'Admin chat', 'wp-cortex' ),
 				'icon'     => 'dashicons-format-chat',
 				'sections' => array(
-					'assistant' => array( __( 'Admin chat assistant', 'wp-cortex' ), __( 'The assistant administrators use to search and navigate the site.', 'wp-cortex' ), array( $this, 'fields_chat' ) ),
+					'assistant' => array( __( 'AI assistant', 'wp-cortex' ), __( 'Choose where administrators can use the assistant, which model it uses and how it responds.', 'wp-cortex' ), array( $this, 'fields_chat' ) ),
+					'tools'     => array( __( 'Tools & limits', 'wp-cortex' ), __( 'Choose the tools available to administrators and how many times each can run per message. Set a limit of 0 for unlimited calls. Manage abilities from other plugins under WordPress abilities.', 'wp-cortex' ), array( $this, 'fields_tools_admin' ) ),
+					'abilities' => array( __( 'WordPress abilities', 'wp-cortex' ), __( 'Abilities registered by WordPress and other plugins that the admin chat may use. Each ability still checks the permissions of the user. Abilities not marked as read-only may change the site: the assistant only proposes them, and they run after you confirm them in the chat.', 'wp-cortex' ), array( $this, 'fields_abilities' ) ),
+					'skills'    => array( __( 'Skills', 'wp-cortex' ), __( 'Choose whether the assistant uses skills and how it writes new proposals.', 'wp-cortex' ), array( $this, 'fields_skills' ) ),
 				),
 			),
 			'visitors'   => array(
 				'label'    => __( 'Visitor chat', 'wp-cortex' ),
 				'icon'     => 'dashicons-groups',
 				'sections' => array(
-					'general'    => array( __( 'General', 'wp-cortex' ), __( 'A chat assistant for site visitors that answers only from the public index.', 'wp-cortex' ), array( $this, 'fields_public_chat' ) ),
-					'assistant'  => array( __( 'AI assistant', 'wp-cortex' ), __( 'The AI provider, model and instructions the visitor chat uses, separate from the admin chat.', 'wp-cortex' ), array( $this, 'fields_public_chat_assistant' ) ),
-					'appearance' => array( __( 'Appearance', 'wp-cortex' ), __( 'How the visitor chat looks on the site. The preview updates as you change the settings; the site after saving.', 'wp-cortex' ), array( $this, 'fields_public_chat_appearance' ) ),
-					'privacy'    => array( __( 'Conversations & privacy', 'wp-cortex' ), __( 'What is stored about visitor conversations and for how long.', 'wp-cortex' ), array( $this, 'fields_public_chat_privacy' ) ),
+					'general'    => array( __( 'General', 'wp-cortex' ), __( 'Enable the public chat and set hourly limits for messages and images. Customize the widget under Appearance.', 'wp-cortex' ), array( $this, 'fields_public_chat' ) ),
+					'appearance' => array( __( 'Appearance', 'wp-cortex' ), __( 'Preview changes to the chat text, buttons and layout. Save settings to update the site.', 'wp-cortex' ), array( $this, 'fields_public_chat_appearance' ) ),
+					'assistant'  => array( __( 'AI assistant', 'wp-cortex' ), __( 'Choose the model, instructions and conversation memory for visitor replies.', 'wp-cortex' ), array( $this, 'fields_public_chat_assistant' ) ),
 					'actions'    => array( __( 'Assistant actions', 'wp-cortex' ), __( 'What the visitor chat may do beyond answering questions.', 'wp-cortex' ), array( $this, 'fields_public_chat_actions' ) ),
+					'tools'      => array( __( 'Tools & limits', 'wp-cortex' ), __( 'Choose the tools available to visitors and how many times each can run per message. Set a limit of 0 for unlimited calls. Only the public index is available to these tools.', 'wp-cortex' ), array( $this, 'fields_tools_public' ) ),
+					'privacy'    => array( __( 'Conversations & privacy', 'wp-cortex' ), __( 'What is stored about visitor conversations and for how long.', 'wp-cortex' ), array( $this, 'fields_public_chat_privacy' ) ),
 					'summary'    => array( __( 'Conversation summaries', 'wp-cortex' ), __( 'How the AI summary of a visitor conversation is written (Summarize under Cortex > Visitor chats and forwarded emails).', 'wp-cortex' ), array( $this, 'fields_public_chat_summary' ) ),
 				),
 			),
@@ -102,30 +106,16 @@ final class SettingsPage {
 				'label'    => __( 'Leads', 'wp-cortex' ),
 				'icon'     => 'dashicons-businessperson',
 				'sections' => array(
-					'general'      => array( __( 'Leads', 'wp-cortex' ), __( 'Visitors who leave an email address, phone number, postal address or website in the visitor chat become leads you can rate with AI, track and export.', 'wp-cortex' ), array( $this, 'fields_leads' ) ),
+					'general'      => array( __( 'Lead tracking', 'wp-cortex' ), __( 'Visitors who leave an email address, phone number, postal address or website in the visitor chat become leads you can rate with AI, track and export.', 'wp-cortex' ), array( $this, 'fields_leads' ) ),
 					'attribution'  => array( __( 'Attribution', 'wp-cortex' ), __( 'How visitors who chat found the site, so Cortex > Leads can show which channels, campaigns and pages bring inquiries.', 'wp-cortex' ), array( $this, 'fields_leads_attribution' ) ),
 					'integrations' => array( __( 'Integrations', 'wp-cortex' ), __( 'Send new leads and their changes to a CRM or another tool, with the contact details, AI rating and every campaign parameter and ad click ID. Leads are sent in the background, a failed delivery is retried twice.', 'wp-cortex' ), array( $this, 'fields_integrations' ) ),
 				),
 			),
-			'tools'      => array(
-				'label'    => __( 'Chat tools', 'wp-cortex' ),
-				'icon'     => 'dashicons-hammer',
-				'sections' => array(
-					'admin'     => array( __( 'Admin chat tools', 'wp-cortex' ), __( 'Tools the admin chat can use: those of Cortex and those added by the theme or plugins. Abilities are also available outside the chat (for example to MCP clients); chat tools only work inside the chat panel. A switched-off tool is never offered. The limit caps how often the assistant may call a tool for one message (0 = no limit).', 'wp-cortex' ), array( $this, 'fields_tools_admin' ) ),
-					'abilities' => array( __( 'WordPress abilities', 'wp-cortex' ), __( 'Abilities registered by WordPress and other plugins that the admin chat may use. Each ability still checks the permissions of the user. Abilities not marked as read-only may change the site: the assistant only proposes them, and they run after you confirm them in the chat.', 'wp-cortex' ), array( $this, 'fields_abilities' ) ),
-					'public'    => array( __( 'Visitor chat tools', 'wp-cortex' ), __( 'Tools the visitor chat can use. They only read the public index; abilities and admin tools are never offered to visitors.', 'wp-cortex' ), array( $this, 'fields_tools_public' ) ),
-				),
-			),
-			'skills'     => array(
-				'label'    => __( 'Skills', 'wp-cortex' ),
-				'icon'     => 'dashicons-welcome-learn-more',
-				'sections' => $this->skills_sections(),
-			),
 			'advanced'   => array(
-				'label'    => __( 'Advanced', 'wp-cortex' ),
-				'icon'     => 'dashicons-admin-tools',
+				'label'    => __( 'Storage', 'wp-cortex' ),
+				'icon'     => 'dashicons-database-view',
 				'sections' => array(
-					'storage'   => array( __( 'Storage', 'wp-cortex' ), __( 'Where the index databases and visitor images are stored and whether they can be downloaded from the site.', 'wp-cortex' ), array( $this, 'fields_storage' ) ),
+					'storage'   => array( __( 'Location & access', 'wp-cortex' ), __( 'Where the index databases and visitor images are stored and whether they can be downloaded from the site.', 'wp-cortex' ), array( $this, 'fields_storage' ) ),
 					'uninstall' => array( __( 'Uninstall', 'wp-cortex' ), __( 'What happens to the index when the plugin is deleted.', 'wp-cortex' ), array( $this, 'fields_uninstall' ) ),
 				),
 			),
@@ -135,24 +125,12 @@ final class SettingsPage {
 				'render' => array( new Changelog(), 'render' ),
 			),
 		);
-	}
-
-	/**
-	 * Sections of the Skills tab. The saved skills list is shown only while skills are on;
-	 * it saves through the REST API, so it is read-only for the settings form.
-	 *
-	 * @return array<string, array>
-	 */
-	private function skills_sections(): array {
-		$sections = array();
-
+		// Saved skills use their own REST form and do not need the settings save bar.
 		if ( Settings::skills_enabled() ) {
-			$sections['saved'] = array( __( 'Saved skills', 'wp-cortex' ), __( 'Procedures the chat assistant follows when a request matches them, for example how to reach a settings tab. The assistant can propose a skill after a task; it is only saved when you confirm it in the chat. Inactive skills are not offered to the assistant.', 'wp-cortex' ), array( new SkillsPage(), 'render' ), true );
+			$tabs['chat']['sections']['saved'] = array( __( 'Saved skills', 'wp-cortex' ), __( 'Manage procedures for the admin assistant. It can propose a skill after a task. Only skills you confirm are saved.', 'wp-cortex' ), array( new SkillsPage(), 'render' ), true );
 		}
 
-		$sections['settings'] = array( __( 'Settings', 'wp-cortex' ), __( 'Whether the admin chat uses skills and how it writes the skills it proposes.', 'wp-cortex' ), array( $this, 'fields_skills' ) );
-
-		return $sections;
+		return $tabs;
 	}
 
 	/**
@@ -245,14 +223,26 @@ final class SettingsPage {
 
 		$tabs   = $this->tabs();
 		$active = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only selects the visible tab.
+		$section = isset( $_GET['section'] ) ? sanitize_key( wp_unslash( $_GET['section'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only selects the visible section.
+
+		// Keep bookmarked links from before tools and skills moved into their chats.
+		if ( 'tools' === $active ) {
+			$active  = 'public' === $section ? 'visitors' : 'chat';
+			$section = 'abilities' === $section ? 'abilities' : 'tools';
+		} elseif ( 'skills' === $active ) {
+			$active  = 'chat';
+			$section = 'settings' !== $section && Settings::skills_enabled() ? 'saved' : 'skills';
+		} elseif ( 'chat' === $active && 'saved' === $section && ! Settings::skills_enabled() ) {
+			$section = 'skills';
+		}
+
 		if ( ! isset( $tabs[ $active ] ) ) {
 			$active = (string) array_key_first( $tabs );
 		}
-		$section = isset( $_GET['section'] ) ? sanitize_key( wp_unslash( $_GET['section'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only selects the visible section.
 
 		echo '<div class="wrap wp-cortex-wrap wp-cortex-settings">';
 		echo '<h1>' . esc_html__( 'Cortex Settings', 'wp-cortex' ) . '</h1>';
-		echo '<p class="wp-cortex-intro">' . esc_html__( 'Configure what Cortex indexes, how it builds embeddings and how the admin and visitor chat assistants behave.', 'wp-cortex' ) . '</p>';
+		echo '<p class="wp-cortex-intro">' . esc_html__( 'Manage the indexes, chat assistants, leads and data storage.', 'wp-cortex' ) . '</p>';
 		settings_errors();
 
 		echo '<nav class="nav-tab-wrapper wp-cortex-tabs" role="tablist" aria-label="' . esc_attr__( 'Settings sections', 'wp-cortex' ) . '">';
@@ -736,7 +726,7 @@ final class SettingsPage {
 	public function fields_uninstall(): void {
 		$this->row_start( __( 'Index data', 'wp-cortex' ) );
 		$this->checkbox( 'uninstall_delete_index', __( 'Delete the index databases when the plugin is deleted', 'wp-cortex' ), (bool) Settings::get( 'uninstall_delete_index' ) );
-		$this->row_end( __( 'When off, the data directory (shown under Settings > Advanced > Storage) is kept, and installing the plugin again on this site reuses the index without re-indexing or new embeddings. Settings, conversations and visitor images are always deleted.', 'wp-cortex' ) );
+		$this->row_end( __( 'When off, the data directory (shown under Settings > Storage > Location & access) is kept, and installing the plugin again on this site reuses the index without re-indexing or new embeddings. Settings, conversations and visitor images are always deleted.', 'wp-cortex' ) );
 	}
 
 	/**
@@ -841,7 +831,7 @@ final class SettingsPage {
 	public function fields_skills(): void {
 		$this->row_start( __( 'Enabled', 'wp-cortex' ) );
 		$this->checkbox( 'skills_enabled', __( 'Use chat skills', 'wp-cortex' ), Settings::skills_enabled() );
-		$this->row_end( __( 'Lets the admin chat use saved skills and propose new ones, and lists them on this tab. When off, the saved skills list is hidden and no skill is used or proposed; saved skills are kept.', 'wp-cortex' ) );
+		$this->row_end( __( 'Lets the admin chat use saved skills and propose new ones, and lists them under Saved skills. When off, the saved skills list is hidden and no skill is used or proposed; saved skills are kept.', 'wp-cortex' ) );
 
 		$this->row_start( __( 'Language', 'wp-cortex' ) );
 		printf(
@@ -913,11 +903,6 @@ final class SettingsPage {
 		echo ' ' . esc_html__( 'messages per visitor per hour', 'wp-cortex' );
 		$this->row_end( __( 'Protects your AI provider account from abuse. Visitors are counted by IP address.', 'wp-cortex' ) );
 
-		$this->row_start( __( 'Conversation memory', 'wp-cortex' ) );
-		$this->number( 'public_chat_history', Settings::PUBLIC_CHAT_HISTORY_MIN, Settings::PUBLIC_CHAT_HISTORY_MAX );
-		echo ' ' . esc_html__( 'previous messages sent with each new message', 'wp-cortex' );
-		$this->row_end( __( 'How much of the conversation the assistant sees when it answers; the visitor\'s messages and its own answers both count. A higher number keeps long conversations coherent but makes each message cost more. Older messages are also left out once the conversation is very long.', 'wp-cortex' ) );
-
 		$this->row_start( __( 'Images', 'wp-cortex' ) );
 		$this->checkbox( 'public_chat_images', __( 'Let visitors attach images, for example a screenshot of a problem', 'wp-cortex' ), (bool) Settings::get( 'public_chat_images' ) );
 		echo '<br /><label>' . esc_html__( 'At most', 'wp-cortex' ) . ' ';
@@ -965,6 +950,11 @@ final class SettingsPage {
 	 */
 	public function fields_public_chat_assistant(): void {
 		$this->model_fields( 'public_chat_', ChatAgent::providers(), (string) Settings::get( 'public_chat_provider' ) );
+
+		$this->row_start( __( 'Conversation memory', 'wp-cortex' ) );
+		$this->number( 'public_chat_history', Settings::PUBLIC_CHAT_HISTORY_MIN, Settings::PUBLIC_CHAT_HISTORY_MAX );
+		echo ' ' . esc_html__( 'previous messages sent with each new message', 'wp-cortex' );
+		$this->row_end( __( 'How much of the conversation the assistant sees when it answers; the visitor\'s messages and its own answers both count. A higher number keeps long conversations coherent but makes each message cost more. Older messages are also left out once the conversation is very long.', 'wp-cortex' ) );
 
 		$this->row_start( __( 'Custom instructions', 'wp-cortex' ) );
 		printf(
@@ -1699,7 +1689,7 @@ final class SettingsPage {
 		}
 
 		if ( ! $rows ) {
-			echo '<p>' . esc_html__( 'No other plugin has registered abilities yet. The abilities of Cortex itself are listed under Admin chat tools.', 'wp-cortex' ) . '</p>';
+			echo '<p>' . esc_html__( 'No other plugin has registered abilities yet. The abilities of Cortex itself are listed under Admin chat > Tools & limits.', 'wp-cortex' ) . '</p>';
 			return;
 		}
 

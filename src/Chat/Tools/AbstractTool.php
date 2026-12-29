@@ -52,7 +52,7 @@ abstract class AbstractTool implements Tool {
 	}
 
 	/**
-	 * What else decides whether the tool is offered, shown under Settings > Chat tools
+	 * What else decides whether the tool is offered, shown under Settings > Admin chat or Visitor chat > Tools & limits
 	 * (for example another setting); empty when nothing does.
 	 */
 	public function availability_note(): string {

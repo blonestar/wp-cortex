@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
  * of the same name it overrides only the keys it gives) or false to remove the tool.
  * Files starting with "_" are not loaded.
  *
- * Tools switched off under Settings > Chat tools are left out, and each tool may be
+ * Tools switched off under Settings > Admin chat or Visitor chat > Tools & limits are left out, and each tool may be
  * called at most as often per message as its limit there allows.
  *
  * The visitor chat never gets abilities or admin tools, whatever the theme or the
@@ -106,7 +106,7 @@ final class ToolRegistry {
 	}
 
 	/**
-	 * Every tool of a chat for Settings > Chat tools, whether or not it is available or
+	 * Every tool of a chat for Settings > Admin chat or Visitor chat > Tools & limits, whether or not it is available or
 	 * switched on: name, label, description, where it comes from and what else decides
 	 * whether it is offered.
 	 *

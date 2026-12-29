@@ -92,7 +92,7 @@ final class Settings {
 	public const TOOL_LIMIT_MAX = 20;
 
 	/**
-	 * Chats whose tools can be switched off and limited under Settings > Chat tools.
+	 * Chats whose tools can be switched off and limited under Settings > Admin chat or Visitor chat > Tools & limits.
 	 */
 	public const TOOL_SCOPES = array( 'admin', 'public' );
 
@@ -300,7 +300,7 @@ final class Settings {
 	}
 
 	/**
-	 * Whether a chat tool is switched on under Settings > Chat tools (tools are on
+	 * Whether a chat tool is switched on under Settings > Admin chat or Visitor chat > Tools & limits (tools are on
 	 * unless switched off). Its own setting, for example public_chat_reports, may still
 	 * keep it from being offered.
 	 *
@@ -556,7 +556,7 @@ final class Settings {
 	}
 
 	/**
-	 * Tool switches and limits from Settings > Chat tools. Each chat sends the tools it
+	 * Tool switches and limits from Settings > Admin chat or Visitor chat > Tools & limits. Each chat sends the tools it
 	 * shows (`known`), the switched-on ones (`on`), the limits (`limit`) and the tools
 	 * that only have a limit there (`limit_known`, the abilities of other plugins); choices for
 	 * tools that are not shown (for example a theme tool while another theme is active)
@@ -604,7 +604,7 @@ final class Settings {
 	}
 
 	/**
-	 * Abilities the admin chat may use, from Settings > Chat tools (`known` and `on`, keeping
+	 * Abilities the admin chat may use, from Settings > Admin chat > WordPress abilities (`known` and `on`, keeping
 	 * the choices of abilities that are not registered right now), or an already sanitized
 	 * list; without input the stored list stays.
 	 *
