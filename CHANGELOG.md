@@ -6,6 +6,7 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Fixed
 
+- Admin action cards require an atomic claim. Decisions survive provider failures and long tool turns retain their initiating message.
 - Long documents no longer crowd out other results. Chunk overlap fits within the configured size and progress polling refreshes full statistics less often.
 - Embedding failures retain cached and completed batches. Coverage counts the current model and dimensions. Interactive searches fall back after one five-second attempt and reuse query vectors within the turn.
 - Public search, page reads and author results recheck current visibility. Auto-sync refreshes matching ACF labels after a related post changes.

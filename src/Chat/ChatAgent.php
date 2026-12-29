@@ -239,9 +239,15 @@ final class ChatAgent {
 			$action['status'] = 'running';
 
 			$conversation['transcript'][ $index ]['action'] = $action;
-			$this->store->save( $conversation_id, $user_id, $conversation['title'], $conversation['messages'], $conversation['transcript'] );
+			if ( ! $this->store->save( $conversation_id, $user_id, $conversation['title'], $conversation['messages'], $conversation['transcript'], $conversation['snapshot'] ) ) {
+				return $this->write_error();
+			}
 
-			$result = null !== $tool ? $tool->run_confirmed( (array) ( $action['input'] ?? array() ) ) : AbilityTool::run( $name, $action['input'] ?? null );
+			try {
+				$result = null !== $tool ? $tool->run_confirmed( (array) ( $action['input'] ?? array() ) ) : AbilityTool::run( $name, $action['input'] ?? null );
+			} catch ( \Throwable $error ) {
+				$result = new WP_Error( 'wp_cortex_action_failed', __( 'The action could not finish. Check the site before trying again.', 'wp-cortex' ) );
+			}
 			$failed = is_wp_error( $result );
 
 			// A built-in tool that finishes in the browser (saving the post in the editor).
@@ -283,6 +289,13 @@ final class ChatAgent {
 	}
 
 	/**
+	 * Reports a rejected write without retrying a potentially destructive action.
+	 */
+	private function write_error(): WP_Error {
+		return new WP_Error( 'wp_cortex_store_conflict', __( 'Could not save the conversation. Reload it and check the action status before trying again.', 'wp-cortex' ), array( 'status' => 409 ) );
+	}
+
+	/**
 	 * Runs one model turn for a message and stores the conversation.
 	 *
 	 * @param array  $conversation Stored conversation (its transcript may already be updated).
@@ -293,15 +306,23 @@ final class ChatAgent {
 	 * @param array  $context      Screen context.
 	 * @param int    $user_id      Current user.
 	 * @param array  $ui_actions   UI actions of a confirmed action card, run before those of the answer.
-	 * @return array{conversation_id: int, title: string, items: array, actions: array}
+	 * @return array{conversation_id: int, title: string, items: array, actions: array}|WP_Error
 	 */
-	private function turn( array $conversation, string $title, string $message, array $items, array $context, int $user_id, array $ui_actions = array() ): array {
+	private function turn( array $conversation, string $title, string $message, array $items, array $context, int $user_id, array $ui_actions = array() ) {
 		$conversation_id = (int) $conversation['id'];
 		$transcript      = $conversation['transcript'];
 		$history         = $this->decode_messages( $conversation['messages'] );
 		$actions         = array();
 
 		$history[] = new UserMessage( array( new MessagePart( $message ) ) );
+
+		// Record the decision before contacting the model, even if that request times out.
+		if ( AbilityTool::ACTION_ROLE === ( $items[0]['role'] ?? '' ) ) {
+			$conversation['messages'] = array_map( static fn( Message $m ) => $m->toArray(), $this->trim_history( $history ) );
+			if ( ! $this->store->save( $conversation_id, $user_id, $title, $conversation['messages'], $transcript, $conversation['snapshot'] ) ) {
+				return $this->write_error();
+			}
+		}
 
 		$outcome = $this->run_loop( $history, $context, $user_id, $items, $actions );
 
@@ -324,7 +345,9 @@ final class ChatAgent {
 		$items      = array_merge( array_values( $resolved ), $new_items );
 		$stored     = null === $history ? $conversation['messages'] : array_map( static fn( Message $m ) => $m->toArray(), $this->trim_history( $history ) );
 
-		$this->store->save( $conversation_id, $user_id, $title, $stored, $transcript );
+		if ( ! $this->store->save( $conversation_id, $user_id, $title, $stored, $transcript, $conversation['snapshot'] ) ) {
+			return $this->write_error();
+		}
 
 		return array(
 			'conversation_id' => $conversation_id,
@@ -762,7 +785,19 @@ final class ChatAgent {
 			return $this->from_first_user_text( $messages );
 		}
 
-		return $this->from_first_user_text( array_slice( $messages, $count - self::HISTORY_LIMIT ) );
+		$recent = $this->from_first_user_text( array_slice( $messages, -self::HISTORY_LIMIT ) );
+		if ( $recent ) {
+			return $recent;
+		}
+
+		// Keep a long final tool turn intact, including its initiating user message.
+		for ( $i = $count - self::HISTORY_LIMIT - 1; $i >= 0; --$i ) {
+			if ( $this->from_first_user_text( array( $messages[ $i ] ) ) ) {
+				return array_slice( $messages, $i );
+			}
+		}
+
+		return array();
 	}
 
 	/**

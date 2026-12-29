@@ -96,7 +96,7 @@ final class ConversationStore {
 	 *
 	 * @param int $id      Conversation ID.
 	 * @param int $user_id Owner.
-	 * @return array{id: int, user_id: int, title: string, messages: array, transcript: array, created_at: string, updated_at: string}|null
+	 * @return array{id: int, user_id: int, title: string, messages: array, snapshot: string, transcript: array, created_at: string, updated_at: string}|null
 	 */
 	public function get( int $id, int $user_id ): ?array {
 		global $wpdb;
@@ -116,6 +116,7 @@ final class ConversationStore {
 			'user_id'    => (int) $row['user_id'],
 			'title'      => (string) $row['title'],
 			'messages'   => is_array( $messages ) ? $messages : array(),
+			'snapshot'   => (string) $row['transcript'],
 			'transcript' => is_array( $transcript ) ? $transcript : array(),
 			'created_at' => (string) $row['created_at'],
 			'updated_at' => (string) $row['updated_at'],
@@ -153,28 +154,40 @@ final class ConversationStore {
 	 * @param string $title      Title.
 	 * @param array  $messages   LLM history (Message::toArray() items).
 	 * @param array  $transcript UI items.
+	 * @param string $snapshot   Original transcript, advanced on a successful write.
 	 * @return bool
 	 */
-	public function save( int $id, int $user_id, string $title, array $messages, array $transcript ): bool {
+	public function save( int $id, int $user_id, string $title, array $messages, array $transcript, string &$snapshot ): bool {
 		global $wpdb;
 
-		$updated = $wpdb->update(
-			self::table(),
-			array(
-				'title'      => mb_substr( $title, 0, 200 ),
-				'messages'   => wp_json_encode( array_values( $messages ), JSON_PARTIAL_OUTPUT_ON_ERROR ),
-				'transcript' => wp_json_encode( array_values( $transcript ), JSON_PARTIAL_OUTPUT_ON_ERROR ),
-				'updated_at' => current_time( 'mysql', true ),
-			),
-			array(
-				'id'      => $id,
-				'user_id' => $user_id,
-			),
-			array( '%s', '%s', '%s', '%s' ),
-			array( '%d', '%d' )
+		$table   = self::table();
+		$encoded = wp_json_encode( array_values( $transcript ), JSON_PARTIAL_OUTPUT_ON_ERROR );
+		$history = wp_json_encode( array_values( $messages ), JSON_PARTIAL_OUTPUT_ON_ERROR );
+
+		if ( false === $encoded || false === $history ) {
+			return false;
+		}
+
+		// A stale model response must never restore a pending action card.
+		$updated = $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$table} SET title = %s, messages = %s, transcript = %s, updated_at = %s WHERE id = %d AND user_id = %d AND CAST(transcript AS BINARY) = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				mb_substr( $title, 0, 200 ),
+				$history,
+				$encoded,
+				current_time( 'mysql', true ),
+				$id,
+				$user_id,
+				$snapshot
+			)
 		);
 
-		return false !== $updated;
+		if ( 1 !== $updated ) {
+			return false;
+		}
+
+		$snapshot = $encoded;
+		return true;
 	}
 
 	/**
@@ -248,35 +261,7 @@ final class ConversationStore {
 			return false;
 		}
 
-		return $this->update_transcript( $id, $user_id, $conversation['transcript'] );
-	}
-
-	/**
-	 * Updates only the UI transcript of a conversation.
-	 *
-	 * @param int   $id         Conversation ID.
-	 * @param int   $user_id    Owner.
-	 * @param array $transcript Transcript items.
-	 * @return bool True when the row was updated.
-	 */
-	private function update_transcript( int $id, int $user_id, array $transcript ): bool {
-		global $wpdb;
-
-		$updated = $wpdb->update(
-			self::table(),
-			array(
-				'transcript' => wp_json_encode( array_values( $transcript ), JSON_PARTIAL_OUTPUT_ON_ERROR ),
-				'updated_at' => current_time( 'mysql', true ),
-			),
-			array(
-				'id'      => $id,
-				'user_id' => $user_id,
-			),
-			array( '%s', '%s' ),
-			array( '%d', '%d' )
-		);
-
-		return false !== $updated;
+		return $this->save( $id, $user_id, $conversation['title'], $conversation['messages'], $conversation['transcript'], $conversation['snapshot'] );
 	}
 
 	/**
