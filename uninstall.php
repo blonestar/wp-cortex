@@ -27,6 +27,7 @@ foreach ( array( 'wp_cortex_settings', 'wp_cortex_index_run', 'wp_cortex_index_l
 delete_transient( 'wp_cortex_update_release' );
 delete_transient( 'wp_cortex_hubspot_schema' );
 
+wp_unschedule_hook( 'wp_cortex_retry_enqueue' );
 wp_clear_scheduled_hook( 'wp_cortex_process_queue' );
 wp_clear_scheduled_hook( 'wp_cortex_index_watchdog' );
 wp_clear_scheduled_hook( 'wp_cortex_purge_visitor_chats' );

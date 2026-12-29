@@ -170,6 +170,7 @@ final class Plugin {
 	 * Deactivation: stop background work. Data is kept until uninstall.
 	 */
 	public static function deactivate(): void {
+		wp_unschedule_hook( PostSync::RETRY_HOOK );
 		wp_clear_scheduled_hook( PostSync::CRON_HOOK );
 		wp_clear_scheduled_hook( IndexWorker::CRON_HOOK );
 		wp_clear_scheduled_hook( VisitorChatStore::PURGE_HOOK );

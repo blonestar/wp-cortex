@@ -8,6 +8,7 @@
 namespace WPCortex\Indexing;
 
 use WPCortex\Settings;
+use WPCortex\Storage\Lock;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,7 +17,8 @@ defined( 'ABSPATH' ) || exit;
  */
 final class PostSync {
 
-	public const CRON_HOOK = 'wp_cortex_process_queue';
+	public const RETRY_HOOK = 'wp_cortex_retry_enqueue';
+	public const CRON_HOOK  = 'wp_cortex_process_queue';
 
 	public const QUEUE_OPTION     = 'wp_cortex_sync_queue';
 	public const LAST_SYNC_OPTION = 'wp_cortex_last_sync';
@@ -39,6 +41,7 @@ final class PostSync {
 	 * Registers hooks.
 	 */
 	public function register(): void {
+		add_action( self::RETRY_HOOK, array( $this, 'enqueue' ) );
 		add_action( self::CRON_HOOK, array( $this, 'process_queue' ) );
 
 		if ( ! Settings::get( 'auto_sync' ) ) {
@@ -50,6 +53,8 @@ final class PostSync {
 		add_action( 'trashed_post', array( $this, 'on_post_change' ), 10, 1 );
 		add_action( 'untrashed_post', array( $this, 'on_post_change' ), 10, 1 );
 		add_action( 'transition_post_status', array( $this, 'on_transition' ), 10, 3 );
+		add_action( 'edited_term', array( $this, 'on_term_change' ), 10, 3 );
+		add_action( 'delete_term', array( $this, 'on_term_change' ), 10, 5 );
 		add_action( 'set_object_terms', array( $this, 'on_post_change' ), 10, 1 );
 		add_action( 'added_post_meta', array( $this, 'on_meta_change' ), 10, 3 );
 		add_action( 'updated_post_meta', array( $this, 'on_meta_change' ), 10, 3 );
@@ -102,6 +107,18 @@ final class PostSync {
 	}
 
 	/**
+	 * Refresh assigned posts when a term is renamed or removed.
+	 */
+	public function on_term_change( $id, $tt_id, $taxonomy, $deleted = null, $objects = null ): void {
+		$ids = $objects ?? get_objects_in_term( $id, $taxonomy );
+		if ( is_array( $ids ) ) {
+			foreach ( $ids as $post_id ) {
+				$this->queue( (int) $post_id );
+			}
+		}
+	}
+
+	/**
 	 * Post meta hook; only Yoast keys, configured meta keys and (with media indexing)
 	 * attachment meta keys matter.
 	 *
@@ -112,10 +129,23 @@ final class PostSync {
 	public function on_meta_change( $meta_id, $post_id, $key ): void {
 		if ( str_starts_with( (string) $key, '_yoast_wpseo_' )
 			|| in_array( $key, (array) Settings::get( 'meta_keys' ), true )
+			|| $this->is_acf_meta( (int) $post_id, (string) $key )
 			|| ( Settings::index_media() && in_array( $key, self::MEDIA_META_KEYS, true ) )
 		) {
 			$this->queue( (int) $post_id );
 		}
+	}
+
+	/**
+	 * ACF stores the field reference under an underscore-prefixed key.
+	 */
+	private function is_acf_meta( int $post_id, string $key ): bool {
+		if ( ! Settings::get( 'index_acf' ) || ! function_exists( 'get_field_objects' ) ) {
+			return false;
+		}
+
+		$reference = get_post_meta( $post_id, '_' . ltrim( $key, '_' ), true );
+		return is_string( $reference ) && str_starts_with( $reference, 'field_' );
 	}
 
 	/**
@@ -172,11 +202,50 @@ final class PostSync {
 			return;
 		}
 
-		$queue         = array_map( 'intval', (array) get_option( self::QUEUE_OPTION, array() ) );
-		$queue         = array_values( array_unique( array_merge( $queue, array_values( $this->pending ) ) ) );
+		$this->enqueue( $this->pending );
 		$this->pending = array();
+	}
 
-		update_option( self::QUEUE_OPTION, $queue, false );
+	/**
+	 * Load the latest generation of each edit, including legacy lists of IDs.
+	 */
+	private static function entries(): array {
+		wp_cache_delete( self::QUEUE_OPTION, 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
+		$entries = array();
+		foreach ( (array) get_option( self::QUEUE_OPTION, array() ) as $id => $entry ) {
+			if ( is_array( $entry ) ) {
+				$entries[ $id ] = $entry;
+			} else {
+				$entries[ (int) $entry ] = array( 'version' => '', 'attempt' => 0 );
+			}
+		}
+
+		return $entries;
+	}
+
+	/**
+	 * Never hold the queue lock while extracting or calling an embedding provider.
+	 */
+	public function enqueue( array $ids ): void {
+		if ( ! Lock::acquire( 'queue', 5 ) ) {
+			wp_schedule_single_event( time() + 30, self::RETRY_HOOK, array( array_values( $ids ) ) );
+			return;
+		}
+
+		try {
+			$entries = self::entries();
+			$version = wp_generate_uuid4();
+			foreach ( $ids as $id ) {
+				$entries[ $id ] = array( 'version' => $version, 'attempt' => 0 );
+			}
+
+			if ( ! update_option( self::QUEUE_OPTION, $entries, false ) ) {
+				wp_schedule_single_event( time() + 30, self::RETRY_HOOK, array( array_values( $ids ) ) );
+			}
+		} finally {
+			Lock::release( 'queue' );
+		}
 
 		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
 			wp_schedule_single_event( time() + 15, self::CRON_HOOK );
@@ -184,48 +253,74 @@ final class PostSync {
 	}
 
 	/**
-	 * Cron callback: indexes a slice of the queue.
+	 * Leave work durable until acknowledged. A pending event also covers worker crashes.
 	 */
 	public function process_queue(): void {
-		if ( IndexRun::is_running() ) {
-			wp_schedule_single_event( time() + 60, self::CRON_HOOK );
+		if ( ! self::entries() ) {
 			return;
 		}
 
-		$queue = array_values( array_map( 'intval', (array) get_option( self::QUEUE_OPTION, array() ) ) );
-		if ( ! $queue ) {
+		wp_schedule_single_event( time() + 60, self::CRON_HOOK );
+		if ( ! Lock::acquire( IndexRun::LOCK ) ) {
 			return;
 		}
-
-		$ids       = array_slice( $queue, 0, self::BATCH );
-		$remaining = array_slice( $queue, self::BATCH );
-
-		update_option( self::QUEUE_OPTION, $remaining, false );
 
 		try {
-			$result = ( new Indexer() )->index_posts( $ids );
-			$errors = $result['errors'];
-		} catch ( \Throwable $e ) {
-			$errors = array(
-				array(
-					'post_id' => 0,
-					'message' => $e->getMessage(),
-				),
-			);
+			if ( in_array( IndexRun::state()['status'] ?? '', array( 'running', 'paused' ), true ) ) {
+				return;
+			}
+
+			$batch = array_slice( self::entries(), 0, self::BATCH, true );
+			if ( ! $batch ) {
+				return;
+			}
+
+			try {
+				$result = ( new Indexer() )->index_posts( array_keys( $batch ) );
+				$errors = $result['errors'];
+			} catch ( \Throwable $e ) {
+				$errors = array( array( 'post_id' => 0, 'message' => $e->getMessage() ) );
+			}
+
+			$this->acknowledge( $batch, $errors );
+		} finally {
+			Lock::release( IndexRun::LOCK );
+		}
+	}
+
+	/**
+	 * Retry failures up to three attempts and preserve edits made during this batch.
+	 */
+	private function acknowledge( array $batch, array $errors ): void {
+		if ( ! Lock::acquire( 'queue', 5 ) ) {
+			return;
 		}
 
-		update_option(
-			self::LAST_SYNC_OPTION,
-			array(
-				'time'   => time(),
-				'count'  => count( $ids ),
-				'errors' => array_slice( $errors, 0, 10 ),
-			),
-			false
-		);
+		try {
+			$entries = self::entries();
+			$failed  = array_flip( array_column( $errors, 'post_id' ) );
+			foreach ( $batch as $id => $entry ) {
+				if ( ( $entries[ $id ] ?? null ) !== $entry ) {
+					continue;
+				}
+				unset( $entries[ $id ] );
+				if ( ( isset( $failed[0] ) || isset( $failed[ $id ] ) ) && ++$entry['attempt'] < 3 ) {
+					$entries[ $id ] = $entry;
+				}
+			}
 
-		if ( $remaining && ! wp_next_scheduled( self::CRON_HOOK ) ) {
-			wp_schedule_single_event( time() + 15, self::CRON_HOOK );
+			update_option( self::QUEUE_OPTION, $entries, false );
+			update_option(
+				self::LAST_SYNC_OPTION,
+				array(
+					'time'   => time(),
+					'count'  => count( $batch ),
+					'errors' => array_slice( $errors, 0, 10 ),
+				),
+				false
+			);
+		} finally {
+			Lock::release( 'queue' );
 		}
 	}
 }
