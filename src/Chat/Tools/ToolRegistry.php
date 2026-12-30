@@ -10,6 +10,7 @@ namespace WPCortex\Chat\Tools;
 use WordPress\AiClient\Tools\DTO\FunctionCall;
 use WordPress\AiClient\Tools\DTO\FunctionDeclaration;
 use WP_AI_Client_Ability_Function_Resolver;
+use WPCortex\Chat\VisitorChatStore;
 use WPCortex\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -92,11 +93,16 @@ final class ToolRegistry {
 	 *
 	 * @param ToolContext $context  Turn context; its scope selects the theme folder and the filter.
 	 * @param Tool[]      $builtins Tools of the plugin.
+	 * @param bool        $sandbox  Only allow the two read-only visitor tools in tests.
 	 */
-	public static function build( ToolContext $context, array $builtins ): self {
+	public static function build( ToolContext $context, array $builtins, bool $sandbox = false ): self {
 		$registry = new self( $context );
 
-		foreach ( $registry->collect( $builtins ) as $name => $tool ) {
+		$tools = $sandbox ? array( 'search_site' => new Public\SearchSite(), 'get_page' => new Public\GetPage() ) : $registry->collect( $builtins );
+		if ( $context instanceof Public\PublicContext && $context->contact_declined ) {
+			unset( $tools['save_contact_details'] );
+		}
+		foreach ( $tools as $name => $tool ) {
 			if ( Settings::tool_enabled( $context->scope(), $name ) ) {
 				$registry->add( $name, $tool );
 			}
@@ -256,7 +262,48 @@ final class ToolRegistry {
 		}
 
 		try {
-			$result = $tool->execute( (array) $call->getArgs(), $this->context );
+			$args = (array) $call->getArgs();
+			if ( 'save_contact_details' === $name && $this->context instanceof Public\PublicContext ) {
+				$check = $this->context->consent;
+				if ( ! $check ) {
+					return array( 'error' => 'Contact verification is unavailable.' );
+				}
+				$args = array_map( 'sanitize_textarea_field', array_filter( array_intersect_key( $args, VisitorChatStore::CONTACT_FIELDS ), 'is_string' ) );
+				$proposed = array_filter( array_intersect_key( $args, array( 'email' => true, 'phone' => true ) ) );
+				unset( $args['email'], $args['phone'] );
+				$request  = $args['request'] ?? '';
+				$channels = $this->context->state['channels'] ?? array();
+				if ( '' !== $request || $proposed ) {
+					$state    = ( new VisitorChatStore() )->contact_state( $this->context->chat_id(), $proposed );
+					$proposed = $check->incremental( $proposed, $state, $channels, $request );
+				}
+				$allowed  = $this->context->allowed_contact_fields( $proposed );
+				$verified = $check->verify( $allowed, $channels, $args, $proposed['phone'] ?? '' );
+				$args     = $check->other_fields( $args );
+				if ( null === $args ) {
+					return array( 'error' => 'Nothing saved. A numeric detail could not be verified. Never claim a save or retry this turn.' );
+				}
+				if ( ! $check->timing_verified() ) {
+					return array( 'error' => 'Nothing saved. The timing update could not be verified. Ask for clarification without repeating any contact details.' );
+				}
+				if ( $proposed ) {
+					if ( ! $verified ) {
+						$refused = in_array( 'declined', array_intersect_key( $channels, $proposed ), true )
+							|| in_array( 'deny', array_intersect_key( $check->decisions(), $proposed ), true );
+						return array(
+							'error' => $refused
+								? 'Nothing saved. Respect refused channels and third-party details. Do not retry or offer contact again.'
+								: 'Nothing saved. Do not retry this turn. Ask one short clarification about the visitor’s own preferred details only if they want contact.',
+						);
+					}
+					$args = $check->with_restriction( $verified + $args );
+				} elseif ( $request && ( $args['request'] ?? '' ) !== $request ) {
+					return array( 'error' => 'Nothing saved. Leave contact values and identifiers out of the request. Do not claim any details were recorded.' );
+				} elseif ( isset( $args['request'] ) && 'qualified' === $this->context->phone_check && ! $check->timing() && empty( $state['restricted'] ) ) {
+					return array( 'error' => 'Nothing saved. Do not record a callback request without a verified contact channel.' );
+				}
+			}
+			$result = $tool->execute( $args, $this->context );
 
 			// Failed calls (for example invalid arguments) do not count, so the model can correct them.
 			if ( ! is_array( $result ) || ! isset( $result['error'] ) ) {
@@ -285,7 +332,10 @@ final class ToolRegistry {
 				return;
 			}
 
-			$parameters  = $tool->parameters( $this->context );
+			$parameters = $tool->parameters( $this->context );
+			if ( 'save_contact_details' === $name && $this->context instanceof Public\PublicContext && isset( $parameters['properties'] ) ) {
+				$parameters['properties'] = $this->context->allowed_contact_fields( array_intersect_key( $parameters['properties'], VisitorChatStore::CONTACT_FIELDS ) );
+			}
 			$declaration = new FunctionDeclaration( $name, $tool->description( $this->context ), $parameters ? $parameters : null );
 			$lines       = $tool->instructions( $this->context );
 		} catch ( \Throwable $e ) {

@@ -1,0 +1,346 @@
+/* Knowledge uses the same cards, status badges and tabs as the other Cortex screens. */
+.wp-cortex-knowledge {
+	max-width: 1300px;
+	overflow-wrap: anywhere;
+}
+
+.wp-cortex-knowledge[aria-busy="true"] {
+	cursor: progress;
+	opacity: 0.7;
+}
+
+.wp-cortex-knowledge .wp-cortex-tabs {
+	max-width: none;
+	margin-bottom: 20px;
+}
+
+.wp-cortex-knowledge .nav-tab {
+	cursor: pointer;
+}
+
+.wp-cortex-knowledge .wp-cortex-card {
+	max-width: none;
+	border-radius: 6px;
+	padding: 18px 20px;
+	margin: 0 0 16px;
+	min-width: 0;
+}
+
+.wp-cortex-knowledge h1 {
+	margin-bottom: 12px;
+}
+
+.wp-cortex-knowledge .wp-cortex-card h2:first-child,
+.wp-cortex-knowledge .wp-cortex-leads-toolbar h2 {
+	margin-top: 0;
+	margin-bottom: 12px;
+}
+
+.wp-cortex-knowledge .wp-cortex-intro {
+	margin: 0 0 12px;
+	font-size: 14px;
+}
+
+.wp-cortex-knowledge .wp-cortex-leads-toolbar-end {
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.wp-cortex-knowledge .wp-cortex-leads-toolbar input.large-text {
+	flex: 1 1 230px;
+	width: auto;
+}
+
+.wp-cortex-knowledge .wp-cortex-leads-toolbar:last-child {
+	margin-bottom: 0;
+}
+
+.wp-cortex-knowledge .button-link {
+	text-align: start;
+}
+
+.wp-cortex-knowledge .description {
+	color: #50575e;
+	font-size: 13px;
+	margin: 6px 0 14px;
+}
+
+.wp-cortex-knowledge-table {
+	overflow-x: auto;
+}
+
+.wp-cortex-knowledge-table table {
+	table-layout: fixed;
+	min-width: 760px;
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+.wp-cortex-knowledge-table .widefat :is(th, td) {
+	vertical-align: middle;
+	padding: 14px 16px;
+}
+
+.wp-cortex-knowledge-table .widefat th {
+	background: #f6f7f7;
+	font-weight: 600;
+	padding-block: 10px;
+}
+
+.wp-cortex-knowledge-table :is(td, th):first-child {
+	width: 42%;
+}
+
+.wp-cortex-knowledge-table :is(td, th):last-child {
+	width: 8%;
+}
+
+.wp-cortex-knowledge-table .dashicons {
+	font-size: 17px;
+	color: #646970;
+}
+
+.wp-cortex-knowledge-table tr + tr td {
+	border-top: 1px solid #e5e5e5;
+}
+
+.wp-cortex-knowledge-table td:first-child button,
+.wp-cortex-knowledge-source :is(button, a) {
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wp-cortex-knowledge-excerpt {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin-top: 4px;
+	color: #50575e;
+}
+
+.wp-cortex-knowledge-columns,
+.wp-cortex-knowledge-types {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 18px;
+	align-items: start;
+}
+
+.wp-cortex-knowledge-editor {
+	grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.wp-cortex-knowledge-field[hidden] {
+	display: none;
+}
+
+.wp-cortex-knowledge-field select {
+	width: 100%;
+	max-width: none;
+}
+
+.wp-cortex-knowledge details {
+	margin-block: 14px;
+}
+
+.wp-cortex-knowledge summary {
+	cursor: pointer;
+	color: #2271b1;
+}
+
+.wp-cortex-knowledge-types {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: stretch;
+	gap: 12px;
+	margin: 10px 0 18px;
+}
+
+.wp-cortex-knowledge-types label {
+	display: flex;
+	gap: 8px;
+	border: 1px solid #c3c4c7;
+	border-radius: 5px;
+	padding: 14px;
+}
+
+.wp-cortex-knowledge-types input {
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+
+.wp-cortex-knowledge-types label:has(:checked) {
+	border-color: #2271b1;
+	box-shadow: inset 0 0 0 1px #2271b1;
+	background: #f0f6fc;
+}
+
+.wp-cortex-knowledge-types .description {
+	margin: 4px 0 0;
+}
+
+.wp-cortex-knowledge-field,
+.wp-cortex-knowledge-field strong,
+.wp-cortex-knowledge-field span {
+	display: block;
+}
+
+.wp-cortex-knowledge-field {
+	margin: 0 0 16px;
+}
+
+.wp-cortex-knowledge-field strong {
+	margin: 0 0 7px;
+	font-size: 14px;
+}
+
+.wp-cortex-knowledge-field .large-text {
+	width: 100%;
+	line-height: 1.6;
+	font-size: 14px;
+	padding: 7px 10px;
+}
+
+.wp-cortex-knowledge-source {
+	border-top: 1px solid #dcdcde;
+	margin-top: 14px;
+	padding-top: 14px;
+}
+
+.wp-cortex-knowledge-source mark {
+	background: #fff2c2;
+	color: inherit;
+}
+
+.wp-cortex-knowledge-source p,
+.wp-cortex-knowledge-assistant,
+.wp-cortex-knowledge-user {
+	white-space: pre-wrap;
+	line-height: 1.55;
+	font-size: 14px;
+}
+
+.wp-cortex-knowledge-user {
+	background: #f0f6fc;
+	margin-left: 30px;
+	border-radius: 10px 10px 0 10px;
+	padding: 12px 14px;
+}
+
+.wp-cortex-knowledge-review {
+	grid-template-columns: minmax(240px, 32%) minmax(0, 1fr);
+}
+
+.wp-cortex-knowledge-review .wp-cortex-card:first-child {
+	padding: 0;
+	overflow-y: auto;
+	max-height: 650px;
+}
+
+.wp-cortex-knowledge-review .wp-cortex-card:first-child h2 {
+	padding: 14px 16px;
+	margin: 0;
+	background: #f6f7f7;
+}
+
+.wp-cortex-knowledge-item {
+	display: block;
+	width: 100%;
+	background: #fff;
+	text-align: start;
+	border: 0;
+	border-top: 1px solid #dcdcde;
+	padding: 14px 16px;
+	cursor: pointer;
+	color: #1d2327;
+	font-size: 14px;
+	overflow-wrap: anywhere;
+}
+
+.wp-cortex-knowledge-item[aria-pressed="true"],
+.wp-cortex-knowledge-item:hover {
+	background: #f0f6fc;
+	box-shadow: inset 4px 0 #2271b1;
+	color: #135e96;
+}
+
+.wp-cortex-knowledge-item span {
+	display: block;
+	font-size: 13px;
+	margin-top: 5px;
+	color: #50575e;
+}
+
+@media (max-width: 900px) {
+	.wp-cortex-knowledge-columns,
+	.wp-cortex-knowledge-types {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wp-cortex-knowledge .wp-cortex-segmented {
+		flex-wrap: wrap;
+	}
+
+	.wp-cortex-knowledge .wp-cortex-leads-toolbar-end {
+		margin-left: 0;
+		width: 100%;
+	}
+
+	.wp-cortex-knowledge-review .wp-cortex-card:first-child {
+		max-height: 260px;
+	}
+}
+
+@media (max-width: 782px) {
+	.wp-cortex-knowledge-table .widefat {
+		min-width: 0;
+	}
+
+	.wp-cortex-knowledge-table thead {
+		position: absolute;
+		clip-path: inset(50%);
+	}
+
+	.wp-cortex-knowledge-table tbody {
+		display: block;
+	}
+
+	.wp-cortex-knowledge-table tr {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px;
+		padding: 14px;
+	}
+
+	.wp-cortex-knowledge-table tr + tr {
+		border-top: 1px solid #dcdcde;
+	}
+
+	.wp-cortex-knowledge-table table.widefat tbody tr td {
+		width: auto;
+		border: 0;
+		padding: 0;
+	}
+
+	.wp-cortex-knowledge-table table.widefat tbody tr td:first-child {
+		width: 100%;
+	}
+
+	.wp-cortex-knowledge-table td:last-child:not(:first-child) {
+		margin-left: auto;
+	}
+}
+
+.wp-cortex-knowledge .wp-cortex-leads-toolbar-end:has(input[type="search"]) {
+	flex-wrap: nowrap;
+}
+
+.wp-cortex-knowledge .wp-cortex-leads-toolbar-end input[type="search"] {
+	min-width: 0;
+	width: 215px;
+}
+
+.wp-cortex-knowledge .page-title-action {
+	margin-inline-start: 6px;
+}

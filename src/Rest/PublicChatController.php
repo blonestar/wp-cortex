@@ -95,6 +95,11 @@ final class PublicChatController {
 								),
 								'text'  => array( 'type' => 'string' ),
 								'image' => array( 'type' => 'boolean' ),
+								'labels' => array(
+									'type'     => 'array',
+									'maxItems' => 6,
+									'items'    => array( 'type' => 'string', 'maxLength' => 16 ),
+								),
 							),
 						),
 					),
@@ -241,8 +246,13 @@ final class PublicChatController {
 			}
 
 			// A failed log write must not repeat a completed model turn.
+			if ( isset( $result['trace'] ) ) {
+				$log[0]['knowledge_trace'] = $result['trace'];
+			}
 			$store->append( $chat_id, $log );
 		}
+
+		unset( $result['trace'] );
 
 		// Notices are for the log: the assistant confirms in the visitor's language.
 		$result['items'] = array_values( array_filter( $result['items'], static fn( $item ) => 'notice' !== ( $item['role'] ?? '' ) ) );

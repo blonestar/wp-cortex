@@ -18,12 +18,14 @@ use WPCortex\Chat\Tools\Public\GetShippingMethods;
 use WPCortex\Chat\Tools\Public\GoToPage;
 use WPCortex\Chat\Tools\Public\PublicContext;
 use WPCortex\Chat\Tools\Public\RemoveCoupon;
+use WPCortex\Chat\Tools\Public\SearchSite;
 use WPCortex\Chat\Tools\Public\SelectShippingMethod;
 use WPCortex\Chat\Tools\Public\SelectProductOptions;
 use WPCortex\Chat\Tools\Public\UpdateCartQuantity;
 use WPCortex\Chat\Tools\ToolRegistry;
 use WPCortex\Indexing\Indexer;
 use WPCortex\Indexing\PostSync;
+use WPCortex\Knowledge\Evidence;
 use WPCortex\Search\SearchService;
 use WPCortex\Settings;
 
@@ -102,6 +104,25 @@ $check( '2' === $fields['review_count'] && '4' === $fields['average_rating'] && 
 $check( str_contains( $fields['dimensions'], '60 × 55' ) && $admin->search( 'AfterComparison' ) && $admin->search( 'LiteralComparison' ), 'Decode dimensions and preserve review text after a comparison' );
 $check( ! $public->search( 'LegacyReviewText' ) && ! $public->search( 'CortexReviewer' ), 'Review text and author private by default' );
 
+$visitor = new PublicContext( 0, 0, '', '' );
+$visitor->behavior['stock'] = true;
+$matches = ( new SearchSite() )->execute( array( 'query' => $sku, 'recommend' => true ), $visitor );
+$check( array( $id ) === array_column( $matches['results'], 'id' ), 'Recommendation search respects the actual public WooCommerce stock field' );
+( new GetPage() )->execute( array( 'post_id' => $id ), $visitor );
+$case = array(
+	'kind'     => 'turn',
+	'question' => 'Any reviews?',
+	'answer'   => 'No reviews.',
+	'signals'  => array( 'absence' ),
+	'local'    => 'behavior',
+	'trace'    => $visitor->trace(),
+);
+$evidence = new Evidence( 'changed' );
+$detail = $evidence->exchange( $case, true );
+$check( 'scope' === $detail['diagnostics'][ $id ] && ! str_contains( wp_json_encode( $detail ), 'LegacyReviewText' ), 'Diagnose private reviews without reading their text into a finding' );
+$check( in_array( true, array_column( $detail['sources'], 'read' ), true ) && str_contains( wp_json_encode( $detail ), 'review_count: 2' ), 'Verify the actual get_page delivery of a review count' );
+$check( ! isset( $evidence->exchange( $case, false )['diagnostics'] ), 'Keep admin field presence local' );
+
 // Cart tools propose one ephemeral action. WP-CLI has no shopper session.
 $cart_tools = array( 'get_cart', 'get_cart_totals', 'add_to_cart', 'update_cart_quantity', 'remove_cart_item', 'clear_cart' );
 $context    = new PublicContext( 0, $id, '', '', array() );
@@ -112,6 +133,8 @@ $shopping = array_merge( $settings, array( 'public_chat_enabled' => true, 'publi
 update_option( Settings::OPTION, $shopping );
 $check( ! $add->is_available( new PublicContext( 0, $id, '', '' ) ), 'Older widgets cannot receive cart tools' );
 $check( $add->is_available( $context ), 'Cart tools work without a conversation log' );
+$preview = ToolRegistry::build( $context, array( $add, new ClearCart() ), true );
+$check( $preview->has( 'search_site' ) && $preview->has( 'get_page' ) && ! $preview->has( 'add_to_cart' ) && ! $preview->has( 'clear_cart' ), 'Knowledge previews exclude enabled shopping actions' );
 $unseen = new PublicContext( 0, 0, '', '', array() );
 $input  = array( 'post_id' => $id, 'quantity' => 2, 'price' => 0, 'key' => 'forged' );
 $check( isset( $add->execute( $input, $unseen )['error'] ), 'Refuse unseen products' );
@@ -224,6 +247,7 @@ $settings['field_scopes'] = array(
 );
 update_option( Settings::OPTION, $settings );
 ( new Indexer() )->index_posts( array( $id ) );
+$check( ! in_array( true, array_column( $evidence->exchange( $case, true )['sources'], 'read' ), true ), 'Changed payload cannot prove a historical page read' );
 $check( ! $public->search( $sku ) && ! $public->search( 'CortexReviewer' ) && $public->search( 'LegacyReviewText' ), 'Independent SKU, text and reviewer scopes' );
 $sync->flush();
 delete_option( PostSync::QUEUE_OPTION );
@@ -261,6 +285,11 @@ $product->set_stock_status( 'outofstock' );
 $product->save();
 $check( null === $public->get_document( $id ), 'Hide unavailable products when the shop requires it' );
 update_option( 'woocommerce_hide_out_of_stock_items', 'no' );
+( new Indexer() )->index_posts( array( $id ) );
+$search = new SearchSite();
+$direct = $search->execute( array( 'query' => 'Conference' ), $visitor );
+$recommended = $search->execute( array( 'query' => 'Conference', 'recommend' => true ), $visitor );
+$check( in_array( $id, array_column( $direct['results'], 'id' ), true ) && ! $recommended['results'], 'A visible out-of-stock product remains available for direct lookup only' );
 $product->set_catalog_visibility( 'hidden' );
 $product->save();
 $check( null === $public->get_document( $id ) && $admin->get_document( $id ), 'Hidden product blocked before the next sync' );

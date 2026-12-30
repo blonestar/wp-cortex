@@ -654,6 +654,9 @@
 			return item && ( 'user' === item.role || 'assistant' === item.role ) && ( item.text || ( 'user' === item.role && item.image ) );
 		} ).flatMap( function ( item ) {
 			var turn = { role: item.role, text: item.text || '' };
+			if ( 'assistant' === item.role && Array.isArray( item.labels ) ) {
+				turn.labels = item.labels;
+			}
 			if ( 'user' === item.role && item.image ) {
 				turn.image = true;
 			}

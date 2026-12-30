@@ -11,6 +11,35 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 - Optional WooCommerce cart cards in visitor chat. Shoppers can review items and totals, add simple products without options, set a line quantity, remove a line or empty the cart. Changes require confirmation in the shopper's browser. Follow-up messages include the outcome of earlier cards on the page. Shoppers can identify a configured line by a visible choice or swatch code. Visitor chat and cart cards load bundled translations for the site locale.
 
+- Cortex > Knowledge for visitor information and instructions, drafts, public search diagnostics, private chat previews and repeatable reply tests.
+- Configurable visitor roles, tone, initiative, recommendation policy, optional in-stock product searches and private behavior previews.
+- Business rules, contact refusal handling and context-aware conversation review with editable suggestions and evidence for individual findings.
+- Conversation hints, contact preferences, targeted and deep review queues, bounded retries, call estimates and private diagnostics for missing product reviews.
+- An independent reasoning level for Knowledge analysis with a selected model and a supported provider.
+- Local knowledge checks, optional AI review and scheduling with a monthly call limit, and opt-in analysis of recent visitor questions with private search traces.
+
+### Fixed
+
+- Show product names as plain text when the visitor model returns empty links.
+- Preserve callback conditions when visitors add quantities, prices or delivery dates. Support changing or removing a time limit while updating the topic. Keep the previous request if the timing check fails.
+- Accept a number and permission in separate messages and retry confirmed contact details that were never saved. A new time limit alone cannot reverse a refusal.
+- Verify uncertain contact details, ownership and intent with at most one extra visitor model call per message. Skip it for clear first-person contact statements and simple topic updates without a saved phone. Keep refused channels out of other lead fields.
+- Match equivalent phone prefixes and numbers next to times or addresses. Preserve delivery dates, prices, postal codes and English text containing times or web addresses, including split tool submissions.
+- Keep scheduled analysis moving after rejected inputs. Check the provider with a budgeted synthetic example after three rejections, isolate individual cases after a successful check and resume on the regular schedule after repeated failures. Defer unavailable embeddings behind text reviews.
+- Recheck challenged answers and retain existing reviews when the conversation reaches its storage limit.
+- Keep short names from masking parts of words and preserve long replies after unfinished conversation labels.
+- Recognize short refusals, later callback requests and polite recommendation limits. Exclude ranges, dimensions and mixed requests from recommendation counts.
+- Stop manual and scheduled analysis on provider outages and keep affected items queued for recovery.
+- Inspect and dismiss individual exchanges within a topic. Refresh contact masking without repeating paid classifications.
+- Defer checks for empty search results until an exchange is opened. Preserve currency ranges and product names in masked excerpts.
+- Visitor replies distinguish missing product data from confirmed zero reviews or unavailable stock and respect explicit limits on recommendations.
+- Preserve reply text around internal markers and discard malformed page references instead of linking to a guessed product.
+- Recognize explicit callback requests after a refusal and distinguish complaints from permission to call.
+- Label excessive recommendations, mask bare domains in conversation excerpts and limit retries after interrupted AI reviews.
+- Check only the edited entry on save and load conversation evidence on demand.
+- Knowledge review flags possible extra suggestions and matches AI decisions to their original examples even when the provider changes their order or omits an item.
+- Release the visitor conversation lock immediately after appending messages, including turns with client addresses.
+
 ## [0.17.0] - 2026-12-29
 
 ### Added
