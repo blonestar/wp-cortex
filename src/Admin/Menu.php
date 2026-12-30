@@ -39,6 +39,9 @@ final class Menu {
 	 */
 	private string $settings_hook = '';
 
+	/** Search & Relevance screen. */
+	private string $search_hook = '';
+
 	/**
 	 * Hook suffix of the Visitor chats screen.
 	 *
@@ -132,6 +135,19 @@ final class Menu {
 			array( $this, 'knowledge' )
 		);
 
+		$this->search_hook = (string) add_submenu_page(
+			self::SLUG_VISITORS,
+			__( 'Search & Relevance', 'wp-cortex' ),
+			__( 'Search & Relevance', 'wp-cortex' ),
+			'manage_options',
+			'wp-cortex-search',
+			static function () {
+				if ( Plugin::can_manage() ) {
+					echo '<div class="wrap wp-cortex-search"><h1>' . esc_html__( 'Search & Relevance', 'wp-cortex' ) . '</h1><div id="wp-cortex-search"></div></div>';
+				}
+			}
+		);
+
 		$this->settings_hook = (string) add_submenu_page(
 			self::SLUG_VISITORS,
 			__( 'Cortex Settings', 'wp-cortex' ),
@@ -183,6 +199,12 @@ final class Menu {
 	 * @param string $hook_suffix Current admin page hook suffix.
 	 */
 	public function enqueue( string $hook_suffix ): void {
+		if ( '' !== $this->search_hook && $hook_suffix === $this->search_hook && Plugin::can_manage() ) {
+			wp_enqueue_style( 'wp-cortex-search', WP_CORTEX_URL . 'assets/css/search.css', array(), Plugin::asset_version( 'assets/css/search.css' ) );
+			wp_enqueue_script( 'wp-cortex-search', WP_CORTEX_URL . 'assets/js/search.js', array( 'wp-api-fetch', 'wp-i18n' ), Plugin::asset_version( 'assets/js/search.js' ), true );
+			wp_set_script_translations( 'wp-cortex-search', 'wp-cortex' );
+			return;
+		}
 		$is_settings = '' !== $this->settings_hook && $hook_suffix === $this->settings_hook;
 		$is_visitors = '' !== $this->visitors_hook && $hook_suffix === $this->visitors_hook;
 		$is_reports  = '' !== $this->reports_hook && $hook_suffix === $this->reports_hook;

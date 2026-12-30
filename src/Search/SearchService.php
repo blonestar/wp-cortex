@@ -75,6 +75,11 @@ final class SearchService {
 		return $post instanceof \WP_Post && $row['subtype'] === $post->post_type && Indexer::public_eligible( $post );
 	}
 
+	/** Return cosine matches only. A provider failure must not turn BM25 scores into similarities. */
+	public function similar( array $vector ): ?array {
+		return $vector ? $this->group( $this->semantic( $vector, $this->build_where( array() ), 100 ), array(), 20 ) : null;
+	}
+
 	/**
 	 * Load posts in batches. Only WooCommerce visibility needs terms and metadata.
 	 */

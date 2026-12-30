@@ -18,8 +18,9 @@ use WPCortex\Indexing\Extractors\MediaExtractor;
 use WPCortex\Indexing\Extractors\MetaExtractor;
 use WPCortex\Indexing\Extractors\TaxonomyExtractor;
 use WPCortex\Indexing\Extractors\ThemeCompleteExtractor;
-use WPCortex\Indexing\Extractors\WooCommerceExtractor;
 use WPCortex\Indexing\Extractors\YoastExtractor;
+use WPCortex\Indexing\Extractors\WooCommerceExtractor;
+use WPCortex\Search\SearchIndex;
 use WPCortex\Settings;
 use WPCortex\Storage\Database;
 use WPCortex\Storage\Storage;
@@ -305,6 +306,7 @@ final class Indexer {
 						$doc->published_at,
 						$doc->modified_at,
 						$doc->fields,
+						Storage::SCOPE_PUBLIC === $scope ? SearchIndex::signature() : '',
 						array_column( $chunks, 'hash' ),
 					)
 				)
@@ -384,13 +386,15 @@ final class Indexer {
 
 	/**
 	 * Also checked at read time while queued changes may still be pending.
+	 * Pass the product by reference to reuse the checked WooCommerce object.
 	 */
-	public static function public_eligible( WP_Post $post ): bool {
+	public static function public_eligible( WP_Post $post, &$product = null ): bool {
 		return in_array( $post->post_type, Settings::post_types( Storage::SCOPE_PUBLIC ), true )
 			&& 'publish' === self::effective_status( $post )
 			&& ! self::is_password_protected( $post )
 			&& is_post_type_viewable( $post->post_type )
-			&& ( 'product' !== $post->post_type || WooCommerceExtractor::visible( $post->ID ) );
+			&& 'product_variation' !== $post->post_type
+			&& ( 'product' !== $post->post_type || WooCommerceExtractor::visible( $post->ID, $product ) );
 	}
 
 	/**
