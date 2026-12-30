@@ -2,7 +2,7 @@
 
 WP Cortex is a memory layer for WordPress. It indexes site content into a local SQLite store (structured fields, FTS5 full-text search and vector embeddings) so that AI search and chat features can be built on top of it. Indexes are stored locally. Optional embeddings, AI analysis, chat and integrations can send data to configured providers.
 
-- Version: 0.17.0
+- Version: 0.18.0
 - Author: Bojan
 - License: GPL-2.0-or-later
 
