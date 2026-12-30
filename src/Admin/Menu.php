@@ -21,10 +21,11 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Menu {
 
-	public const SLUG_SETTINGS = 'wp-cortex';
-	public const SLUG_VISITORS = 'wp-cortex-visitor-chats';
-	public const SLUG_REPORTS  = 'wp-cortex-issue-reports';
-	public const SLUG_LEADS    = 'wp-cortex-leads';
+	public const SLUG_SETTINGS  = 'wp-cortex';
+	public const SLUG_VISITORS  = 'wp-cortex-visitor-chats';
+	public const SLUG_KNOWLEDGE = 'wp-cortex-knowledge';
+	public const SLUG_REPORTS   = 'wp-cortex-issue-reports';
+	public const SLUG_LEADS     = 'wp-cortex-leads';
 
 	/**
 	 * Slug of the former Cortex > Indexing screen, now Settings > Indexing > Status & stats.
@@ -58,6 +59,9 @@ final class Menu {
 	 * @var string
 	 */
 	private string $reports_hook = '';
+
+	/** Hook suffix of the Knowledge screen. */
+	private string $knowledge_hook = '';
 
 	/**
 	 * Registers admin hooks.
@@ -119,6 +123,15 @@ final class Menu {
 			array( new IssueReportsPage(), 'render' )
 		);
 
+		$this->knowledge_hook = (string) add_submenu_page(
+			self::SLUG_VISITORS,
+			__( 'Cortex Knowledge', 'wp-cortex' ),
+			__( 'Knowledge', 'wp-cortex' ),
+			'manage_options',
+			self::SLUG_KNOWLEDGE,
+			array( $this, 'knowledge' )
+		);
+
 		$this->settings_hook = (string) add_submenu_page(
 			self::SLUG_VISITORS,
 			__( 'Cortex Settings', 'wp-cortex' ),
@@ -127,6 +140,15 @@ final class Menu {
 			self::SLUG_SETTINGS,
 			array( new SettingsPage(), 'render' )
 		);
+	}
+
+	/**
+	 * Knowledge screen. The library itself is fetched through private REST routes.
+	 */
+	public function knowledge(): void {
+		if ( Plugin::can_manage() ) {
+			echo '<div class="wrap wp-cortex-wrap wp-cortex-knowledge" id="wp-cortex-knowledge"><h1>' . esc_html__( 'Cortex Knowledge', 'wp-cortex' ) . '</h1><p>' . esc_html__( 'Loading…', 'wp-cortex' ) . '</p></div>';
+		}
 	}
 
 	/**
@@ -165,12 +187,19 @@ final class Menu {
 		$is_visitors = '' !== $this->visitors_hook && $hook_suffix === $this->visitors_hook;
 		$is_reports  = '' !== $this->reports_hook && $hook_suffix === $this->reports_hook;
 		$is_leads    = '' !== $this->leads_hook && $hook_suffix === $this->leads_hook;
+		$is_knowledge = '' !== $this->knowledge_hook && $hook_suffix === $this->knowledge_hook;
 
-		if ( ! $is_settings && ! $is_visitors && ! $is_reports && ! $is_leads ) {
+		if ( ! $is_knowledge && ! $is_settings && ! $is_visitors && ! $is_reports && ! $is_leads ) {
 			return;
 		}
 
 		wp_enqueue_style( 'wp-cortex-admin', WP_CORTEX_URL . 'assets/css/admin.css', array(), Plugin::asset_version( 'assets/css/admin.css' ) );
+
+		if ( $is_knowledge ) {
+			wp_enqueue_style( 'wp-cortex-knowledge', WP_CORTEX_URL . 'assets/css/knowledge.css', array( 'wp-cortex-admin' ), Plugin::asset_version( 'assets/css/knowledge.css' ) );
+			wp_enqueue_script( 'wp-cortex-knowledge', WP_CORTEX_URL . 'assets/js/knowledge.js', array( 'wp-api-fetch', 'wp-i18n' ), Plugin::asset_version( 'assets/js/knowledge.js' ), true );
+			wp_set_script_translations( 'wp-cortex-knowledge', 'wp-cortex' );
+		}
 
 		if ( $is_settings ) {
 			// Styles the visitor chat preview on the Appearance section.

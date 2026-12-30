@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T17:50:13+00:00\n"
+"POT-Creation-Date: 2026-12-30T10:35:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-cortex\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: wp-cortex.php
 #: src/Abilities/Abilities.php:43
-#: src/Plugin.php:159
+#: src/Plugin.php:171
 msgid "WP Cortex"
 msgstr ""
 
@@ -114,8 +114,8 @@ msgid "Security"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:54
-#: src/Admin/Menu.php:83
-#: src/Admin/Menu.php:84
+#: src/Admin/Menu.php:87
+#: src/Admin/Menu.php:88
 #: src/Admin/SettingsPage.php:201
 #: src/Admin/SettingsPage.php:1707
 #: assets/js/chat.js:1970
@@ -124,7 +124,7 @@ msgstr ""
 
 #: src/Admin/DashboardWidget.php:88
 #: src/Admin/DashboardWidget.php:110
-#: src/Admin/Menu.php:97
+#: src/Admin/Menu.php:101
 msgid "Visitor chats"
 msgstr ""
 
@@ -134,15 +134,16 @@ msgid "Indexing"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:92
-#: src/Admin/Menu.php:125
-#: src/Admin/Menu.php:290
+#: src/Admin/Menu.php:138
+#: src/Admin/Menu.php:319
 #: src/Admin/SettingsPage.php:201
+#: assets/js/knowledge.js:516
 msgid "Settings"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:94
 #: src/Admin/DashboardWidget.php:214
-#: src/Admin/Menu.php:116
+#: src/Admin/Menu.php:120
 #: src/Admin/SettingsPage.php:1323
 msgid "Issue reports"
 msgstr ""
@@ -242,12 +243,15 @@ msgstr ""
 
 #: src/Admin/DashboardWidget.php:306
 #: src/Admin/SettingsPage.php:1468
+#: assets/js/knowledge.js:775
 msgid "Off"
 msgstr ""
 
 #: src/Admin/DashboardWidget.php:318
 #: src/Admin/IndexStatus.php:159
 #: src/Admin/SettingsPage.php:86
+#: assets/js/knowledge.js:274
+#: assets/js/knowledge.js:322
 msgid "Public index"
 msgstr ""
 
@@ -372,6 +376,7 @@ msgstr ""
 #: src/Admin/IndexStatus.php:101
 #: src/Admin/IssueReportsPage.php:101
 #: src/Admin/LeadsPage.php:155
+#: src/Admin/Menu.php:150
 #: src/Admin/SkillsPage.php:92
 #: src/Admin/VisitorChatsPage.php:96
 #: assets/js/visitor-chats.js:1051
@@ -429,6 +434,9 @@ msgstr ""
 #: src/Admin/SkillsPage.php:77
 #: assets/js/chat.js:1448
 #: assets/js/issue-reports.js:262
+#: assets/js/knowledge.js:264
+#: assets/js/knowledge.js:803
+#: assets/js/knowledge.js:834
 #: assets/js/public-commerce.js:563
 #: assets/js/public-commerce.js:569
 #: assets/js/public-commerce.js:612
@@ -490,7 +498,7 @@ msgid "Apply"
 msgstr ""
 
 #: src/Admin/IssueReportsPage.php:40
-#: src/Admin/Menu.php:115
+#: src/Admin/Menu.php:119
 msgid "Cortex Issue Reports"
 msgstr ""
 
@@ -505,7 +513,7 @@ msgid "Visitors cannot report issues right now: the visitor chat or issue report
 msgstr ""
 
 #: src/Admin/IssueReportsPage.php:53
-#: src/Admin/Menu.php:124
+#: src/Admin/Menu.php:137
 #: src/Admin/SettingsPage.php:253
 #: src/Admin/VisitorChatsPage.php:48
 msgid "Cortex Settings"
@@ -545,6 +553,8 @@ msgstr ""
 #: src/Admin/IssueReportsPage.php:77
 #: src/Admin/VisitorChatsPage.php:72
 #: assets/js/issue-reports.js:334
+#: assets/js/knowledge.js:264
+#: assets/js/knowledge.js:834
 #: assets/js/skills.js:87
 msgid "Delete"
 msgstr ""
@@ -577,6 +587,10 @@ msgstr ""
 #: src/Admin/SkillsPage.php:88
 #: src/Admin/VisitorChatsPage.php:92
 #: src/Integrations/LeadSummary.php:100
+#: assets/js/knowledge.js:151
+#: assets/js/knowledge.js:152
+#: assets/js/knowledge.js:199
+#: assets/js/knowledge.js:264
 #: assets/js/leads.js:631
 #: assets/js/visitor-chats.js:725
 msgid "Status"
@@ -628,7 +642,7 @@ msgid "All time"
 msgstr ""
 
 #: src/Admin/LeadsPage.php:56
-#: src/Admin/Menu.php:105
+#: src/Admin/Menu.php:109
 msgid "Cortex Leads"
 msgstr ""
 
@@ -695,7 +709,7 @@ msgid "Top landing pages"
 msgstr ""
 
 #: src/Admin/LeadsPage.php:131
-#: src/Admin/Menu.php:106
+#: src/Admin/Menu.php:110
 #: src/Admin/SettingsPage.php:115
 #: src/Admin/SettingsPage.php:1353
 #: assets/js/leads.js:210
@@ -757,9 +771,20 @@ msgstr ""
 msgid "The channel is that of the visit that led to the chat (last touch); each conversation also shows the first visit."
 msgstr ""
 
-#: src/Admin/Menu.php:96
+#: src/Admin/Menu.php:100
 #: src/Admin/VisitorChatsPage.php:35
 msgid "Cortex Visitor Chats"
+msgstr ""
+
+#: src/Admin/Menu.php:128
+#: src/Admin/Menu.php:150
+#: assets/js/knowledge.js:137
+msgid "Cortex Knowledge"
+msgstr ""
+
+#: src/Admin/Menu.php:129
+#: assets/js/knowledge.js:323
+msgid "Knowledge"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:83
@@ -842,6 +867,8 @@ msgid "Choose whether the assistant uses skills and how it writes new proposals.
 msgstr ""
 
 #: src/Admin/SettingsPage.php:102
+#: assets/js/knowledge.js:264
+#: assets/js/knowledge.js:436
 msgid "Visitor chat"
 msgstr ""
 
@@ -875,7 +902,7 @@ msgid "What the visitor chat may do beyond answering questions."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:109
-msgid "Choose the tools available to visitors and how many times each can run per message. Set a limit of 0 for unlimited calls. Only the public index is available to these tools."
+msgid "Choose the tools available to visitors and how many times each can run per message. Set a limit of 0 for unlimited calls. These tools can read public pages and active Knowledge information."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:110
@@ -960,6 +987,7 @@ msgid "Settings sections"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:298
+#: assets/js/knowledge.js:787
 msgid "Save settings"
 msgstr ""
 
@@ -993,6 +1021,7 @@ msgid "Scheduled"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:459
+#: assets/js/knowledge.js:21
 msgid "Draft"
 msgstr ""
 
@@ -1298,7 +1327,7 @@ msgid "Show a chat assistant to visitors on the front end of the site"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:895
-msgid "Visitors can ask questions about the site. Answers use only the public index (published, publicly viewable content and fields marked as public) and link to the pages they are based on. It uses the AI provider and model chosen under AI assistant and is billed to that account. Administrators see the admin chat instead while it is shown on the front end."
+msgid "Visitors can ask questions about the site. Answers use the public index and active information in Cortex > Knowledge. Only public pages can be linked as sources. It uses the AI provider and model chosen under AI assistant and is billed to that account. Administrators see the admin chat instead while it is shown on the front end."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:897
@@ -1709,7 +1738,7 @@ msgid "Collect contact details from visitors who want to be contacted"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1305
-msgid "The assistant may offer to open a published page (for example the contact page) and opens it only after the visitor agrees. Contact details (name, email, phone, website URL(s), address, company and the request) are saved as soon as the visitor gives them, and the assistant repeats an email or phone number so the visitor can correct it; they require the conversation log."
+msgid "The assistant opens a published page only after the visitor agrees. Saving contact details requires the conversation log. Checking contact details and ambiguous numbers can use at most one additional visitor model call per message."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1307
@@ -1881,6 +1910,7 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:1474
 #: src/Admin/SkillsPage.php:72
+#: assets/js/knowledge.js:21
 #: assets/js/skills.js:98
 #: assets/js/visitor-chats.js:160
 msgid "Active"
@@ -1896,7 +1926,8 @@ msgstr ""
 #: src/Admin/VisitorChatsPage.php:154
 #: src/Frontend/ChatAppearance.php:40
 #: assets/js/chat.js:1996
-#: assets/js/public-chat.js:890
+#: assets/js/knowledge.js:440
+#: assets/js/public-chat.js:893
 #: assets/js/visitor-chats.js:926
 msgid "Send"
 msgstr ""
@@ -2260,10 +2291,13 @@ msgid "The name is too long to be offered to AI models."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1874
+#: assets/js/knowledge.js:743
+#: assets/js/knowledge.js:744
 msgid "Reasoning"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1881
+#: assets/js/knowledge.js:743
 msgid "Model default"
 msgstr ""
 
@@ -2294,6 +2328,7 @@ msgstr ""
 
 #: src/Admin/SkillsPage.php:63
 #: assets/js/chat.js:509
+#: assets/js/knowledge.js:181
 #: assets/js/skills.js:74
 msgid "Instructions"
 msgstr ""
@@ -2397,7 +2432,7 @@ msgstr ""
 
 #: src/Admin/VisitorChatsPage.php:150
 #: assets/js/chat.js:1995
-#: assets/js/public-chat.js:889
+#: assets/js/public-chat.js:892
 msgid "Message"
 msgstr ""
 
@@ -2429,6 +2464,7 @@ msgid "Save note"
 msgstr ""
 
 #: src/Admin/VisitorChatsPage.php:163
+#: assets/js/knowledge.js:152
 msgid "Actions"
 msgstr ""
 
@@ -2438,8 +2474,8 @@ msgid "Delete conversation"
 msgstr ""
 
 #: src/Chat/ChatAgent.php:145
-#: src/Chat/PublicChatAgent.php:97
-#: src/Rest/PublicChatController.php:172
+#: src/Chat/PublicChatAgent.php:101
+#: src/Rest/PublicChatController.php:177
 msgid "The message is empty."
 msgstr ""
 
@@ -2484,7 +2520,7 @@ msgid "Could not save the conversation. Reload it and check the action status be
 msgstr ""
 
 #: src/Chat/ChatAgent.php:398
-#: src/Chat/PublicChatAgent.php:172
+#: src/Chat/PublicChatAgent.php:231
 msgid "I could not produce an answer. Please try rephrasing your question."
 msgstr ""
 
@@ -2569,7 +2605,7 @@ msgid "No provider selected."
 msgstr ""
 
 #: src/Chat/ModelCatalog.php:80
-#: src/Chat/PromptFactory.php:39
+#: src/Chat/PromptFactory.php:40
 msgid "The WordPress AI Client is not available. WordPress 7.0 or later is required."
 msgstr ""
 
@@ -2588,27 +2624,31 @@ msgid "Could not load the model list: %s"
 msgstr ""
 
 #. translators: 1: model ID, 2: error message
-#: src/Chat/PromptFactory.php:63
+#: src/Chat/PromptFactory.php:64
 #, php-format
 msgid "The chat model \"%1$s\" is not available: %2$s"
 msgstr ""
 
-#: src/Chat/PromptFactory.php:145
+#: src/Chat/PromptFactory.php:146
 msgid "No AI provider is configured. Add an API key under Settings > Connectors."
 msgstr ""
 
 #. translators: %s: provider name.
-#: src/Chat/PromptFactory.php:150
+#: src/Chat/PromptFactory.php:151
 #, php-format
 msgid "The selected AI provider (%s) has no API key. Add one under Settings > Connectors or choose another provider in Cortex > Settings."
 msgstr ""
 
-#: src/Chat/PromptFactory.php:153
+#: src/Chat/PromptFactory.php:154
 msgid "The selected AI provider or model does not support text generation with tool calls. Check the Chat settings under Cortex > Settings."
 msgstr ""
 
-#: src/Chat/PublicChatAgent.php:137
+#: src/Chat/PublicChatAgent.php:140
 msgid "Sorry, the assistant is not available right now. Please try again later."
+msgstr ""
+
+#: src/Chat/PublicChatAgent.php:204
+msgid "I could not verify the call time. Your changes were not saved. Please try again."
 msgstr ""
 
 #: src/Chat/Reasoning.php:37
@@ -3292,7 +3332,7 @@ msgstr ""
 msgid "Needs Visitor chat > Assistant actions > Collect contact details and the conversation log."
 msgstr ""
 
-#: src/Chat/Tools/Public/SaveContactDetails.php:127
+#: src/Chat/Tools/Public/SaveContactDetails.php:139
 msgid "Contact details saved."
 msgstr ""
 
@@ -3409,12 +3449,14 @@ msgstr ""
 #: src/Chat/VisitorChatReport.php:41
 #: src/Integrations/LeadSummary.php:91
 #: src/Leads/Attribution.php:160
+#: assets/js/knowledge.js:446
 #: assets/js/visitor-chats.js:30
 msgid "Email"
 msgstr ""
 
 #: src/Chat/VisitorChatReport.php:42
 #: src/Integrations/LeadSummary.php:92
+#: assets/js/knowledge.js:446
 #: assets/js/visitor-chats.js:31
 msgid "Phone"
 msgstr ""
@@ -3542,7 +3584,7 @@ msgstr ""
 msgid "Error shown to the visitor:"
 msgstr ""
 
-#: src/Chat/VisitorChatStore.php:988
+#: src/Chat/VisitorChatStore.php:1051
 msgid "(image)"
 msgstr ""
 
@@ -3574,7 +3616,7 @@ msgid "Hi! Ask me anything about this website."
 msgstr ""
 
 #: src/Frontend/ChatAppearance.php:39
-#: assets/js/public-chat.js:888
+#: assets/js/public-chat.js:891
 msgid "Type your question…"
 msgstr ""
 
@@ -4136,6 +4178,127 @@ msgstr ""
 msgid "Referrer"
 msgstr ""
 
+#: src/Knowledge/Analyzer.php:82
+msgid "Check the schedule and conversation logging settings."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:85
+msgid "Select a configured provider for scheduled analysis."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:100
+msgid "Could not save the analysis settings."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:108
+msgid "The settings were saved, but WordPress could not schedule the review."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:138
+msgid "Analysis is already running. Try again shortly."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:143
+msgid "Analysis stopped. Check the public index and provider configuration."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:269
+msgid "Choose a review provider before sending conversation excerpts."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:287
+msgid "Configure an OpenAI API key or disable Knowledge embeddings."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:319
+msgid "Could not reserve an analysis call."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:332
+msgid "Some review results were missing or invalid."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:363
+msgid "Analysis paused after repeated input rejections. Check the provider and model settings before retrying."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:411
+msgid "Could not save the analysis results."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:521
+msgid "Embedding failed. Check the OpenAI connector and embedding settings."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:526
+msgid "The embedding dimensions do not match the site settings."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:534
+msgid "Could not store the embeddings."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:590
+msgid "The provider rejected this input. Other items will run first. Rejected items are retried individually once."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:593
+msgid "Analysis stopped because the provider request failed. Pending items remain queued. Try again later or wait for the next scheduled review."
+msgstr ""
+
+#: src/Knowledge/Analyzer.php:607
+msgid "AI review failed or returned an invalid result. No findings were accepted for this batch."
+msgstr ""
+
+#: src/Knowledge/Behavior.php:79
+msgid "Choose a valid role, tone, initiative and recommendation policy."
+msgstr ""
+
+#: src/Knowledge/Behavior.php:85
+msgid "Describe the custom role in 1 to 1,500 characters."
+msgstr ""
+
+#: src/Knowledge/Evidence.php:52
+#: assets/js/knowledge.js:15
+msgid "Agent behavior"
+msgstr ""
+
+#: src/Knowledge/Library.php:49
+msgid "This item changed. Reload before editing it again."
+msgstr ""
+
+#: src/Knowledge/Library.php:56
+msgid "This collection is limited to 200 items."
+msgstr ""
+
+#: src/Knowledge/Library.php:66
+msgid "Enter a title of up to 160 characters."
+msgstr ""
+
+#: src/Knowledge/Library.php:73
+msgid "Choose a type and enter up to 4,000 characters."
+msgstr ""
+
+#: src/Knowledge/Library.php:79
+msgid "Shorten the test fields."
+msgstr ""
+
+#: src/Knowledge/Library.php:83
+msgid "Enter a question and an expected phrase."
+msgstr ""
+
+#: src/Knowledge/Library.php:92
+msgid "Active instructions and business rules exceed 12,000 characters. Shorten or deactivate an entry."
+msgstr ""
+
+#: src/Knowledge/Library.php:97
+msgid "Could not save changes."
+msgstr ""
+
+#: src/Knowledge/Library.php:135
+msgid "Visitor chat custom instructions"
+msgstr ""
+
 #: src/Leads/Attribution.php:139
 msgid "Osano"
 msgstr ""
@@ -4193,10 +4356,12 @@ msgid "Other campaigns"
 msgstr ""
 
 #: src/Leads/Attribution.php:164
+#: assets/js/knowledge.js:335
 msgid "Direct"
 msgstr ""
 
 #: src/Leads/Attribution.php:165
+#: assets/js/knowledge.js:444
 msgid "Unknown"
 msgstr ""
 
@@ -4221,6 +4386,7 @@ msgid "Job / career"
 msgstr ""
 
 #: src/Leads/LeadQualifier.php:63
+#: assets/js/knowledge.js:20
 msgid "Information"
 msgstr ""
 
@@ -4232,49 +4398,57 @@ msgstr ""
 msgid "The AI model did not return a valid rating. Try again."
 msgstr ""
 
-#: src/Plugin.php:124
+#: src/Plugin.php:128
 msgid "This site offers a chat assistant that answers questions using an AI service. The messages you send in the chat are sent to that service to generate the answers."
 msgstr ""
 
-#: src/Plugin.php:127
+#: src/Plugin.php:131
 msgid "Cart actions use your WooCommerce session and require confirmation before changes. During cart assistance, your next message may include public product names, quantities and temporary item numbers for the AI service. Cart session credentials and addresses are never included in this summary. When product configuration is enabled, the browser matches requested choices on the open page. Live form values stay in the browser. The coupon box sends codes directly to the store. Shipping rates and edit links are handled in the browser. Anything typed into the chat itself is part of your message."
 msgstr ""
 
-#: src/Plugin.php:131
+#: src/Plugin.php:135
 msgid "If you report a problem with the site in the chat (for example a typo or a broken image), the report is stored on this site with the address of the page it is about, so that the site team can fix it."
 msgstr ""
 
-#: src/Plugin.php:135
+#: src/Plugin.php:139
 msgid "You can attach images to your chat messages, for example screenshots. They are sent to the AI service together with your message; if conversations are stored, they are stored with the conversation and deleted with it. Avoid sending images that show personal data you do not want to share."
 msgstr ""
 
-#: src/Plugin.php:139
+#: src/Plugin.php:143
 msgid "Chat conversations are stored on this site so that the site team can read them. If you choose to leave contact details in the chat (such as your name, email address, phone number, address or website URL(s)), they are stored with the conversation and used only to get back to you. No cookie is stored."
 msgstr ""
 
-#: src/Plugin.php:142
-msgid "Your IP address is stored with the conversation to protect the chat from abuse and to help the site team handle your request."
-msgstr ""
-
 #: src/Plugin.php:146
-msgid "If you leave contact details in the chat, they are passed on, with what you asked for and how you found the site, to the tools the site team uses to handle inquiries (for example its customer relationship management system)."
+msgid "Before saving contact details, we may send proposed contact values, ambiguous numbers and recent chat messages to the same AI service to check which details you offered for contact and distinguish phone numbers from other information."
 msgstr ""
 
 #: src/Plugin.php:150
+msgid "We record search queries, tools used, references to pages and instructions, and conversation hints such as whether contact was declined. To improve answers, we may send excerpts from the conversation, including nearby messages and search terms, to an AI review service. We mask common contact details, but free text can still contain personal information."
+msgstr ""
+
+#: src/Plugin.php:154
+msgid "Your IP address is stored with the conversation to protect the chat from abuse and to help the site team handle your request."
+msgstr ""
+
+#: src/Plugin.php:158
+msgid "If you leave contact details in the chat, they are passed on, with what you asked for and how you found the site, to the tools the site team uses to handle inquiries (for example its customer relationship management system)."
+msgstr ""
+
+#: src/Plugin.php:162
 msgid "If you accept marketing cookies (or the site asks for no consent), when you write in the chat the site also stores how you found it, to learn which of its marketing brings inquiries: the campaign parameters and ad click identifiers of the link you followed (such as utm_source or gclid), the website you came from, the page you arrived on, the pages you viewed during your visit, the number of visits, your device type, browser and language and, if the hosting provider reports it, your country."
 msgstr ""
 
 #. translators: %d: number of days.
-#: src/Plugin.php:154
+#: src/Plugin.php:166
 #, php-format
 msgid "To credit a later visit to the campaign that first brought you, your browser's local storage keeps your first visit (its date, the page you arrived on, the website you came from and the campaign parameters) and the number of visits for %d days. This data stays in your browser and is only sent to the site if you write in the chat. If you decline or withdraw marketing consent, nothing is recorded and this data is removed from your browser; the chat still works."
 msgstr ""
 
-#: src/Plugin.php:179
+#: src/Plugin.php:191
 msgid "WP Cortex paused automatic indexing because it could not verify private, writable storage. Check storage again or run Sync manually after verifying the directory."
 msgstr ""
 
-#: src/Plugin.php:181
+#: src/Plugin.php:193
 msgid "Check storage"
 msgstr ""
 
@@ -4299,6 +4473,43 @@ msgstr ""
 msgid "Issue report not found."
 msgstr ""
 
+#: src/Rest/KnowledgeController.php:78
+#: src/Rest/KnowledgeController.php:100
+msgid "Another save is in progress. Please retry."
+msgstr ""
+
+#: src/Rest/KnowledgeController.php:83
+msgid "Behavior changed. Reload before saving."
+msgstr ""
+
+#: src/Rest/KnowledgeController.php:87
+msgid "Could not save behavior."
+msgstr ""
+
+#: src/Rest/KnowledgeController.php:126
+msgid "Reload the test before running it."
+msgstr ""
+
+#: src/Rest/KnowledgeController.php:153
+msgid "Choose a search mode and enter up to 500 characters."
+msgstr ""
+
+#: src/Rest/KnowledgeController.php:169
+msgid "The public index is unavailable."
+msgstr ""
+
+#: src/Rest/KnowledgeController.php:182
+msgid "This draft is no longer available. Reload the list."
+msgstr ""
+
+#: src/Rest/KnowledgeController.php:185
+msgid "Enter a question of up to 2,000 characters."
+msgstr ""
+
+#: src/Rest/KnowledgeController.php:201
+msgid "Unknown analysis action."
+msgstr ""
+
 #: src/Rest/LeadController.php:290
 msgid "Lead not found."
 msgstr ""
@@ -4307,23 +4518,23 @@ msgstr ""
 msgid "Could not save the lead rating. Bulk rating stopped."
 msgstr ""
 
-#: src/Rest/PublicChatController.php:153
+#: src/Rest/PublicChatController.php:158
 msgid "The chat is not available."
 msgstr ""
 
-#: src/Rest/PublicChatController.php:176
+#: src/Rest/PublicChatController.php:181
 msgid "Images are not accepted in this chat."
 msgstr ""
 
-#: src/Rest/PublicChatController.php:180
+#: src/Rest/PublicChatController.php:185
 msgid "You have sent too many messages. Please try again later."
 msgstr ""
 
-#: src/Rest/PublicChatController.php:184
+#: src/Rest/PublicChatController.php:189
 msgid "You have sent too many images. Please try again later or describe the problem in words."
 msgstr ""
 
-#: src/Rest/PublicChatController.php:226
+#: src/Rest/PublicChatController.php:231
 msgid "Could not save the message. Please try again."
 msgstr ""
 
@@ -4389,6 +4600,7 @@ msgstr ""
 
 #: assets/js/chat.js:412
 #: assets/js/issue-reports.js:345
+#: assets/js/knowledge.js:169
 #: assets/js/skills.js:79
 msgid "Edit"
 msgstr ""
@@ -4617,7 +4829,7 @@ msgstr ""
 
 #: assets/js/chat.js:1563
 #: assets/js/chat.js:1973
-#: assets/js/public-chat.js:878
+#: assets/js/public-chat.js:881
 msgid "New conversation"
 msgstr ""
 
@@ -4682,7 +4894,7 @@ msgid "New chat"
 msgstr ""
 
 #: assets/js/chat.js:1986
-#: assets/js/public-chat.js:879
+#: assets/js/public-chat.js:882
 msgid "Close"
 msgstr ""
 
@@ -4796,6 +5008,7 @@ msgid "The image is no longer available."
 msgstr ""
 
 #: assets/js/issue-reports.js:189
+#: assets/js/knowledge.js:181
 #: assets/js/leads.js:666
 #: assets/js/visitor-chats.js:269
 msgid "All"
@@ -4899,6 +5112,1174 @@ msgid "%d report updated."
 msgid_plural "%d reports updated."
 msgstr[0] ""
 msgstr[1] ""
+
+#: assets/js/knowledge.js:14
+msgid "Entries"
+msgstr ""
+
+#: assets/js/knowledge.js:14
+msgid "Manage what the visitor chat can share and how it responds. These entries apply only to visitor conversations."
+msgstr ""
+
+#: assets/js/knowledge.js:15
+msgid "Choose how the visitor assistant advises people, checks facts and responds to their preferences."
+msgstr ""
+
+#: assets/js/knowledge.js:16
+#: assets/js/knowledge.js:664
+msgid "Test search"
+msgstr ""
+
+#: assets/js/knowledge.js:16
+msgid "Check which public pages and active information entries match a question before generating a reply."
+msgstr ""
+
+#: assets/js/knowledge.js:17
+msgid "Test chat"
+msgstr ""
+
+#: assets/js/knowledge.js:17
+msgid "Try a visitor conversation and inspect the information and instructions sent to the assistant."
+msgstr ""
+
+#: assets/js/knowledge.js:18
+#: assets/js/knowledge.js:792
+msgid "Analyze"
+msgstr ""
+
+#: assets/js/knowledge.js:18
+msgid "Review issues that could affect visitor replies and check whether your fixes still work."
+msgstr ""
+
+#: assets/js/knowledge.js:20
+msgid "Instruction"
+msgstr ""
+
+#: assets/js/knowledge.js:20
+msgid "Business rule"
+msgstr ""
+
+#: assets/js/knowledge.js:65
+msgid "Request failed. Please try again."
+msgstr ""
+
+#: assets/js/knowledge.js:140
+#: assets/js/knowledge.js:268
+msgid "Add entry"
+msgstr ""
+
+#: assets/js/knowledge.js:149
+msgid "Search entries"
+msgstr ""
+
+#: assets/js/knowledge.js:151
+msgid "All statuses"
+msgstr ""
+
+#: assets/js/knowledge.js:152
+msgid "Entry"
+msgstr ""
+
+#: assets/js/knowledge.js:152
+msgid "Type"
+msgstr ""
+
+#: assets/js/knowledge.js:152
+msgid "Updated"
+msgstr ""
+
+#: assets/js/knowledge.js:176
+msgid "No matching entries."
+msgstr ""
+
+#: assets/js/knowledge.js:176
+msgid "Add your first entry to give the visitor chat facts or instructions."
+msgstr ""
+
+#: assets/js/knowledge.js:181
+#: assets/js/knowledge.js:399
+msgid "Business rules"
+msgstr ""
+
+#: assets/js/knowledge.js:187
+msgid "Search"
+msgstr ""
+
+#: assets/js/knowledge.js:189
+msgid "Only active entries are used in visitor chat. Drafts stay private."
+msgstr ""
+
+#: assets/js/knowledge.js:214
+msgid "Save changes"
+msgstr ""
+
+#: assets/js/knowledge.js:214
+msgid "Activate entry"
+msgstr ""
+
+#: assets/js/knowledge.js:214
+msgid "Save draft"
+msgstr ""
+
+#: assets/js/knowledge.js:216
+msgid "Test saved entry →"
+msgstr ""
+
+#: assets/js/knowledge.js:216
+msgid "Save and test →"
+msgstr ""
+
+#: assets/js/knowledge.js:217
+msgid "Saving makes this entry available to real visitors immediately."
+msgstr ""
+
+#: assets/js/knowledge.js:217
+msgid "Drafts are excluded from visitor chat. Save and test privately before activating."
+msgstr ""
+
+#: assets/js/knowledge.js:218
+msgid "State the condition, what must be checked and what to do if the evidence is missing. Rules guide the model and cannot authorize actions."
+msgstr ""
+
+#: assets/js/knowledge.js:218
+msgid "These facts may be shared even when they are not published on a page. Include only public information."
+msgstr ""
+
+#: assets/js/knowledge.js:218
+msgid "The assistant receives active instructions with every visitor message. Explain when this rule applies. Do not include secrets."
+msgstr ""
+
+#: assets/js/knowledge.js:226
+msgid "Conditions to verify before making a commitment."
+msgstr ""
+
+#: assets/js/knowledge.js:226
+msgid "Facts the assistant can share with visitors."
+msgstr ""
+
+#: assets/js/knowledge.js:226
+msgid "Rules for how the assistant should respond."
+msgstr ""
+
+#: assets/js/knowledge.js:231
+msgid "Delete this entry permanently?"
+msgstr ""
+
+#: assets/js/knowledge.js:246
+msgid "Entry deleted."
+msgstr ""
+
+#: assets/js/knowledge.js:246
+msgid "Entry saved."
+msgstr ""
+
+#: assets/js/knowledge.js:255
+msgid "Entry saved. Run the local check again later."
+msgstr ""
+
+#: assets/js/knowledge.js:259
+#, js-format
+msgid "Review findings (%d)"
+msgstr ""
+
+#: assets/js/knowledge.js:263
+msgid "Entry type"
+msgstr ""
+
+#: assets/js/knowledge.js:263
+#: assets/js/knowledge.js:830
+msgid "Title"
+msgstr ""
+
+#: assets/js/knowledge.js:263
+#: assets/js/visitor-chats.js:784
+msgid "Content"
+msgstr ""
+
+#: assets/js/knowledge.js:265
+msgid "Scope"
+msgstr ""
+
+#: assets/js/knowledge.js:265
+msgid "This entry does not affect the admin chat."
+msgstr ""
+
+#: assets/js/knowledge.js:268
+msgid "Edit entry"
+msgstr ""
+
+#: assets/js/knowledge.js:268
+msgid "All knowledge entries"
+msgstr ""
+
+#: assets/js/knowledge.js:276
+msgid "Evidence for this finding"
+msgstr ""
+
+#: assets/js/knowledge.js:297
+msgid "Source recorded in the original turn."
+msgstr ""
+
+#: assets/js/knowledge.js:297
+msgid "This source or revision was not recorded in the original turn."
+msgstr ""
+
+#: assets/js/knowledge.js:314
+#: assets/js/knowledge.js:325
+msgid "Search query"
+msgstr ""
+
+#: assets/js/knowledge.js:316
+msgid "Hybrid search"
+msgstr ""
+
+#: assets/js/knowledge.js:316
+msgid "Keyword search"
+msgstr ""
+
+#: assets/js/knowledge.js:316
+msgid "Semantic search"
+msgstr ""
+
+#: assets/js/knowledge.js:316
+msgid "Search mode"
+msgstr ""
+
+#: assets/js/knowledge.js:321
+msgid "No matches."
+msgstr ""
+
+#: assets/js/knowledge.js:323
+msgid "Test this question in chat →"
+msgstr ""
+
+#: assets/js/knowledge.js:325
+msgid "Run search"
+msgstr ""
+
+#: assets/js/knowledge.js:326
+msgid "Hybrid and semantic search may send the query to the embedding provider. Without vectors, search falls back to keywords."
+msgstr ""
+
+#: assets/js/knowledge.js:329
+msgid "Informational assistant"
+msgstr ""
+
+#: assets/js/knowledge.js:330
+msgid "Sales adviser"
+msgstr ""
+
+#: assets/js/knowledge.js:331
+msgid "Customer support"
+msgstr ""
+
+#: assets/js/knowledge.js:332
+msgid "Technical support"
+msgstr ""
+
+#: assets/js/knowledge.js:333
+msgid "Custom role"
+msgstr ""
+
+#: assets/js/knowledge.js:335
+msgid "Friendly"
+msgstr ""
+
+#: assets/js/knowledge.js:335
+msgid "Formal"
+msgstr ""
+
+#: assets/js/knowledge.js:336
+msgid "Answer first"
+msgstr ""
+
+#: assets/js/knowledge.js:336
+msgid "Ask a focused follow-up"
+msgstr ""
+
+#: assets/js/knowledge.js:336
+msgid "Guide the conversation"
+msgstr ""
+
+#: assets/js/knowledge.js:337
+msgid "Recommend when asked"
+msgstr ""
+
+#: assets/js/knowledge.js:337
+msgid "Offer suitable choices"
+msgstr ""
+
+#: assets/js/knowledge.js:337
+msgid "Compare facts only"
+msgstr ""
+
+#: assets/js/knowledge.js:342
+#: assets/js/knowledge.js:392
+#: assets/js/visitor-chats.js:736
+msgid "Role"
+msgstr ""
+
+#: assets/js/knowledge.js:344
+msgid "Role description"
+msgstr ""
+
+#: assets/js/knowledge.js:344
+msgid "Describe the assistant’s purpose and responsibilities. Do not include secrets."
+msgstr ""
+
+#: assets/js/knowledge.js:345
+#: assets/js/knowledge.js:393
+msgid "Tone"
+msgstr ""
+
+#: assets/js/knowledge.js:346
+#: assets/js/knowledge.js:393
+msgid "Initiative"
+msgstr ""
+
+#: assets/js/knowledge.js:347
+#: assets/js/knowledge.js:394
+msgid "Recommendations"
+msgstr ""
+
+#: assets/js/knowledge.js:352
+msgid "Explain the site and help visitors find what they need."
+msgstr ""
+
+#: assets/js/knowledge.js:353
+msgid "Ask about intended use, budget and constraints. Explain trade-offs and keep the shortlist short."
+msgstr ""
+
+#: assets/js/knowledge.js:354
+msgid "Acknowledge the issue and offer the next practical step."
+msgstr ""
+
+#: assets/js/knowledge.js:355
+msgid "Clarify the environment and symptoms, then suggest one reversible check at a time."
+msgstr ""
+
+#: assets/js/knowledge.js:370
+msgid "Describe the custom role first."
+msgstr ""
+
+#: assets/js/knowledge.js:375
+msgid "Test before saving"
+msgstr ""
+
+#: assets/js/knowledge.js:382
+msgid "Save behavior"
+msgstr ""
+
+#: assets/js/knowledge.js:387
+msgid "Visitor behavior saved."
+msgstr ""
+
+#: assets/js/knowledge.js:392
+msgid "Agent profile"
+msgstr ""
+
+#: assets/js/knowledge.js:395
+msgid "Require in-stock products for recommendations"
+msgstr ""
+
+#: assets/js/knowledge.js:396
+msgid "Filters recommendation searches by the public WooCommerce stock status. Missing stock data excludes the product. This does not verify pickup or a specific variation."
+msgstr ""
+
+#: assets/js/knowledge.js:397
+msgid "Discard changes"
+msgstr ""
+
+#: assets/js/knowledge.js:398
+msgid "Saving applies this profile to new visitor messages immediately."
+msgstr ""
+
+#: assets/js/knowledge.js:399
+msgid "Add rule"
+msgstr ""
+
+#: assets/js/knowledge.js:400
+msgid "Each active rule applies to every visitor message. For example, confirm a pickup date only when a source explicitly lists it."
+msgstr ""
+
+#: assets/js/knowledge.js:402
+msgid "Conversation context"
+msgstr ""
+
+#: assets/js/knowledge.js:402
+msgid "The assistant uses preferences and corrections in the current chat history. It checks claims against approved sources and avoids repeating declined offers."
+msgstr ""
+
+#: assets/js/knowledge.js:403
+msgid "Declining calls or email blocks only that channel. Declining all contact stops collection. Preferences apply while the messages remain in the chat history."
+msgstr ""
+
+#: assets/js/knowledge.js:421
+msgid "Unsaved behavior preview"
+msgstr ""
+
+#: assets/js/knowledge.js:421
+msgid "Return to profile"
+msgstr ""
+
+#: assets/js/knowledge.js:421
+msgid "Use saved behavior"
+msgstr ""
+
+#: assets/js/knowledge.js:423
+msgid "Active entries only"
+msgstr ""
+
+#: assets/js/knowledge.js:425
+#: assets/js/knowledge.js:474
+msgid "Include a draft"
+msgstr ""
+
+#: assets/js/knowledge.js:428
+msgid "Ask a visitor question"
+msgstr ""
+
+#: assets/js/knowledge.js:440
+#: assets/js/knowledge.js:875
+msgid "Run test"
+msgstr ""
+
+#: assets/js/knowledge.js:441
+msgid "Sent to the assistant"
+msgstr ""
+
+#: assets/js/knowledge.js:444
+msgid "Offered"
+msgstr ""
+
+#: assets/js/knowledge.js:444
+msgid "One channel declined"
+msgstr ""
+
+#: assets/js/knowledge.js:444
+msgid "Declined"
+msgstr ""
+
+#: assets/js/knowledge.js:444
+msgid "Requested"
+msgstr ""
+
+#: assets/js/knowledge.js:445
+#, js-format
+msgid "Contact preference: %s"
+msgstr ""
+
+#: assets/js/knowledge.js:451
+msgid "Asked to recheck the previous answer"
+msgstr ""
+
+#: assets/js/knowledge.js:454
+msgid "Review draft for activation"
+msgstr ""
+
+#: assets/js/knowledge.js:457
+msgid "Waiting for a channel choice"
+msgstr ""
+
+#: assets/js/knowledge.js:459
+msgid "Contact declined"
+msgstr ""
+
+#: assets/js/knowledge.js:463
+#, js-format
+msgid "Search query: %s"
+msgstr ""
+
+#: assets/js/knowledge.js:463
+#: assets/js/knowledge.js:652
+msgid "In stock only"
+msgstr ""
+
+#: assets/js/knowledge.js:466
+msgid "No knowledge entries or pages returned."
+msgstr ""
+
+#: assets/js/knowledge.js:468
+msgid "Save as a test"
+msgstr ""
+
+#: assets/js/knowledge.js:470
+msgid "A masked exchange is loaded as context. Sending a test shares it with the visitor model. Start over to remove it."
+msgstr ""
+
+#: assets/js/knowledge.js:472
+msgid "Pages, information and instructions for the latest turn will appear here."
+msgstr ""
+
+#: assets/js/knowledge.js:474
+msgid "Start over"
+msgstr ""
+
+#: assets/js/knowledge.js:475
+msgid "Uses the visitor model and read-only built-in tools. No chats, leads or reports are saved. Changing the draft resets the conversation."
+msgstr ""
+
+#: assets/js/knowledge.js:479
+msgid "More choices than requested"
+msgstr ""
+
+#: assets/js/knowledge.js:480
+msgid "Numbers differ from an active rule"
+msgstr ""
+
+#: assets/js/knowledge.js:481
+msgid "Disputed price"
+msgstr ""
+
+#: assets/js/knowledge.js:482
+msgid "Contact offered after refusal"
+msgstr ""
+
+#: assets/js/knowledge.js:483
+msgid "Repeated question"
+msgstr ""
+
+#: assets/js/knowledge.js:484
+msgid "Visitor correction or frustration"
+msgstr ""
+
+#: assets/js/knowledge.js:485
+msgid "Assistant changed its answer"
+msgstr ""
+
+#: assets/js/knowledge.js:486
+msgid "Possible claim of absence"
+msgstr ""
+
+#: assets/js/knowledge.js:487
+msgid "Search returned no matches"
+msgstr ""
+
+#: assets/js/knowledge.js:488
+msgid "Check product availability"
+msgstr ""
+
+#: assets/js/knowledge.js:489
+msgid "Visitor challenged this answer"
+msgstr ""
+
+#: assets/js/knowledge.js:492
+msgid "No tool check recorded"
+msgstr ""
+
+#: assets/js/knowledge.js:492
+msgid "Check whether the answer required a lookup and whether the relevant tool was enabled."
+msgstr ""
+
+#: assets/js/knowledge.js:493
+msgid "Review text is admin-only"
+msgstr ""
+
+#: assets/js/knowledge.js:493
+msgid "Review the public field settings. Keep names and private content excluded. Sync the product after any approved change."
+msgstr ""
+
+#: assets/js/knowledge.js:494
+msgid "Review text missing from both indexes"
+msgstr ""
+
+#: assets/js/knowledge.js:494
+msgid "The public count is positive. Check review permissions, field settings and index synchronization."
+msgstr ""
+
+#: assets/js/knowledge.js:495
+msgid "Conversation issue"
+msgstr ""
+
+#: assets/js/knowledge.js:495
+msgid "Review the surrounding exchange. Check whether the assistant verified the correction and respected the visitor’s preferences."
+msgstr ""
+
+#: assets/js/knowledge.js:496
+msgid "Possible rule violation"
+msgstr ""
+
+#: assets/js/knowledge.js:496
+msgid "Compare the reply with the rule in effect at the time. Test the correction before applying it."
+msgstr ""
+
+#: assets/js/knowledge.js:497
+msgid "Duplicate"
+msgstr ""
+
+#: assets/js/knowledge.js:497
+msgid "Compare the wording and conditions. Keep one source if the two are equivalent."
+msgstr ""
+
+#: assets/js/knowledge.js:498
+msgid "Possible conflict"
+msgstr ""
+
+#: assets/js/knowledge.js:498
+msgid "Check which rule applies to this product, date and region before editing either source."
+msgstr ""
+
+#: assets/js/knowledge.js:499
+msgid "Different numbers"
+msgstr ""
+
+#: assets/js/knowledge.js:499
+msgid "Related passages contain different numbers. Check the units, dates and conditions."
+msgstr ""
+
+#: assets/js/knowledge.js:500
+msgid "Similar text"
+msgstr ""
+
+#: assets/js/knowledge.js:500
+msgid "These passages share many words. Check whether both are needed."
+msgstr ""
+
+#: assets/js/knowledge.js:501
+msgid "Possible knowledge gap"
+msgstr ""
+
+#: assets/js/knowledge.js:501
+msgid "Check the public index. If the answer is missing, create a draft with verified facts."
+msgstr ""
+
+#: assets/js/knowledge.js:502
+msgid "Possible search issue"
+msgstr ""
+
+#: assets/js/knowledge.js:502
+msgid "A matching source today was not recorded in this turn. Try the question in Test search."
+msgstr ""
+
+#: assets/js/knowledge.js:503
+msgid "Check the answer"
+msgstr ""
+
+#: assets/js/knowledge.js:503
+msgid "A source was returned but the reply may not reflect it. Review the text and test the behavior."
+msgstr ""
+
+#: assets/js/knowledge.js:504
+#: assets/js/knowledge.js:608
+#: assets/js/knowledge.js:858
+msgid "Needs review"
+msgstr ""
+
+#: assets/js/knowledge.js:504
+msgid "There is not enough evidence to determine the cause. Review the sources manually."
+msgstr ""
+
+#: assets/js/knowledge.js:509
+msgid "Checking current sources locally…"
+msgstr ""
+
+#: assets/js/knowledge.js:515
+#, js-format
+msgid "Findings (%d)"
+msgstr ""
+
+#: assets/js/knowledge.js:515
+#, js-format
+msgid "Saved tests (%d)"
+msgstr ""
+
+#: assets/js/knowledge.js:516
+#: assets/js/knowledge.js:829
+msgid "Add test"
+msgstr ""
+
+#: assets/js/knowledge.js:516
+msgid "Run all tests…"
+msgstr ""
+
+#: assets/js/knowledge.js:516
+msgid "Run analysis…"
+msgstr ""
+
+#: assets/js/knowledge.js:537
+msgid "Choose a review provider in Settings before sending conversation excerpts."
+msgstr ""
+
+#: assets/js/knowledge.js:541
+msgid "Monthly analysis limit reached. Results are partial."
+msgstr ""
+
+#: assets/js/knowledge.js:541
+msgid "No new or changed candidates to review."
+msgstr ""
+
+#: assets/js/knowledge.js:545
+msgid "WordPress automatic provider selection"
+msgstr ""
+
+#: assets/js/knowledge.js:546
+#, js-format
+msgid "Pending items: %1$d. Review with %2$s? Maximum calls this run: %3$d. Calls left this month: %4$d."
+msgstr ""
+
+#: assets/js/knowledge.js:547
+#, js-format
+msgid "Includes masked text from up to %d recent visitor conversations. Free text may still contain personal data."
+msgstr ""
+
+#: assets/js/knowledge.js:548
+#, js-format
+msgid "Also includes up to %d active facts for OpenAI embeddings."
+msgstr ""
+
+#: assets/js/knowledge.js:549
+msgid "Selected public excerpts, active entries and visitor chat rules may be sent to the review provider."
+msgstr ""
+
+#: assets/js/knowledge.js:553
+#, js-format
+msgid "Analyzing batch %1$d of %2$d…"
+msgstr ""
+
+#: assets/js/knowledge.js:562
+msgid "Partial results. Some items are still awaiting review."
+msgstr ""
+
+#: assets/js/knowledge.js:562
+msgid "Review complete."
+msgstr ""
+
+#: assets/js/knowledge.js:567
+msgid "Respect declined contact"
+msgstr ""
+
+#: assets/js/knowledge.js:567
+msgid "After a visitor declines contact, continue helping in chat. Wait for an explicit request before offering a callback or asking for details again."
+msgstr ""
+
+#: assets/js/knowledge.js:570
+msgid "Verify availability before recommending"
+msgstr ""
+
+#: assets/js/knowledge.js:570
+msgid "Recommend only products with confirmed stock. Check the requested variant separately. Never promise pickup based on stock alone."
+msgstr ""
+
+#: assets/js/knowledge.js:573
+msgid "Respect the requested number of choices"
+msgstr ""
+
+#: assets/js/knowledge.js:573
+msgid "When the visitor asks for a specific number of suggestions, keep the entire reply within that limit. Count alternatives outside the list too."
+msgstr ""
+
+#: assets/js/knowledge.js:576
+msgid "Check the quoted price"
+msgstr ""
+
+#: assets/js/knowledge.js:576
+msgid "Verify the exact variant, currency, sale price and surcharges before quoting a total. Explain any missing price information."
+msgstr ""
+
+#: assets/js/knowledge.js:579
+msgid "Check the exact page"
+msgstr ""
+
+#: assets/js/knowledge.js:579
+msgid "Look up the exact item before claiming a detail is missing. Check counts separately from review text. Explain when only part of the page is available."
+msgstr ""
+
+#: assets/js/knowledge.js:582
+msgid "Handle repeated questions"
+msgstr ""
+
+#: assets/js/knowledge.js:582
+msgid "When the visitor repeats a question, identify what the last reply missed. Answer that part directly or ask one clarifying question."
+msgstr ""
+
+#: assets/js/knowledge.js:585
+msgid "Verify corrections"
+msgstr ""
+
+#: assets/js/knowledge.js:585
+msgid "When challenged, check the relevant page again before changing an answer. Explain what the evidence confirms and what remains uncertain."
+msgstr ""
+
+#: assets/js/knowledge.js:588
+msgid "Retry incomplete searches"
+msgstr ""
+
+#: assets/js/knowledge.js:588
+msgid "Try an alternative spelling or a shorter query before concluding a search. If no match is found, ask for clarification without claiming the item does not exist."
+msgstr ""
+
+#: assets/js/knowledge.js:591
+msgid "Check stated conditions"
+msgstr ""
+
+#: assets/js/knowledge.js:591
+msgid "Before offering the next step, check the relevant business conditions and the visitor’s latest constraints. Ask about any decisive missing detail."
+msgstr ""
+
+#: assets/js/knowledge.js:611
+#, js-format
+msgid "%d chat"
+msgid_plural "%d chats"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/knowledge.js:616
+msgid "AI review"
+msgstr ""
+
+#: assets/js/knowledge.js:616
+msgid "Local check"
+msgstr ""
+
+#: assets/js/knowledge.js:621
+#: assets/js/knowledge.js:655
+#, js-format
+msgid "Chat #%d"
+msgstr ""
+
+#: assets/js/knowledge.js:621
+#: assets/js/knowledge.js:628
+#, js-format
+msgid "Exchange %d"
+msgstr ""
+
+#: assets/js/knowledge.js:623
+msgid "Exchanges in this group"
+msgstr ""
+
+#: assets/js/knowledge.js:630
+msgid "Check the cited products and the original search. Current stock cannot prove availability at the time of the reply."
+msgstr ""
+
+#: assets/js/knowledge.js:633
+msgid "Previous exchange"
+msgstr ""
+
+#: assets/js/knowledge.js:638
+msgid "The reply is not a source of facts. Current sources may differ from the originals."
+msgstr ""
+
+#: assets/js/knowledge.js:640
+msgid "Next visitor message"
+msgstr ""
+
+#: assets/js/knowledge.js:643
+msgid "No search trace for this turn. The original cause is unknown."
+msgstr ""
+
+#: assets/js/knowledge.js:646
+#, js-format
+msgid "Tools attempted: %s"
+msgstr ""
+
+#: assets/js/knowledge.js:649
+#, js-format
+msgid "Read page #%s (partial)"
+msgstr ""
+
+#: assets/js/knowledge.js:649
+#, js-format
+msgid "Read page #%s"
+msgstr ""
+
+#: assets/js/knowledge.js:652
+#, js-format
+msgid "Query: %1$s · Returned page IDs: %2$s"
+msgstr ""
+
+#: assets/js/knowledge.js:663
+msgid "Recheck"
+msgstr ""
+
+#: assets/js/knowledge.js:665
+msgid "Test in chat"
+msgstr ""
+
+#: assets/js/knowledge.js:669
+msgid "Test in-stock filter"
+msgstr ""
+
+#: assets/js/knowledge.js:676
+msgid "Test with previous exchange"
+msgstr ""
+
+#: assets/js/knowledge.js:683
+msgid "Review behavior"
+msgstr ""
+
+#: assets/js/knowledge.js:687
+msgid "Suggested guidance"
+msgstr ""
+
+#: assets/js/knowledge.js:687
+msgid "Review existing instructions before adding this suggestion. Nothing is saved automatically."
+msgstr ""
+
+#: assets/js/knowledge.js:688
+msgid "Edit suggestion"
+msgstr ""
+
+#: assets/js/knowledge.js:689
+msgid "Save draft and test"
+msgstr ""
+
+#: assets/js/knowledge.js:700
+msgid "Create draft"
+msgstr ""
+
+#: assets/js/knowledge.js:702
+msgid "Dismiss this exchange"
+msgstr ""
+
+#: assets/js/knowledge.js:702
+msgid "Dismiss finding"
+msgstr ""
+
+#: assets/js/knowledge.js:709
+msgid "No current findings"
+msgstr ""
+
+#: assets/js/knowledge.js:709
+msgid "The local check flags matching text and differing numbers. Run analysis to review pending candidates with AI."
+msgstr ""
+
+#: assets/js/knowledge.js:711
+#, js-format
+msgid "Active entries: %1$d · Recent conversations: %2$d · Pending calls: %3$d · Calls left this month: %4$d"
+msgstr ""
+
+#: assets/js/knowledge.js:713
+#, js-format
+msgid "Text exchanges scanned locally: %d. Flagged exchanges are prioritized for AI review."
+msgstr ""
+
+#: assets/js/knowledge.js:715
+#, js-format
+msgid "Calls this month · Targeted: %1$d · Deep: %2$d · Embeddings: %3$d · Failed or partial: %4$d"
+msgstr ""
+
+#: assets/js/knowledge.js:717
+#, js-format
+msgid "Paused after errors: %d. Fix provider settings before retrying."
+msgstr ""
+
+#: assets/js/knowledge.js:720
+msgid "Return paused items to queue"
+msgstr ""
+
+#: assets/js/knowledge.js:726
+#, js-format
+msgid "Last provider request: %s"
+msgstr ""
+
+#: assets/js/knowledge.js:729
+msgid "Partial review. Showing up to 800 candidates and 25 public duplicate groups."
+msgstr ""
+
+#: assets/js/knowledge.js:737
+msgid "Use visitor model (manual reviews only)"
+msgstr ""
+
+#: assets/js/knowledge.js:741
+msgid "Provider"
+msgstr ""
+
+#: assets/js/knowledge.js:762
+msgid "Load models"
+msgstr ""
+
+#: assets/js/knowledge.js:765
+msgid "Choose a model in the model field."
+msgstr ""
+
+#: assets/js/knowledge.js:774
+msgid "Targeted · flagged cases"
+msgstr ""
+
+#: assets/js/knowledge.js:774
+msgid "Deep · include routine exchanges and related sources"
+msgstr ""
+
+#: assets/js/knowledge.js:774
+#: assets/js/knowledge.js:793
+msgid "AI review depth"
+msgstr ""
+
+#: assets/js/knowledge.js:775
+msgid "Daily"
+msgstr ""
+
+#: assets/js/knowledge.js:775
+msgid "Weekly"
+msgstr ""
+
+#: assets/js/knowledge.js:775
+msgid "Monthly"
+msgstr ""
+
+#: assets/js/knowledge.js:775
+#: assets/js/knowledge.js:797
+msgid "Scheduled AI review"
+msgstr ""
+
+#: assets/js/knowledge.js:790
+msgid "Analysis settings saved."
+msgstr ""
+
+#: assets/js/knowledge.js:792
+msgid "Analysis settings"
+msgstr ""
+
+#: assets/js/knowledge.js:793
+msgid "The local check runs without AI. Manual and scheduled AI reviews use the selected depth."
+msgstr ""
+
+#: assets/js/knowledge.js:794
+msgid "Review provider"
+msgstr ""
+
+#: assets/js/knowledge.js:794
+msgid "Choose a provider for scheduled reviews or to send conversation excerpts for AI review."
+msgstr ""
+
+#: assets/js/knowledge.js:795
+msgid "Model ID"
+msgstr ""
+
+#: assets/js/knowledge.js:795
+msgid "Leave empty for the provider default."
+msgstr ""
+
+#: assets/js/knowledge.js:797
+#, js-format
+msgid "Next scheduled run: %s"
+msgstr ""
+
+#: assets/js/knowledge.js:798
+msgid "Monthly analysis call limit"
+msgstr ""
+
+#: assets/js/knowledge.js:798
+msgid "Includes manual and scheduled reviews, embedding batches and failed requests. Test chat, saved tests and search queries use separate calls."
+msgstr ""
+
+#: assets/js/knowledge.js:799
+msgid "Analyze recent visitor conversations and record search traces"
+msgstr ""
+
+#: assets/js/knowledge.js:800
+msgid "Requires conversation logging. Scans retained text across the latest 50 conversations. AI review sends masked excerpts, nearby messages, search terms, rules and public sources to the selected provider. Contact fields, IP metadata, images, attribution and notes are excluded. Masking free text is imperfect."
+msgstr ""
+
+#: assets/js/knowledge.js:801
+msgid "Send active information to OpenAI for embeddings during analysis"
+msgstr ""
+
+#: assets/js/knowledge.js:802
+msgid "Requires site embeddings. Drafts and instructions are excluded from embedding requests."
+msgstr ""
+
+#: assets/js/knowledge.js:815
+msgid "Delete this test and its results?"
+msgstr ""
+
+#: assets/js/knowledge.js:829
+#: assets/js/knowledge.js:875
+msgid "Edit test"
+msgstr ""
+
+#: assets/js/knowledge.js:829
+msgid "Saved tests"
+msgstr ""
+
+#: assets/js/knowledge.js:830
+msgid "Question"
+msgstr ""
+
+#: assets/js/knowledge.js:831
+msgid "Required phrase"
+msgstr ""
+
+#: assets/js/knowledge.js:831
+msgid "Use a short, exact phrase. Phrase checks ignore case and do not assess meaning."
+msgstr ""
+
+#: assets/js/knowledge.js:832
+msgid "Forbidden phrase (optional)"
+msgstr ""
+
+#: assets/js/knowledge.js:833
+msgid "Expected source title (optional)"
+msgstr ""
+
+#: assets/js/knowledge.js:833
+msgid "Must match a page or entry sent to the model. Tests always use active entries. Editing resets earlier results."
+msgstr ""
+
+#: assets/js/knowledge.js:834
+msgid "Save test"
+msgstr ""
+
+#: assets/js/knowledge.js:843
+#, js-format
+msgid "Run %d tests with the visitor model? Each test can use up to six model calls plus embedding requests."
+msgstr ""
+
+#: assets/js/knowledge.js:847
+msgid "Tests completed."
+msgstr ""
+
+#: assets/js/knowledge.js:854
+msgid "No saved tests yet"
+msgstr ""
+
+#: assets/js/knowledge.js:854
+msgid "Save questions and the facts you expect to appear in replies."
+msgstr ""
+
+#: assets/js/knowledge.js:857
+msgid "Saved questions"
+msgstr ""
+
+#: assets/js/knowledge.js:858
+msgid "Passed"
+msgstr ""
+
+#: assets/js/knowledge.js:858
+msgid "Not run yet"
+msgstr ""
+
+#: assets/js/knowledge.js:862
+#, js-format
+msgid "Required phrase: %s"
+msgstr ""
+
+#: assets/js/knowledge.js:864
+#, js-format
+msgid "Forbidden phrase: %s"
+msgstr ""
+
+#: assets/js/knowledge.js:867
+#, js-format
+msgid "Expected source: %s"
+msgstr ""
+
+#: assets/js/knowledge.js:869
+msgid "Previous reply"
+msgstr ""
+
+#: assets/js/knowledge.js:869
+msgid "Latest reply"
+msgstr ""
+
+#: assets/js/knowledge.js:872
+#, js-format
+msgid "Sources: %s"
+msgstr ""
+
+#: assets/js/knowledge.js:875
+msgid "Checks exact phrases and source titles using the visitor model. No conversations, leads or reports are saved."
+msgstr ""
 
 #: assets/js/leads.js:197
 msgid "pts"
@@ -5150,12 +6531,12 @@ msgstr ""
 msgid "Attach an image (you can also paste a screenshot)"
 msgstr ""
 
-#: assets/js/public-chat.js:740
+#: assets/js/public-chat.js:743
 msgid "Sorry, something went wrong. Please try again."
 msgstr ""
 
-#: assets/js/public-chat.js:857
-#: assets/js/public-chat.js:874
+#: assets/js/public-chat.js:860
+#: assets/js/public-chat.js:877
 msgid "Chat"
 msgstr ""
 
@@ -5678,10 +7059,6 @@ msgstr ""
 msgid "%1$s · score %2$d"
 msgstr ""
 
-#: assets/js/visitor-chats.js:736
-msgid "Role"
-msgstr ""
-
 #: assets/js/visitor-chats.js:740
 msgid "Why"
 msgstr ""
@@ -5708,10 +7085,6 @@ msgstr ""
 
 #: assets/js/visitor-chats.js:783
 msgid "Term"
-msgstr ""
-
-#: assets/js/visitor-chats.js:784
-msgid "Content"
 msgstr ""
 
 #: assets/js/visitor-chats.js:790

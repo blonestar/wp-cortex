@@ -32,9 +32,10 @@ final class PromptFactory {
 	 * @param string                $system    System instruction.
 	 * @param FunctionDeclaration[] $functions Function declarations.
 	 * @param string                $chat      Whose provider and model to use: "admin", "public" (visitor chat) or "summary" (visitor chat summary).
+	 * @param array|null            $config   Explicit provider and model for knowledge analysis.
 	 * @return \WP_AI_Client_Prompt_Builder|WP_Error
 	 */
-	public static function builder( array $history, string $system, array $functions, string $chat = 'admin' ) {
+	public static function builder( array $history, string $system, array $functions, string $chat = 'admin', ?array $config = null ) {
 		if ( ! function_exists( 'wp_ai_client_prompt' ) ) {
 			return new WP_Error( 'wp_cortex_no_ai_client', __( 'The WordPress AI Client is not available. WordPress 7.0 or later is required.', 'wp-cortex' ) );
 		}
@@ -45,7 +46,7 @@ final class PromptFactory {
 			->using_function_declarations( ...$functions )
 			->using_request_options( RequestOptions::fromArray( array( 'timeout' => self::REQUEST_TIMEOUT ) ) );
 
-		$config   = Settings::chat_model_config( $chat );
+		$config ??= Settings::chat_model_config( $chat );
 		$provider = $config['provider'];
 		$model    = $config['model'];
 

@@ -293,9 +293,9 @@ final class VisitorChatStore {
 				$data['is_read'] = 0;
 			}
 
-			foreach ( array( 'ip' => 45, 'ip_forwarded' => 255 ) as $key => $max ) {
-				if ( isset( $client[ $key ] ) ) {
-					$data[ $key ] = substr( (string) $client[ $key ], 0, $max );
+			foreach ( array( 'ip' => 45, 'ip_forwarded' => 255 ) as $field => $max ) {
+				if ( isset( $client[ $field ] ) ) {
+					$data[ $field ] = substr( (string) $client[ $field ], 0, $max );
 				}
 			}
 
@@ -421,13 +421,32 @@ final class VisitorChatStore {
 	}
 
 	/**
+	 * Compare proposed updates locally. Never load the transcript or return any
+	 * stored value to the verifier. The final merge still runs under the lock.
+	 */
+	public function contact_state( int $id, array $proposed ): array {
+		global $wpdb;
+
+		$table   = self::table();
+		$json    = $wpdb->get_var( $wpdb->prepare( "SELECT contact FROM {$table} WHERE id = %d", $id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$current = (array) json_decode( (string) $json, true );
+
+		return array(
+			'matched'    => array_keys( array_intersect_assoc( $proposed, $current ) ),
+			'phone'      => ! empty( $current['phone'] ),
+			'restricted' => ! empty( $current['_restriction'] ),
+		);
+	}
+
+	/**
 	 * Merges contact details into a conversation: non-empty values replace stored ones.
 	 *
-	 * @param int   $id      Conversation ID.
-	 * @param array $contact Sanitized contact fields.
-	 * @return array<string, string>|null Stored contact details, null when the conversation is missing.
+	 * @param int         $id          Conversation ID.
+	 * @param array       $contact     Sanitized contact fields.
+	 * @param string|null $restriction Verified instruction, null to keep, empty to clear.
+	 * @return array<string, string>|null Stored contact details, null on failure.
 	 */
-	public function save_contact( int $id, array $contact ): ?array {
+	public function save_contact( int $id, array $contact, ?string $restriction = null ): ?array {
 		global $wpdb;
 
 		$key = 'visitor-' . $id;
@@ -444,7 +463,41 @@ final class VisitorChatStore {
 			}
 
 			$current = json_decode( (string) $stored['contact'], true );
-			$merged  = array_merge( is_array( $current ) ? $current : array(), $contact );
+			$current = is_array( $current ) ? $current : array();
+			$merged  = array_merge( $current, $contact );
+			// Keep the instruction under the same write lock as the phone. Only
+			// the combined request goes to the assistant, list views and CRM.
+			$prior = $current['_restriction'] ?? '';
+			if ( null !== $restriction ) {
+				if ( empty( $merged['phone'] ) ) {
+					return null;
+				}
+				if ( '' === $restriction ) {
+					unset( $merged['_restriction'] );
+				} else {
+					$merged['_restriction'] = $restriction;
+				}
+			}
+			if ( null !== $restriction || ( '' !== $prior && isset( $contact['request'] ) ) ) {
+				$topic = $contact['request'] ?? '';
+				if ( '' === $topic || $topic === $restriction ) {
+					$topic = $current['request'] ?? '';
+					if ( '' !== $prior ) {
+						$topic = trim( str_replace( $prior, '', $topic ) );
+					}
+				}
+				$active = $merged['_restriction'] ?? '';
+				if ( '' !== $active && ! str_contains( $topic, $active ) ) {
+					$topic = $active . "\n" . $topic;
+				}
+				if ( '' === trim( $topic ) ) {
+					unset( $merged['request'] );
+				} else {
+					$merged['request']  = trim( mb_substr( $topic, 0, self::CONTACT_FIELDS['request'] ) );
+					$contact['request'] = $merged['request'];
+				}
+			}
+			$visible = array_intersect_key( $merged, self::CONTACT_FIELDS );
 			$now     = current_time( 'mysql', true );
 			$data    = array(
 				'contact'     => wp_json_encode( $merged, self::JSON_FLAGS ),
@@ -461,7 +514,7 @@ final class VisitorChatStore {
 			}
 
 			if ( $current === $merged && ! isset( $data['lead_at'] ) ) {
-				return $merged;
+				return $visible;
 			}
 
 			if ( 1 !== $wpdb->update( $table, $data, array( 'id' => $id ) ) ) {
@@ -470,11 +523,11 @@ final class VisitorChatStore {
 
 			if ( isset( $data['lead_at'] ) ) {
 				LeadPayload::created( $id );
-			} elseif ( ! empty( $stored['lead_at'] ) && array_filter( $merged ) != array_filter( is_array( $current ) ? $current : array() ) ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- Same details in any order.
+			} elseif ( ! empty( $stored['lead_at'] ) && array_filter( $merged ) != array_filter( $current ) ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- Same details in any order.
 				LeadPayload::updated( $id, 'contact' );
 			}
 
-			return $merged;
+			return $visible;
 		} finally {
 			Lock::release( $key );
 		}
@@ -557,7 +610,7 @@ final class VisitorChatStore {
 					$lead = self::format_summary( $row );
 				} else {
 					$lead                  = $row;
-					$lead['contact']       = json_decode( (string) $row['contact'], true );
+					$lead['contact']       = array_intersect_key( (array) json_decode( (string) $row['contact'], true ), self::CONTACT_FIELDS );
 					$lead['qualification'] = json_decode( (string) $row['qualification'], true );
 					$lead['page']          = self::page( (int) $row['post_id'] );
 				}
@@ -677,6 +730,16 @@ final class VisitorChatStore {
 			),
 			array( 'id' => $id )
 		);
+	}
+
+	/**
+	 * Select review candidates without loading all their transcripts into memory at once.
+	 */
+	public function recent_ids( int $limit ): array {
+		global $wpdb;
+
+		$table = self::table();
+		return array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} ORDER BY updated_at DESC, id DESC LIMIT %d", $limit ) ) );
 	}
 
 	/**
@@ -1011,7 +1074,7 @@ final class VisitorChatStore {
 			'id'                  => (int) $row['id'],
 			'preview'             => $preview,
 			'message_count'       => (int) $row['message_count'],
-			'contact'             => is_array( $contact ) && $contact ? $contact : (object) array(),
+			'contact'             => is_array( $contact ) && $contact ? array_intersect_key( $contact, self::CONTACT_FIELDS ) : (object) array(),
 			'has_contact'         => (bool) $row['has_contact'],
 			'is_read'             => (bool) $row['is_read'],
 			'admin_note'          => (string) $row['admin_note'],

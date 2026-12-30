@@ -12,6 +12,14 @@ wp cortex index
 wp cortex status
 ```
 
+Run the additional provider and budget checks in a fresh disposable database, with no external credentials. They install a prompt double for that CLI process only and block network requests. The tests distinguish outages from malformed decisions, check recovery on the regular schedule and verify that later contact masking preserves cached verdicts. The weekly schedule tests verify one-minute continuations after isolated rejections, the monthly limit, a synthetic control after three rejected calls, mixed batches with up to six adjacent rejections and manual recovery. They also cover individual exchanges in a group, lazy source checks for empty searches, isolation of rejected inputs, rolling transcripts and disputed answers. A simulated model tries to submit both contact channels through the visitor tool loop to verify that only the allowed field is saved. Cases include a bare email in a later message, qualified contact refusals and a change of mind after both channels were refused. The independent contact check uses a second model double. Test mismatched quotes, other owners, missing evidence, transport errors and repeated calls in the same turn. Verify both orders of separate phone and email calls, restricted callback times, alternate formats, numeric details with and without contact channels, preservation of explicit conditions across topic changes, subsequent corrections without contact creation, consent after the latest refusal, first-person statements without a second call, automatic recovery with a rejected input in every group and attempts to copy rejected values into other fields or theme overrides.
+
+```sh
+WP_CORTEX_DISPOSABLE=1 wp eval 'require WP_PLUGIN_DIR . "/wp-cortex/scripts/knowledge-regression.php";'
+```
+
+The suite includes visitor profile permissions, private previews, contact refusals, rule evidence, long conversation review, masked excerpts and public stock filtering. Contact tests cover unsaved and repeated channels, short answers about the first callback time, dated calling windows, changes to budgets and delivery dates, combined topic and timing edits, explicit removal of a time limit and failure of the timing check. Stock tests register a temporary product type and synthetic extractor. Use a clean WordPress fixture without WooCommerce. AI verdict tests use local message doubles and make no provider requests.
+
 Use separate WP-CLI processes for concurrency checks. A writer holding the index lock must prevent a second process from starting a rebuild. Concurrent saves from the same transcript snapshot must have one winner. Independent message appends to a visitor conversation must all survive.
 
 ## WooCommerce

@@ -1,14 +1,14 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Cortex 0.16.0\n"
+"Project-Id-Version: WP Cortex 0.17.0\n"
 "Report-Msgid-Bugs-To: https://github.com/blonestar/wp-cortex/issues\n"
 "Last-Translator: WP Cortex\n"
 "Language-Team: Serbian (Latin)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T14:59:06+00:00\n"
-"PO-Revision-Date: 2026-12-29T14:59:06+00:00\n"
+"POT-Creation-Date: 2026-12-30T10:35:38+00:00\n"
+"PO-Revision-Date: 2026-12-30T10:35:38+00:00\n"
 "Language: sr_RS\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Domain: wp-cortex\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: wp-cortex.php
 #: src/Abilities/Abilities.php:43
-#: src/Plugin.php:159
+#: src/Plugin.php:171
 msgid "WP Cortex"
 msgstr "WP Cortex"
 
@@ -114,8 +114,8 @@ msgid "Security"
 msgstr "Bezbednost"
 
 #: src/Admin/DashboardWidget.php:54
-#: src/Admin/Menu.php:83
-#: src/Admin/Menu.php:84
+#: src/Admin/Menu.php:87
+#: src/Admin/Menu.php:88
 #: src/Admin/SettingsPage.php:201
 #: src/Admin/SettingsPage.php:1707
 #: assets/js/chat.js:1970
@@ -124,7 +124,7 @@ msgstr "Cortex"
 
 #: src/Admin/DashboardWidget.php:88
 #: src/Admin/DashboardWidget.php:110
-#: src/Admin/Menu.php:97
+#: src/Admin/Menu.php:101
 msgid "Visitor chats"
 msgstr "Razgovori sa posetiocima"
 
@@ -134,15 +134,16 @@ msgid "Indexing"
 msgstr "Indeksiranje"
 
 #: src/Admin/DashboardWidget.php:92
-#: src/Admin/Menu.php:125
-#: src/Admin/Menu.php:290
+#: src/Admin/Menu.php:138
+#: src/Admin/Menu.php:319
 #: src/Admin/SettingsPage.php:201
+#: assets/js/knowledge.js:516
 msgid "Settings"
 msgstr "Podešavanja"
 
 #: src/Admin/DashboardWidget.php:94
 #: src/Admin/DashboardWidget.php:214
-#: src/Admin/Menu.php:116
+#: src/Admin/Menu.php:120
 #: src/Admin/SettingsPage.php:1323
 msgid "Issue reports"
 msgstr "Prijave problema"
@@ -243,12 +244,15 @@ msgstr "Uključeno"
 
 #: src/Admin/DashboardWidget.php:306
 #: src/Admin/SettingsPage.php:1468
+#: assets/js/knowledge.js:775
 msgid "Off"
 msgstr "Isključeno"
 
 #: src/Admin/DashboardWidget.php:318
 #: src/Admin/IndexStatus.php:159
 #: src/Admin/SettingsPage.php:86
+#: assets/js/knowledge.js:274
+#: assets/js/knowledge.js:322
 msgid "Public index"
 msgstr "Javni indeks"
 
@@ -375,6 +379,7 @@ msgstr "Izmeni podešavanja"
 #: src/Admin/IndexStatus.php:101
 #: src/Admin/IssueReportsPage.php:101
 #: src/Admin/LeadsPage.php:155
+#: src/Admin/Menu.php:150
 #: src/Admin/SkillsPage.php:92
 #: src/Admin/VisitorChatsPage.php:96
 #: assets/js/visitor-chats.js:1051
@@ -432,6 +437,9 @@ msgstr "Nastavi"
 #: src/Admin/SkillsPage.php:77
 #: assets/js/chat.js:1448
 #: assets/js/issue-reports.js:262
+#: assets/js/knowledge.js:264
+#: assets/js/knowledge.js:803
+#: assets/js/knowledge.js:834
 #: assets/js/public-commerce.js:563
 #: assets/js/public-commerce.js:569
 #: assets/js/public-commerce.js:612
@@ -493,7 +501,7 @@ msgid "Apply"
 msgstr "Primeni"
 
 #: src/Admin/IssueReportsPage.php:40
-#: src/Admin/Menu.php:115
+#: src/Admin/Menu.php:119
 msgid "Cortex Issue Reports"
 msgstr "Cortex – prijave problema"
 
@@ -508,7 +516,7 @@ msgid "Visitors cannot report issues right now: the visitor chat or issue report
 msgstr "Posetioci trenutno ne mogu da prijave probleme jer je čet ili prijavljivanje problema isključeno u odeljku %s."
 
 #: src/Admin/IssueReportsPage.php:53
-#: src/Admin/Menu.php:124
+#: src/Admin/Menu.php:137
 #: src/Admin/SettingsPage.php:253
 #: src/Admin/VisitorChatsPage.php:48
 msgid "Cortex Settings"
@@ -548,6 +556,8 @@ msgstr "Ponovo otvori"
 #: src/Admin/IssueReportsPage.php:77
 #: src/Admin/VisitorChatsPage.php:72
 #: assets/js/issue-reports.js:334
+#: assets/js/knowledge.js:264
+#: assets/js/knowledge.js:834
 #: assets/js/skills.js:87
 msgid "Delete"
 msgstr "Izbriši"
@@ -580,6 +590,10 @@ msgstr "Prijavljeno"
 #: src/Admin/SkillsPage.php:88
 #: src/Admin/VisitorChatsPage.php:92
 #: src/Integrations/LeadSummary.php:100
+#: assets/js/knowledge.js:151
+#: assets/js/knowledge.js:152
+#: assets/js/knowledge.js:199
+#: assets/js/knowledge.js:264
 #: assets/js/leads.js:631
 #: assets/js/visitor-chats.js:725
 msgid "Status"
@@ -631,7 +645,7 @@ msgid "All time"
 msgstr "Od početka"
 
 #: src/Admin/LeadsPage.php:56
-#: src/Admin/Menu.php:105
+#: src/Admin/Menu.php:109
 msgid "Cortex Leads"
 msgstr "Cortex – potencijalni klijenti"
 
@@ -698,7 +712,7 @@ msgid "Top landing pages"
 msgstr "Vodeće odredišne stranice"
 
 #: src/Admin/LeadsPage.php:131
-#: src/Admin/Menu.php:106
+#: src/Admin/Menu.php:110
 #: src/Admin/SettingsPage.php:115
 #: src/Admin/SettingsPage.php:1353
 #: assets/js/leads.js:210
@@ -760,10 +774,21 @@ msgstr "Podaci obuhvataju izabrani period i poređenje sa prethodnim. Razgovor s
 msgid "The channel is that of the visit that led to the chat (last touch); each conversation also shows the first visit."
 msgstr "Kanal se određuje prema poseti koja je dovela do četa (poslednji kontakt). Uz svaki razgovor prikazana je i prva poseta."
 
-#: src/Admin/Menu.php:96
+#: src/Admin/Menu.php:100
 #: src/Admin/VisitorChatsPage.php:35
 msgid "Cortex Visitor Chats"
 msgstr "Cortex – razgovori sa posetiocima"
+
+#: src/Admin/Menu.php:128
+#: src/Admin/Menu.php:150
+#: assets/js/knowledge.js:137
+msgid "Cortex Knowledge"
+msgstr "Cortex znanje"
+
+#: src/Admin/Menu.php:129
+#: assets/js/knowledge.js:323
+msgid "Knowledge"
+msgstr "Znanje"
 
 #: src/Admin/SettingsPage.php:83
 #: src/Admin/SettingsPage.php:371
@@ -845,6 +870,8 @@ msgid "Choose whether the assistant uses skills and how it writes new proposals.
 msgstr "Izaberite da li asistent koristi veštine i kako piše nove predloge."
 
 #: src/Admin/SettingsPage.php:102
+#: assets/js/knowledge.js:264
+#: assets/js/knowledge.js:436
 msgid "Visitor chat"
 msgstr "Čet za posetioce"
 
@@ -878,8 +905,8 @@ msgid "What the visitor chat may do beyond answering questions."
 msgstr "Šta čet za posetioce može da radi osim da odgovara na pitanja."
 
 #: src/Admin/SettingsPage.php:109
-msgid "Choose the tools available to visitors and how many times each can run per message. Set a limit of 0 for unlimited calls. Only the public index is available to these tools."
-msgstr "Izaberite alate dostupne posetiocima i broj poziva svakog alata po poruci. Unesite 0 za neograničen broj poziva. Ovi alati imaju pristup samo javnom indeksu."
+msgid "Choose the tools available to visitors and how many times each can run per message. Set a limit of 0 for unlimited calls. These tools can read public pages and active Knowledge information."
+msgstr "Izaberite alate dostupne posetiocima i koliko puta svaki može da se pokrene po poruci. Unesite 0 za neograničen broj poziva. Alati mogu da čitaju javne stranice i aktivne informacije iz odeljka Znanje."
 
 #: src/Admin/SettingsPage.php:110
 msgid "Conversations & privacy"
@@ -963,6 +990,7 @@ msgid "Settings sections"
 msgstr "Odeljci podešavanja"
 
 #: src/Admin/SettingsPage.php:298
+#: assets/js/knowledge.js:787
 msgid "Save settings"
 msgstr "Sačuvaj podešavanja"
 
@@ -996,6 +1024,7 @@ msgid "Scheduled"
 msgstr "Zakazano"
 
 #: src/Admin/SettingsPage.php:459
+#: assets/js/knowledge.js:21
 msgid "Draft"
 msgstr "Nacrt"
 
@@ -1301,8 +1330,8 @@ msgid "Show a chat assistant to visitors on the front end of the site"
 msgstr "Prikaži asistenta za čet posetiocima sajta"
 
 #: src/Admin/SettingsPage.php:895
-msgid "Visitors can ask questions about the site. Answers use only the public index (published, publicly viewable content and fields marked as public) and link to the pages they are based on. It uses the AI provider and model chosen under AI assistant and is billed to that account. Administrators see the admin chat instead while it is shown on the front end."
-msgstr "Posetioci mogu da postavljaju pitanja o sajtu. Odgovori koriste samo javni indeks (javno dostupne objave i polja označena kao javna) i sadrže veze ka stranicama na kojima se zasnivaju. Koriste se AI provajder i model iz odeljka AI asistent, a troškovi se obračunavaju na tom nalogu. Ako je administratorski čet uključen na sajtu, administratori vide taj čet."
+msgid "Visitors can ask questions about the site. Answers use the public index and active information in Cortex > Knowledge. Only public pages can be linked as sources. It uses the AI provider and model chosen under AI assistant and is billed to that account. Administrators see the admin chat instead while it is shown on the front end."
+msgstr "Posetioci mogu da postavljaju pitanja o sajtu. Odgovori koriste javni indeks i aktivne informacije iz odeljka Cortex > Znanje. Kao izvori mogu se navesti samo linkovi ka javnim stranicama. Koriste se AI provajder i model izabrani u odeljku AI asistent, a troškovi se obračunavaju na tom nalogu. Kada je administratorski čet prikazan na sajtu, administratori vide njega umesto četa za posetioce."
 
 #: src/Admin/SettingsPage.php:897
 msgid "Message limit"
@@ -1713,8 +1742,48 @@ msgid "Collect contact details from visitors who want to be contacted"
 msgstr "Prikupi podatke za kontakt posetilaca koji žele da im se javimo"
 
 #: src/Admin/SettingsPage.php:1305
-msgid "The assistant may offer to open a published page (for example the contact page) and opens it only after the visitor agrees. Contact details (name, email, phone, website URL(s), address, company and the request) are saved as soon as the visitor gives them, and the assistant repeats an email or phone number so the visitor can correct it; they require the conversation log."
-msgstr "Asistent može da ponudi otvaranje objavljene stranice (npr. stranice za kontakt) i otvara je tek uz saglasnost posetioca. Podaci za kontakt (ime, adresa e-pošte, telefon, veb-adrese, adresa, firma i upit) čuvaju se čim ih posetilac navede. Asistent ponavlja adresu e-pošte ili telefon radi provere. Za čuvanje je potrebna evidencija razgovora."
+msgid "The assistant opens a published page only after the visitor agrees. Saving contact details requires the conversation log. Checking contact details and ambiguous numbers can use at most one additional visitor model call per message."
+msgstr "Asistent otvara objavljenu stranicu tek kada posetilac pristane. Za čuvanje kontakt podataka potrebno je beleženje razgovora. Provera kontakt podataka i brojeva čije značenje nije jasno može zahtevati najviše jedan dodatni poziv modelu za posetioce po poruci."
+
+#: src/Admin/SettingsPage.php:1307
+msgid "WooCommerce cart"
+msgstr "WooCommerce korpa"
+
+#: src/Admin/SettingsPage.php:1308
+msgid "Let visitors view and manage their cart in chat"
+msgstr "Omogući posetiocima da pregledaju i menjaju korpu u četu"
+
+#: src/Admin/SettingsPage.php:1310
+msgid "Allow changes to configured cart items from the open product page"
+msgstr "Dozvoli izmene podešenih stavki u korpi sa otvorene stranice proizvoda"
+
+#: src/Admin/SettingsPage.php:1312
+msgid "Let visitors apply and remove coupons in the cart widget"
+msgstr "Dozvoli posetiocima da primene i uklone kupone u vidžetu korpe"
+
+#: src/Admin/SettingsPage.php:1314
+msgid "Show delivery options and let visitors choose a shipping method"
+msgstr "Prikaži opcije dostave i omogući posetiocima da izaberu način dostave"
+
+#: src/Admin/SettingsPage.php:1315
+msgid "Enable cart assistance first. Editing requires product configuration and public ThemeComplete choices. Coupon tools require store coupons. Visitors confirm each change."
+msgstr "Prvo uključite pomoć za korpu. Za izmene su potrebni podešavanje proizvoda i javno dostupne ThemeComplete opcije. Za rad sa kuponima uključite kupone u prodavnici. Posetioci potvrđuju svaku izmenu."
+
+#: src/Admin/SettingsPage.php:1317
+msgid "Product configuration"
+msgstr "Podešavanje proizvoda"
+
+#: src/Admin/SettingsPage.php:1318
+msgid "Let visitors configure the current product in chat"
+msgstr "Dozvoli posetiocima da u ćaskanju podese proizvod na otvorenoj stranici"
+
+#: src/Admin/SettingsPage.php:1320
+msgid "Ask before changing product options or quantity on the page"
+msgstr "Traži potvrdu pre promene opcija ili količine na stranici proizvoda"
+
+#: src/Admin/SettingsPage.php:1321
+msgid "Requires cart assistance and a publicly indexed product. Enable variations or ThemeComplete options in the public field settings to use them. Adding to the cart always requires confirmation."
+msgstr "Zahteva pomoć sa korpom i proizvod u javnom indeksu. Za korišćenje varijacija ili ThemeComplete opcija omogućite odgovarajuća polja u javnom indeksu. Dodavanje u korpu uvek zahteva potvrdu."
 
 #: src/Admin/SettingsPage.php:1324
 msgid "Let visitors report problems on the site"
@@ -1845,6 +1914,7 @@ msgstr "Greška pri slanju"
 
 #: src/Admin/SettingsPage.php:1474
 #: src/Admin/SkillsPage.php:72
+#: assets/js/knowledge.js:21
 #: assets/js/skills.js:98
 #: assets/js/visitor-chats.js:160
 msgid "Active"
@@ -1860,7 +1930,8 @@ msgstr "Šalji podatke o potencijalnim klijentima u %s"
 #: src/Admin/VisitorChatsPage.php:154
 #: src/Frontend/ChatAppearance.php:40
 #: assets/js/chat.js:1996
-#: assets/js/public-chat.js:890
+#: assets/js/knowledge.js:440
+#: assets/js/public-chat.js:893
 #: assets/js/visitor-chats.js:926
 msgid "Send"
 msgstr "Pošalji"
@@ -2044,6 +2115,70 @@ msgstr "Predlaže postupak koji možete da sačuvate za buduće razgovore."
 msgid "Load instructions from a saved skill for the current task."
 msgstr "Učitava uputstva iz sačuvane veštine za trenutni zadatak."
 
+#: src/Admin/SettingsPage.php:1673
+msgid "Show available choices and the current selection on the open product page."
+msgstr "Prikazuje dostupne opcije i trenutni izbor na otvorenoj stranici proizvoda."
+
+#: src/Admin/SettingsPage.php:1674
+msgid "Select choices on the product page without adding to the cart."
+msgstr "Bira opcije na stranici proizvoda bez dodavanja u korpu."
+
+#: src/Admin/SettingsPage.php:1675
+msgid "Set the quantity on the product page without changing the cart."
+msgstr "Podešava količinu na stranici proizvoda bez promene korpe."
+
+#: src/Admin/SettingsPage.php:1676
+msgid "Show the current configuration price before shipping."
+msgstr "Prikazuje cenu proizvoda sa izabranim opcijama bez dostave."
+
+#: src/Admin/SettingsPage.php:1677
+msgid "Check availability of the current configuration on the product page."
+msgstr "Proverava dostupnost izabrane kombinacije na stranici proizvoda."
+
+#: src/Admin/SettingsPage.php:1678
+msgid "Enter a coupon directly in the browser."
+msgstr "Unesite kupon direktno u pregledaču."
+
+#: src/Admin/SettingsPage.php:1679
+msgid "Choose a coupon to remove."
+msgstr "Izaberite kupon koji želite da uklonite."
+
+#: src/Admin/SettingsPage.php:1680
+msgid "Show current shipping packages and rates."
+msgstr "Prikaži trenutne pošiljke i cene dostave."
+
+#: src/Admin/SettingsPage.php:1681
+msgid "Choose a shipping rate for one package."
+msgstr "Izaberite način dostave za jednu pošiljku."
+
+#: src/Admin/SettingsPage.php:1682
+msgid "Review a configuration change or split one cart line."
+msgstr "Pregledajte izmene opcija ili podelite jednu stavku korpe."
+
+#: src/Admin/SettingsPage.php:1683
+msgid "Show items, selected options and totals in the visitor’s browser."
+msgstr "Prikaži stavke, izabrane opcije i iznose u pregledaču posetioca."
+
+#: src/Admin/SettingsPage.php:1684
+msgid "Show the current cost breakdown, including tax and shipping."
+msgstr "Prikaži trenutni obračun, uključujući porez i dostavu."
+
+#: src/Admin/SettingsPage.php:1685
+msgid "Offer to add a simple product or the configuration on the current page."
+msgstr "Nudi dodavanje jednostavnog proizvoda ili kombinacije izabrane na otvorenoj stranici."
+
+#: src/Admin/SettingsPage.php:1686
+msgid "Ask the visitor to confirm a new quantity for one item."
+msgstr "Zatraži potvrdu nove količine za jednu stavku."
+
+#: src/Admin/SettingsPage.php:1687
+msgid "Ask the visitor to confirm removal of one item."
+msgstr "Zatraži potvrdu uklanjanja jedne stavke."
+
+#: src/Admin/SettingsPage.php:1688
+msgid "Show the entire cart and ask before removing all items."
+msgstr "Prikaži celu korpu i zatraži potvrdu pre uklanjanja svih stavki."
+
 #: src/Admin/SettingsPage.php:1689
 msgid "Search published content in the public index."
 msgstr "Pretražuje objavljeni sadržaj javnog indeksa."
@@ -2160,10 +2295,13 @@ msgid "The name is too long to be offered to AI models."
 msgstr "Naziv je predugačak da bi se ponudio AI modelima."
 
 #: src/Admin/SettingsPage.php:1874
+#: assets/js/knowledge.js:743
+#: assets/js/knowledge.js:744
 msgid "Reasoning"
 msgstr "Rasuđivanje"
 
 #: src/Admin/SettingsPage.php:1881
+#: assets/js/knowledge.js:743
 msgid "Model default"
 msgstr "Podrazumevano za model"
 
@@ -2194,6 +2332,7 @@ msgstr "Jedna rečenica na osnovu koje asistent procenjuje da li veština odgova
 
 #: src/Admin/SkillsPage.php:63
 #: assets/js/chat.js:509
+#: assets/js/knowledge.js:181
 #: assets/js/skills.js:74
 msgid "Instructions"
 msgstr "Uputstva"
@@ -2297,7 +2436,7 @@ msgstr "Najviše %d adresa. Preko sistema e-pošte sajta (npr. SMTP dodatka) ša
 
 #: src/Admin/VisitorChatsPage.php:150
 #: assets/js/chat.js:1995
-#: assets/js/public-chat.js:889
+#: assets/js/public-chat.js:892
 msgid "Message"
 msgstr "Poruka"
 
@@ -2329,6 +2468,7 @@ msgid "Save note"
 msgstr "Sačuvaj belešku"
 
 #: src/Admin/VisitorChatsPage.php:163
+#: assets/js/knowledge.js:152
 msgid "Actions"
 msgstr "Radnje"
 
@@ -2338,8 +2478,8 @@ msgid "Delete conversation"
 msgstr "Izbriši razgovor"
 
 #: src/Chat/ChatAgent.php:145
-#: src/Chat/PublicChatAgent.php:97
-#: src/Rest/PublicChatController.php:172
+#: src/Chat/PublicChatAgent.php:101
+#: src/Rest/PublicChatController.php:177
 msgid "The message is empty."
 msgstr "Poruka je prazna."
 
@@ -2384,7 +2524,7 @@ msgid "Could not save the conversation. Reload it and check the action status be
 msgstr "Čuvanje razgovora nije uspelo. Učitajte ga ponovo i proverite status radnje pre novog pokušaja."
 
 #: src/Chat/ChatAgent.php:398
-#: src/Chat/PublicChatAgent.php:172
+#: src/Chat/PublicChatAgent.php:231
 msgid "I could not produce an answer. Please try rephrasing your question."
 msgstr "Nisam uspeo da odgovorim. Pokušajte da preformulišete pitanje."
 
@@ -2470,7 +2610,7 @@ msgid "No provider selected."
 msgstr "Provajder nije izabran."
 
 #: src/Chat/ModelCatalog.php:80
-#: src/Chat/PromptFactory.php:39
+#: src/Chat/PromptFactory.php:40
 msgid "The WordPress AI Client is not available. WordPress 7.0 or later is required."
 msgstr "WordPress AI Client nije dostupan. Potreban je WordPress 7.0 ili noviji."
 
@@ -2489,28 +2629,32 @@ msgid "Could not load the model list: %s"
 msgstr "Učitavanje spiska modela nije uspelo: %s"
 
 #. translators: 1: model ID, 2: error message
-#: src/Chat/PromptFactory.php:63
+#: src/Chat/PromptFactory.php:64
 #, php-format
 msgid "The chat model \"%1$s\" is not available: %2$s"
 msgstr "Model za čet „%1$s“ nije dostupan: %2$s"
 
-#: src/Chat/PromptFactory.php:145
+#: src/Chat/PromptFactory.php:146
 msgid "No AI provider is configured. Add an API key under Settings > Connectors."
 msgstr "Nijedan AI provajder nije podešen. Dodajte API ključ u odeljku Podešavanja > Konektori."
 
 #. translators: %s: provider name.
-#: src/Chat/PromptFactory.php:150
+#: src/Chat/PromptFactory.php:151
 #, php-format
 msgid "The selected AI provider (%s) has no API key. Add one under Settings > Connectors or choose another provider in Cortex > Settings."
 msgstr "Izabrani AI provajder (%s) nema API ključ. Dodajte ga u odeljku Podešavanja > Konektori ili izaberite drugog provajdera u odeljku Cortex > Podešavanja."
 
-#: src/Chat/PromptFactory.php:153
+#: src/Chat/PromptFactory.php:154
 msgid "The selected AI provider or model does not support text generation with tool calls. Check the Chat settings under Cortex > Settings."
 msgstr "Izabrani AI provajder ili model ne podržava generisanje teksta uz pozive alata. Proverite podešavanja četa u odeljku Cortex > Podešavanja."
 
-#: src/Chat/PublicChatAgent.php:137
+#: src/Chat/PublicChatAgent.php:140
 msgid "Sorry, the assistant is not available right now. Please try again later."
 msgstr "Asistent trenutno nije dostupan. Pokušajte kasnije."
+
+#: src/Chat/PublicChatAgent.php:204
+msgid "I could not verify the call time. Your changes were not saved. Please try again."
+msgstr "Nisam uspeo da proverim vreme poziva. Izmene nisu sačuvane. Pokušajte ponovo."
 
 #: src/Chat/Reasoning.php:37
 msgid "None"
@@ -3085,9 +3229,58 @@ msgstr "Dostignut je najveći broj koraka pre završetka zahteva. Zatražite nas
 msgid "The assistant needed too many steps to answer. Please try a more specific question."
 msgstr "Asistentu je bilo potrebno previše koraka za odgovor. Pokušajte sa konkretnijim pitanjem."
 
+#: src/Chat/Tools/Public/AddToCart.php:24
+#: assets/js/public-commerce.js:340
+msgid "Add to cart"
+msgstr "Dodaj u korpu"
+
+#: src/Chat/Tools/Public/ApplyCoupon.php:30
+#: assets/js/public-commerce.js:330
+msgid "Apply coupon"
+msgstr "Primeni kupon"
+
+#: src/Chat/Tools/Public/CartTool.php:27
+msgid "Requires Visitor chat > Assistant actions > WooCommerce cart."
+msgstr "Potrebno je uključiti opciju Čet za posetioce > Radnje asistenta > WooCommerce korpa."
+
+#: src/Chat/Tools/Public/CheckAvailability.php:24
+msgid "Check availability"
+msgstr "Proveri dostupnost"
+
+#: src/Chat/Tools/Public/ClearCart.php:24
+#: assets/js/public-commerce.js:343
+msgid "Empty cart"
+msgstr "Isprazni korpu"
+
+#: src/Chat/Tools/Public/EditCartItem.php:35
+#: assets/js/public-commerce.js:329
+msgid "Edit cart item"
+msgstr "Izmeni stavku korpe"
+
+#: src/Chat/Tools/Public/GetCart.php:24
+#: assets/js/public-commerce.js:395
+msgid "View cart"
+msgstr "Pogledaj korpu"
+
+#: src/Chat/Tools/Public/GetCartTotals.php:24
+msgid "View cart totals"
+msgstr "Prikaži obračun korpe"
+
 #: src/Chat/Tools/Public/GetPage.php:25
 msgid "Read a page"
 msgstr "Pročitaj stranicu"
+
+#: src/Chat/Tools/Public/GetProductOptions.php:24
+msgid "View product options"
+msgstr "Prikaži opcije proizvoda"
+
+#: src/Chat/Tools/Public/GetProductPrice.php:24
+msgid "View product price"
+msgstr "Prikaži cenu proizvoda"
+
+#: src/Chat/Tools/Public/GetShippingMethods.php:30
+msgid "View shipping methods"
+msgstr "Prikaži načine dostave"
 
 #: src/Chat/Tools/Public/GoToPage.php:27
 msgid "Go to page"
@@ -3102,6 +3295,20 @@ msgstr "Potrebno je uključiti opciju Čet za posetioce > Radnje asistenta > Otv
 #, php-format
 msgid "Author: %s"
 msgstr "Autor: %s"
+
+#: src/Chat/Tools/Public/ProductTool.php:28
+msgid "Requires product configuration on a public product page."
+msgstr "Zahteva omogućeno podešavanje proizvoda na javnoj stranici proizvoda."
+
+#: src/Chat/Tools/Public/RemoveCartItem.php:24
+#: assets/js/public-commerce.js:342
+msgid "Remove cart item"
+msgstr "Ukloni stavku iz korpe"
+
+#: src/Chat/Tools/Public/RemoveCoupon.php:30
+#: assets/js/public-commerce.js:331
+msgid "Remove coupon"
+msgstr "Ukloni kupon"
 
 #: src/Chat/Tools/Public/ReportIssue.php:45
 msgid "Report an issue"
@@ -3131,13 +3338,32 @@ msgstr "Sačuvaj podatke za kontakt"
 msgid "Needs Visitor chat > Assistant actions > Collect contact details and the conversation log."
 msgstr "Potrebno je uključiti prikupljanje podataka za kontakt u odeljku Čet za posetioce > Radnje asistenta i evidenciju razgovora."
 
-#: src/Chat/Tools/Public/SaveContactDetails.php:127
+#: src/Chat/Tools/Public/SaveContactDetails.php:139
 msgid "Contact details saved."
 msgstr "Podaci za kontakt su sačuvani."
 
 #: src/Chat/Tools/Public/SearchSite.php:27
 msgid "Search the site"
 msgstr "Pretraži sajt"
+
+#: src/Chat/Tools/Public/SelectProductOptions.php:24
+#: assets/js/public-commerce.js:336
+msgid "Select product options"
+msgstr "Izaberi opcije proizvoda"
+
+#: src/Chat/Tools/Public/SelectShippingMethod.php:38
+msgid "Choose shipping method"
+msgstr "Izaberi način dostave"
+
+#: src/Chat/Tools/Public/SetProductQuantity.php:24
+#: assets/js/public-commerce.js:337
+msgid "Set product quantity"
+msgstr "Podesi količinu proizvoda"
+
+#: src/Chat/Tools/Public/UpdateCartQuantity.php:24
+#: assets/js/public-commerce.js:341
+msgid "Change cart quantity"
+msgstr "Promeni količinu u korpi"
 
 #. translators: %s: email address.
 #: src/Chat/VisitorChatMailer.php:42
@@ -3230,12 +3456,14 @@ msgstr "Prezime"
 #: src/Chat/VisitorChatReport.php:41
 #: src/Integrations/LeadSummary.php:91
 #: src/Leads/Attribution.php:160
+#: assets/js/knowledge.js:446
 #: assets/js/visitor-chats.js:30
 msgid "Email"
 msgstr "E-pošta"
 
 #: src/Chat/VisitorChatReport.php:42
 #: src/Integrations/LeadSummary.php:92
+#: assets/js/knowledge.js:446
 #: assets/js/visitor-chats.js:31
 msgid "Phone"
 msgstr "Telefon"
@@ -3363,7 +3591,7 @@ msgstr "Posetilac je upućen na:"
 msgid "Error shown to the visitor:"
 msgstr "Greška prikazana posetiocu:"
 
-#: src/Chat/VisitorChatStore.php:988
+#: src/Chat/VisitorChatStore.php:1051
 msgid "(image)"
 msgstr "(slika)"
 
@@ -3395,7 +3623,7 @@ msgid "Hi! Ask me anything about this website."
 msgstr "Zdravo! Pitajte me šta god vas zanima o ovom sajtu."
 
 #: src/Frontend/ChatAppearance.php:39
-#: assets/js/public-chat.js:888
+#: assets/js/public-chat.js:891
 msgid "Type your question…"
 msgstr "Unesite pitanje…"
 
@@ -3470,6 +3698,74 @@ msgstr "Natpis (tekst za pretragu)"
 #: src/Indexing/Extractors/TaxonomyExtractor.php:27
 msgid "Taxonomies"
 msgstr "Taksonomije"
+
+#: src/Indexing/Extractors/ThemeCompleteExtractor.php:26
+msgid "ThemeComplete Extra Product Options"
+msgstr "ThemeComplete Extra Product Options"
+
+#: src/Indexing/Extractors/ThemeCompleteExtractor.php:32
+msgid "Product choices, material descriptions and fixed surcharges"
+msgstr "Opcije proizvoda, opisi materijala i fiksne doplate"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:54
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:59
+msgid "SKU"
+msgstr "Šifra proizvoda (SKU)"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:60
+msgid "Current price"
+msgstr "Trenutna cena"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:61
+msgid "Regular price"
+msgstr "Redovna cena"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:62
+msgid "Active sale price"
+msgstr "Aktuelna akcijska cena"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:63
+msgid "Currency"
+msgstr "Valuta"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:64
+msgid "Stock status"
+msgstr "Stanje zaliha"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:65
+msgid "Visible attributes"
+msgstr "Vidljivi atributi"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:67
+msgid "Weight"
+msgstr "Težina"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:68
+msgid "Visible variations with SKU, price and stock status"
+msgstr "Vidljive varijacije sa šifrom proizvoda (SKU), cenom i stanjem zaliha"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:69
+msgid "Average rating"
+msgstr "Prosečna ocena"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:70
+msgid "Review count"
+msgstr "Broj recenzija"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:71
+msgid "Approved reviews, ratings and verified purchase labels"
+msgstr "Odobrene recenzije, ocene i oznake potvrđene kupovine"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:72
+msgid "Review display names"
+msgstr "Prikazana imena autora recenzija"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:75
+msgid "YITH published questions and answers"
+msgstr "Objavljena pitanja i odgovori iz dodatka YITH"
 
 #: src/Indexing/Extractors/YoastExtractor.php:61
 msgid "Meta description"
@@ -3889,6 +4185,127 @@ msgstr "Odredišna stranica"
 msgid "Referrer"
 msgstr "Prethodni sajt"
 
+#: src/Knowledge/Analyzer.php:82
+msgid "Check the schedule and conversation logging settings."
+msgstr "Proverite raspored i podešavanja beleženja razgovora."
+
+#: src/Knowledge/Analyzer.php:85
+msgid "Select a configured provider for scheduled analysis."
+msgstr "Za zakazanu analizu izaberite podešenog provajdera."
+
+#: src/Knowledge/Analyzer.php:100
+msgid "Could not save the analysis settings."
+msgstr "Čuvanje podešavanja analize nije uspelo."
+
+#: src/Knowledge/Analyzer.php:108
+msgid "The settings were saved, but WordPress could not schedule the review."
+msgstr "Podešavanja su sačuvana, ali WordPress nije uspeo da zakaže proveru."
+
+#: src/Knowledge/Analyzer.php:138
+msgid "Analysis is already running. Try again shortly."
+msgstr "Analiza je već u toku. Pokušajte ponovo uskoro."
+
+#: src/Knowledge/Analyzer.php:143
+msgid "Analysis stopped. Check the public index and provider configuration."
+msgstr "Analiza je zaustavljena. Proverite javni indeks i podešavanja provajdera."
+
+#: src/Knowledge/Analyzer.php:269
+msgid "Choose a review provider before sending conversation excerpts."
+msgstr "Pre slanja odlomaka razgovora izaberite provajdera za analizu."
+
+#: src/Knowledge/Analyzer.php:287
+msgid "Configure an OpenAI API key or disable Knowledge embeddings."
+msgstr "Podesite OpenAI API ključ ili isključite vektore u odeljku Znanje."
+
+#: src/Knowledge/Analyzer.php:319
+msgid "Could not reserve an analysis call."
+msgstr "Rezervisanje poziva za analizu nije uspelo."
+
+#: src/Knowledge/Analyzer.php:332
+msgid "Some review results were missing or invalid."
+msgstr "Neki rezultati analize nedostaju ili nisu ispravni."
+
+#: src/Knowledge/Analyzer.php:363
+msgid "Analysis paused after repeated input rejections. Check the provider and model settings before retrying."
+msgstr "Analiza je pauzirana posle više odbijenih unosa. Proverite podešavanja provajdera i modela pre novog pokušaja."
+
+#: src/Knowledge/Analyzer.php:411
+msgid "Could not save the analysis results."
+msgstr "Čuvanje rezultata analize nije uspelo."
+
+#: src/Knowledge/Analyzer.php:521
+msgid "Embedding failed. Check the OpenAI connector and embedding settings."
+msgstr "Generisanje vektora nije uspelo. Proverite OpenAI konektor i podešavanja vektora."
+
+#: src/Knowledge/Analyzer.php:526
+msgid "The embedding dimensions do not match the site settings."
+msgstr "Dimenzije vektora ne odgovaraju podešavanjima sajta."
+
+#: src/Knowledge/Analyzer.php:534
+msgid "Could not store the embeddings."
+msgstr "Čuvanje vektora nije uspelo."
+
+#: src/Knowledge/Analyzer.php:590
+msgid "The provider rejected this input. Other items will run first. Rejected items are retried individually once."
+msgstr "Provajder je odbio ovaj unos. Prvo će se obraditi ostale stavke. Za svaku odbijenu stavku sledi još jedan zaseban pokušaj."
+
+#: src/Knowledge/Analyzer.php:593
+msgid "Analysis stopped because the provider request failed. Pending items remain queued. Try again later or wait for the next scheduled review."
+msgstr "Analiza je zaustavljena jer zahtev provajderu nije uspeo. Preostale stavke su i dalje u redu za obradu. Pokušajte ponovo kasnije ili sačekajte sledeću zakazanu analizu."
+
+#: src/Knowledge/Analyzer.php:607
+msgid "AI review failed or returned an invalid result. No findings were accepted for this batch."
+msgstr "AI analiza nije uspela ili je vratila neispravan rezultat. Nijedan nalaz iz ove grupe nije prihvaćen."
+
+#: src/Knowledge/Behavior.php:79
+msgid "Choose a valid role, tone, initiative and recommendation policy."
+msgstr "Izaberite važeću ulogu, ton, nivo inicijative i način preporučivanja."
+
+#: src/Knowledge/Behavior.php:85
+msgid "Describe the custom role in 1 to 1,500 characters."
+msgstr "Opišite prilagođenu ulogu u 1 do 1.500 znakova."
+
+#: src/Knowledge/Evidence.php:52
+#: assets/js/knowledge.js:15
+msgid "Agent behavior"
+msgstr "Ponašanje agenta"
+
+#: src/Knowledge/Library.php:49
+msgid "This item changed. Reload before editing it again."
+msgstr "Ova stavka je izmenjena. Ponovo je učitajte pre uređivanja."
+
+#: src/Knowledge/Library.php:56
+msgid "This collection is limited to 200 items."
+msgstr "Ova zbirka može da sadrži najviše 200 stavki."
+
+#: src/Knowledge/Library.php:66
+msgid "Enter a title of up to 160 characters."
+msgstr "Unesite naslov do 160 znakova."
+
+#: src/Knowledge/Library.php:73
+msgid "Choose a type and enter up to 4,000 characters."
+msgstr "Izaberite tip i unesite do 4.000 znakova."
+
+#: src/Knowledge/Library.php:79
+msgid "Shorten the test fields."
+msgstr "Skratite sadržaj polja testa."
+
+#: src/Knowledge/Library.php:83
+msgid "Enter a question and an expected phrase."
+msgstr "Unesite pitanje i očekivanu frazu."
+
+#: src/Knowledge/Library.php:92
+msgid "Active instructions and business rules exceed 12,000 characters. Shorten or deactivate an entry."
+msgstr "Aktivna uputstva i poslovna pravila premašuju 12.000 znakova. Skratite ili deaktivirajte neki unos."
+
+#: src/Knowledge/Library.php:97
+msgid "Could not save changes."
+msgstr "Čuvanje izmena nije uspelo."
+
+#: src/Knowledge/Library.php:135
+msgid "Visitor chat custom instructions"
+msgstr "Prilagođena uputstva za čet sa posetiocima"
+
 #: src/Leads/Attribution.php:139
 msgid "Osano"
 msgstr "Osano"
@@ -3946,10 +4363,12 @@ msgid "Other campaigns"
 msgstr "Ostale kampanje"
 
 #: src/Leads/Attribution.php:164
+#: assets/js/knowledge.js:335
 msgid "Direct"
 msgstr "Direktno"
 
 #: src/Leads/Attribution.php:165
+#: assets/js/knowledge.js:444
 msgid "Unknown"
 msgstr "Nepoznato"
 
@@ -3974,6 +4393,7 @@ msgid "Job / career"
 msgstr "Posao ili karijera"
 
 #: src/Leads/LeadQualifier.php:63
+#: assets/js/knowledge.js:20
 msgid "Information"
 msgstr "Informacije"
 
@@ -3985,45 +4405,57 @@ msgstr "U razgovoru nema poruka za ocenjivanje."
 msgid "The AI model did not return a valid rating. Try again."
 msgstr "AI model nije vratio ispravnu ocenu. Pokušajte ponovo."
 
-#: src/Plugin.php:124
+#: src/Plugin.php:128
 msgid "This site offers a chat assistant that answers questions using an AI service. The messages you send in the chat are sent to that service to generate the answers."
 msgstr "Ovaj sajt nudi asistenta za čet koji odgovara na pitanja pomoću AI usluge. Poruke iz četa šalju se toj usluzi radi generisanja odgovora."
 
 #: src/Plugin.php:131
+msgid "Cart actions use your WooCommerce session and require confirmation before changes. During cart assistance, your next message may include public product names, quantities and temporary item numbers for the AI service. Cart session credentials and addresses are never included in this summary. When product configuration is enabled, the browser matches requested choices on the open page. Live form values stay in the browser. The coupon box sends codes directly to the store. Shipping rates and edit links are handled in the browser. Anything typed into the chat itself is part of your message."
+msgstr "Za rad sa korpom koristi se vaša WooCommerce sesija. Svaku izmenu morate da potvrdite. Dok koristite pomoć za korpu, uz sledeću poruku AI servisu mogu biti poslati javni nazivi proizvoda, količine i privremeni brojevi stavki. Ovaj sažetak nikada ne sadrži podatke za pristup sesiji korpe ni adrese. Kada je uključeno podešavanje proizvoda, pregledač pronalazi tražene opcije na otvorenoj stranici. Vrednosti iz obrasca ostaju u pregledaču. Polje za kupon šalje kod direktno prodavnici. Pregledač obrađuje cene dostave i veze za izmene. Sve što unesete u sam razgovor deo je vaše poruke."
+
+#: src/Plugin.php:135
 msgid "If you report a problem with the site in the chat (for example a typo or a broken image), the report is stored on this site with the address of the page it is about, so that the site team can fix it."
 msgstr "Ako u četu prijavite problem sa sajtom (npr. grešku u kucanju ili neispravnu sliku), prijava se čuva na ovom sajtu sa adresom stranice na koju se odnosi kako bi tim mogao da otkloni problem."
 
-#: src/Plugin.php:135
+#: src/Plugin.php:139
 msgid "You can attach images to your chat messages, for example screenshots. They are sent to the AI service together with your message; if conversations are stored, they are stored with the conversation and deleted with it. Avoid sending images that show personal data you do not want to share."
 msgstr "Uz poruke možete priložiti slike, na primer snimke ekrana. Šalju se AI usluzi zajedno sa porukom. Ako se razgovori čuvaju, slike se čuvaju i brišu zajedno sa razgovorom. Izbegavajte slanje slika sa ličnim podacima koje ne želite da delite."
 
-#: src/Plugin.php:139
+#: src/Plugin.php:143
 msgid "Chat conversations are stored on this site so that the site team can read them. If you choose to leave contact details in the chat (such as your name, email address, phone number, address or website URL(s)), they are stored with the conversation and used only to get back to you. No cookie is stored."
 msgstr "Razgovori se čuvaju na ovom sajtu kako bi tim sajta mogao da ih pročita. Ako u četu ostavite podatke za kontakt (ime, adresu e-pošte, broj telefona, adresu ili veb-adrese), oni se čuvaju uz razgovor i koriste samo da bismo vam se javili. Kolačići se ne čuvaju."
 
-#: src/Plugin.php:142
+#: src/Plugin.php:146
+msgid "Before saving contact details, we may send proposed contact values, ambiguous numbers and recent chat messages to the same AI service to check which details you offered for contact and distinguish phone numbers from other information."
+msgstr "Pre čuvanja kontakt podataka možemo istom AI servisu poslati predložene kontakte, brojeve čije značenje nije jasno i poslednje poruke iz razgovora. Tako proveravamo koje ste podatke dali za kontakt i razlikujemo telefonske brojeve od ostalih podataka."
+
+#: src/Plugin.php:150
+msgid "We record search queries, tools used, references to pages and instructions, and conversation hints such as whether contact was declined. To improve answers, we may send excerpts from the conversation, including nearby messages and search terms, to an AI review service. We mask common contact details, but free text can still contain personal information."
+msgstr "Beležimo upite za pretragu, korišćene alate, reference na stranice i uputstva, kao i podatke o toku razgovora, na primer da li ste odbili kontakt. Radi poboljšanja odgovora možemo da pošaljemo odlomke razgovora, uključujući okolne poruke i pojmove za pretragu, AI servisu za analizu. Prikrivamo uobičajene kontakt podatke, ali slobodan tekst i dalje može da sadrži lične podatke."
+
+#: src/Plugin.php:154
 msgid "Your IP address is stored with the conversation to protect the chat from abuse and to help the site team handle your request."
 msgstr "Vaša IP adresa se čuva uz razgovor radi zaštite od zloupotrebe četa i da bi tim sajta lakše obradio vaš zahtev."
 
-#: src/Plugin.php:146
+#: src/Plugin.php:158
 msgid "If you leave contact details in the chat, they are passed on, with what you asked for and how you found the site, to the tools the site team uses to handle inquiries (for example its customer relationship management system)."
 msgstr "Ako u četu ostavite podatke za kontakt, oni se zajedno sa vašim upitom i podacima o tome kako ste pronašli sajt prosleđuju alatima koje tim sajta koristi za obradu upita (npr. sistemu za upravljanje odnosima sa klijentima)."
 
-#: src/Plugin.php:150
+#: src/Plugin.php:162
 msgid "If you accept marketing cookies (or the site asks for no consent), when you write in the chat the site also stores how you found it, to learn which of its marketing brings inquiries: the campaign parameters and ad click identifiers of the link you followed (such as utm_source or gclid), the website you came from, the page you arrived on, the pages you viewed during your visit, the number of visits, your device type, browser and language and, if the hosting provider reports it, your country."
 msgstr "Ako prihvatite marketinške kolačiće (ili sajt ne traži saglasnost), kada pišete u četu sajt beleži i kako ste ga pronašli da bi utvrdio koje marketinške aktivnosti donose upite. Čuvaju se parametri kampanje i identifikatori klikova na oglase iz veze koju ste pratili (npr. utm_source ili gclid), prethodni sajt, odredišna stranica, stranice pregledane tokom posete, broj poseta, vrsta uređaja, pregledač i jezik i, ako pružalac hostinga dostavi taj podatak, vaša država."
 
 #. translators: %d: number of days.
-#: src/Plugin.php:154
+#: src/Plugin.php:166
 #, php-format
 msgid "To credit a later visit to the campaign that first brought you, your browser's local storage keeps your first visit (its date, the page you arrived on, the website you came from and the campaign parameters) and the number of visits for %d days. This data stays in your browser and is only sent to the site if you write in the chat. If you decline or withdraw marketing consent, nothing is recorded and this data is removed from your browser; the chat still works."
 msgstr "Da bismo kasniju posetu pripisali kampanji koja vas je prvi put dovela na sajt, lokalno skladište pregledača čuva podatke o prvoj poseti (datum, odredišnu stranicu, prethodni sajt i parametre kampanje) i broj poseta tokom %d dana. Podaci ostaju u pregledaču i šalju se sajtu samo ako pišete u četu. Ako odbijete ili povučete saglasnost za marketing, ništa se ne beleži i ovi podaci se uklanjaju iz pregledača. Čet i dalje radi."
 
-#: src/Plugin.php:179
+#: src/Plugin.php:191
 msgid "WP Cortex paused automatic indexing because it could not verify private, writable storage. Check storage again or run Sync manually after verifying the directory."
 msgstr "WP Cortex je pauzirao automatsko indeksiranje jer nije mogao da potvrdi da je skladište privatno i da je upis dozvoljen. Ponovo proverite skladište ili ručno pokrenite sinhronizaciju nakon provere direktorijuma."
 
-#: src/Plugin.php:181
+#: src/Plugin.php:193
 msgid "Check storage"
 msgstr "Proveri skladište"
 
@@ -4048,6 +4480,43 @@ msgstr "Integracija nije pronađena."
 msgid "Issue report not found."
 msgstr "Prijava problema nije pronađena."
 
+#: src/Rest/KnowledgeController.php:78
+#: src/Rest/KnowledgeController.php:100
+msgid "Another save is in progress. Please retry."
+msgstr "Drugo čuvanje je u toku. Pokušajte ponovo."
+
+#: src/Rest/KnowledgeController.php:83
+msgid "Behavior changed. Reload before saving."
+msgstr "Ponašanje je izmenjeno. Ponovo učitajte stranicu pre čuvanja."
+
+#: src/Rest/KnowledgeController.php:87
+msgid "Could not save behavior."
+msgstr "Čuvanje ponašanja nije uspelo."
+
+#: src/Rest/KnowledgeController.php:126
+msgid "Reload the test before running it."
+msgstr "Ponovo učitajte test pre pokretanja."
+
+#: src/Rest/KnowledgeController.php:153
+msgid "Choose a search mode and enter up to 500 characters."
+msgstr "Izaberite način pretrage i unesite do 500 znakova."
+
+#: src/Rest/KnowledgeController.php:169
+msgid "The public index is unavailable."
+msgstr "Javni indeks nije dostupan."
+
+#: src/Rest/KnowledgeController.php:182
+msgid "This draft is no longer available. Reload the list."
+msgstr "Ovaj nacrt više nije dostupan. Ponovo učitajte listu."
+
+#: src/Rest/KnowledgeController.php:185
+msgid "Enter a question of up to 2,000 characters."
+msgstr "Unesite pitanje do 2.000 znakova."
+
+#: src/Rest/KnowledgeController.php:201
+msgid "Unknown analysis action."
+msgstr "Nepoznata radnja analize."
+
 #: src/Rest/LeadController.php:290
 msgid "Lead not found."
 msgstr "Potencijalni klijent nije pronađen."
@@ -4056,23 +4525,23 @@ msgstr "Potencijalni klijent nije pronađen."
 msgid "Could not save the lead rating. Bulk rating stopped."
 msgstr "Čuvanje ocene klijenta nije uspelo. Grupno ocenjivanje je prekinuto."
 
-#: src/Rest/PublicChatController.php:153
+#: src/Rest/PublicChatController.php:158
 msgid "The chat is not available."
 msgstr "Čet nije dostupan."
 
-#: src/Rest/PublicChatController.php:176
+#: src/Rest/PublicChatController.php:181
 msgid "Images are not accepted in this chat."
 msgstr "Ovaj čet ne prihvata slike."
 
-#: src/Rest/PublicChatController.php:180
+#: src/Rest/PublicChatController.php:185
 msgid "You have sent too many messages. Please try again later."
 msgstr "Poslali ste previše poruka. Pokušajte kasnije."
 
-#: src/Rest/PublicChatController.php:184
+#: src/Rest/PublicChatController.php:189
 msgid "You have sent too many images. Please try again later or describe the problem in words."
 msgstr "Poslali ste previše slika. Pokušajte kasnije ili opišite problem rečima."
 
-#: src/Rest/PublicChatController.php:226
+#: src/Rest/PublicChatController.php:231
 msgid "Could not save the message. Please try again."
 msgstr "Čuvanje poruke nije uspelo. Pokušajte ponovo."
 
@@ -4138,6 +4607,7 @@ msgstr "WP Cortex zahteva PHP proširenje pdo_sqlite. Dodatak je neaktivan dok p
 
 #: assets/js/chat.js:412
 #: assets/js/issue-reports.js:345
+#: assets/js/knowledge.js:169
 #: assets/js/skills.js:79
 msgid "Edit"
 msgstr "Uredi"
@@ -4366,7 +4836,7 @@ msgstr "Razmišljam…"
 
 #: assets/js/chat.js:1563
 #: assets/js/chat.js:1973
-#: assets/js/public-chat.js:878
+#: assets/js/public-chat.js:881
 msgid "New conversation"
 msgstr "Novi razgovor"
 
@@ -4431,7 +4901,7 @@ msgid "New chat"
 msgstr "Novi čet"
 
 #: assets/js/chat.js:1986
-#: assets/js/public-chat.js:879
+#: assets/js/public-chat.js:882
 msgid "Close"
 msgstr "Zatvori"
 
@@ -4545,6 +5015,7 @@ msgid "The image is no longer available."
 msgstr "Slika više nije dostupna."
 
 #: assets/js/issue-reports.js:189
+#: assets/js/knowledge.js:181
 #: assets/js/leads.js:666
 #: assets/js/visitor-chats.js:269
 msgid "All"
@@ -4651,6 +5122,1175 @@ msgid_plural "%d reports updated."
 msgstr[0] "Ažurirana je %d prijava."
 msgstr[1] "Ažurirane su %d prijave."
 msgstr[2] "Ažurirano je %d prijava."
+
+#: assets/js/knowledge.js:14
+msgid "Entries"
+msgstr "Unosi"
+
+#: assets/js/knowledge.js:14
+msgid "Manage what the visitor chat can share and how it responds. These entries apply only to visitor conversations."
+msgstr "Odredite šta asistent sme da podeli sa posetiocima i kako odgovara. Ovi unosi važe samo za razgovore sa posetiocima."
+
+#: assets/js/knowledge.js:15
+msgid "Choose how the visitor assistant advises people, checks facts and responds to their preferences."
+msgstr "Izaberite kako asistent savetuje posetioce, proverava činjenice i uvažava njihove želje."
+
+#: assets/js/knowledge.js:16
+#: assets/js/knowledge.js:664
+msgid "Test search"
+msgstr "Test pretrage"
+
+#: assets/js/knowledge.js:16
+msgid "Check which public pages and active information entries match a question before generating a reply."
+msgstr "Pre generisanja odgovora proverite koje javne stranice i aktivne informacije odgovaraju pitanju."
+
+#: assets/js/knowledge.js:17
+msgid "Test chat"
+msgstr "Test četa"
+
+#: assets/js/knowledge.js:17
+msgid "Try a visitor conversation and inspect the information and instructions sent to the assistant."
+msgstr "Isprobajte razgovor iz ugla posetioca i pregledajte informacije i uputstva poslata asistentu."
+
+#: assets/js/knowledge.js:18
+#: assets/js/knowledge.js:792
+msgid "Analyze"
+msgstr "Analiza"
+
+#: assets/js/knowledge.js:18
+msgid "Review issues that could affect visitor replies and check whether your fixes still work."
+msgstr "Pregledajte probleme koji mogu uticati na odgovore posetiocima i proverite da li vaše ispravke i dalje deluju."
+
+#: assets/js/knowledge.js:20
+msgid "Instruction"
+msgstr "Uputstvo"
+
+#: assets/js/knowledge.js:20
+msgid "Business rule"
+msgstr "Poslovno pravilo"
+
+#: assets/js/knowledge.js:65
+msgid "Request failed. Please try again."
+msgstr "Zahtev nije uspeo. Pokušajte ponovo."
+
+#: assets/js/knowledge.js:140
+#: assets/js/knowledge.js:268
+msgid "Add entry"
+msgstr "Dodaj unos"
+
+#: assets/js/knowledge.js:149
+msgid "Search entries"
+msgstr "Pretraži unose"
+
+#: assets/js/knowledge.js:151
+msgid "All statuses"
+msgstr "Svi statusi"
+
+#: assets/js/knowledge.js:152
+msgid "Entry"
+msgstr "Unos"
+
+#: assets/js/knowledge.js:152
+msgid "Type"
+msgstr "Tip"
+
+#: assets/js/knowledge.js:152
+msgid "Updated"
+msgstr "Ažurirano"
+
+#: assets/js/knowledge.js:176
+msgid "No matching entries."
+msgstr "Nema odgovarajućih unosa."
+
+#: assets/js/knowledge.js:176
+msgid "Add your first entry to give the visitor chat facts or instructions."
+msgstr "Dodajte prvi unos da biste asistentu dali činjenice ili uputstva za razgovor sa posetiocima."
+
+#: assets/js/knowledge.js:181
+#: assets/js/knowledge.js:399
+msgid "Business rules"
+msgstr "Poslovna pravila"
+
+#: assets/js/knowledge.js:187
+msgid "Search"
+msgstr "Pretraži"
+
+#: assets/js/knowledge.js:189
+msgid "Only active entries are used in visitor chat. Drafts stay private."
+msgstr "Čet za posetioce koristi samo aktivne unose. Nacrti ostaju privatni."
+
+#: assets/js/knowledge.js:214
+msgid "Save changes"
+msgstr "Sačuvaj izmene"
+
+#: assets/js/knowledge.js:214
+msgid "Activate entry"
+msgstr "Aktiviraj unos"
+
+#: assets/js/knowledge.js:214
+msgid "Save draft"
+msgstr "Sačuvaj nacrt"
+
+#: assets/js/knowledge.js:216
+msgid "Test saved entry →"
+msgstr "Testiraj sačuvani unos →"
+
+#: assets/js/knowledge.js:216
+msgid "Save and test →"
+msgstr "Sačuvaj i testiraj →"
+
+#: assets/js/knowledge.js:217
+msgid "Saving makes this entry available to real visitors immediately."
+msgstr "Čim sačuvate unos, biće dostupan posetiocima."
+
+#: assets/js/knowledge.js:217
+msgid "Drafts are excluded from visitor chat. Save and test privately before activating."
+msgstr "Nacrti se ne koriste u četu za posetioce. Sačuvajte i privatno testirajte unos pre aktiviranja."
+
+#: assets/js/knowledge.js:218
+msgid "State the condition, what must be checked and what to do if the evidence is missing. Rules guide the model and cannot authorize actions."
+msgstr "Navedite uslov, šta treba proveriti i kako postupiti ako nema dokaza. Pravila usmeravaju model i ne mogu da odobre radnje."
+
+#: assets/js/knowledge.js:218
+msgid "These facts may be shared even when they are not published on a page. Include only public information."
+msgstr "Asistent može da podeli ove činjenice i kada nisu objavljene na stranici. Unesite samo javne informacije."
+
+#: assets/js/knowledge.js:218
+msgid "The assistant receives active instructions with every visitor message. Explain when this rule applies. Do not include secrets."
+msgstr "Asistent dobija aktivna uputstva uz svaku poruku posetioca. Objasnite kada važi ovo pravilo. Ne unosite poverljive podatke."
+
+#: assets/js/knowledge.js:226
+msgid "Conditions to verify before making a commitment."
+msgstr "Uslovi koje treba proveriti pre davanja obećanja."
+
+#: assets/js/knowledge.js:226
+msgid "Facts the assistant can share with visitors."
+msgstr "Činjenice koje asistent sme da podeli sa posetiocima."
+
+#: assets/js/knowledge.js:226
+msgid "Rules for how the assistant should respond."
+msgstr "Pravila za odgovaranje asistenta."
+
+#: assets/js/knowledge.js:231
+msgid "Delete this entry permanently?"
+msgstr "Trajno obrisati ovaj unos?"
+
+#: assets/js/knowledge.js:246
+msgid "Entry deleted."
+msgstr "Unos je obrisan."
+
+#: assets/js/knowledge.js:246
+msgid "Entry saved."
+msgstr "Unos je sačuvan."
+
+#: assets/js/knowledge.js:255
+msgid "Entry saved. Run the local check again later."
+msgstr "Unos je sačuvan. Pokrenite lokalnu proveru ponovo kasnije."
+
+#: assets/js/knowledge.js:259
+#, js-format
+msgid "Review findings (%d)"
+msgstr "Pregledaj nalaze (%d)"
+
+#: assets/js/knowledge.js:263
+msgid "Entry type"
+msgstr "Tip unosa"
+
+#: assets/js/knowledge.js:263
+#: assets/js/knowledge.js:830
+msgid "Title"
+msgstr "Naslov"
+
+#: assets/js/knowledge.js:263
+#: assets/js/visitor-chats.js:784
+msgid "Content"
+msgstr "Sadržaj"
+
+#: assets/js/knowledge.js:265
+msgid "Scope"
+msgstr "Opseg"
+
+#: assets/js/knowledge.js:265
+msgid "This entry does not affect the admin chat."
+msgstr "Ovaj unos ne utiče na administratorski čet."
+
+#: assets/js/knowledge.js:268
+msgid "Edit entry"
+msgstr "Uredi unos"
+
+#: assets/js/knowledge.js:268
+msgid "All knowledge entries"
+msgstr "Svi unosi znanja"
+
+#: assets/js/knowledge.js:276
+msgid "Evidence for this finding"
+msgstr "Dokaz za ovaj nalaz"
+
+#: assets/js/knowledge.js:297
+msgid "Source recorded in the original turn."
+msgstr "Izvor je zabeležen u prvobitnoj razmeni."
+
+#: assets/js/knowledge.js:297
+msgid "This source or revision was not recorded in the original turn."
+msgstr "Ovaj izvor ili verzija nisu zabeleženi u prvobitnoj razmeni."
+
+#: assets/js/knowledge.js:314
+#: assets/js/knowledge.js:325
+msgid "Search query"
+msgstr "Upit za pretragu"
+
+#: assets/js/knowledge.js:316
+msgid "Hybrid search"
+msgstr "Hibridna pretraga"
+
+#: assets/js/knowledge.js:316
+msgid "Keyword search"
+msgstr "Pretraga po ključnim rečima"
+
+#: assets/js/knowledge.js:316
+msgid "Semantic search"
+msgstr "Semantička pretraga"
+
+#: assets/js/knowledge.js:316
+msgid "Search mode"
+msgstr "Način pretrage"
+
+#: assets/js/knowledge.js:321
+msgid "No matches."
+msgstr "Nema rezultata."
+
+#: assets/js/knowledge.js:323
+msgid "Test this question in chat →"
+msgstr "Testiraj ovo pitanje u četu →"
+
+#: assets/js/knowledge.js:325
+msgid "Run search"
+msgstr "Pokreni pretragu"
+
+#: assets/js/knowledge.js:326
+msgid "Hybrid and semantic search may send the query to the embedding provider. Without vectors, search falls back to keywords."
+msgstr "Hibridna i semantička pretraga mogu poslati upit provajderu za generisanje vektora. Ako nema vektora, koriste se ključne reči."
+
+#: assets/js/knowledge.js:329
+msgid "Informational assistant"
+msgstr "Informativni asistent"
+
+#: assets/js/knowledge.js:330
+msgid "Sales adviser"
+msgstr "Prodajni savetnik"
+
+#: assets/js/knowledge.js:331
+msgid "Customer support"
+msgstr "Korisnička podrška"
+
+#: assets/js/knowledge.js:332
+msgid "Technical support"
+msgstr "Tehnička podrška"
+
+#: assets/js/knowledge.js:333
+msgid "Custom role"
+msgstr "Prilagođena uloga"
+
+#: assets/js/knowledge.js:335
+msgid "Friendly"
+msgstr "Prijateljski"
+
+#: assets/js/knowledge.js:335
+msgid "Formal"
+msgstr "Formalan"
+
+#: assets/js/knowledge.js:336
+msgid "Answer first"
+msgstr "Prvo odgovori"
+
+#: assets/js/knowledge.js:336
+msgid "Ask a focused follow-up"
+msgstr "Postavi jedno konkretno potpitanje"
+
+#: assets/js/knowledge.js:336
+msgid "Guide the conversation"
+msgstr "Vodi razgovor"
+
+#: assets/js/knowledge.js:337
+msgid "Recommend when asked"
+msgstr "Preporuči na zahtev"
+
+#: assets/js/knowledge.js:337
+msgid "Offer suitable choices"
+msgstr "Ponudi odgovarajuće opcije"
+
+#: assets/js/knowledge.js:337
+msgid "Compare facts only"
+msgstr "Samo uporedi činjenice"
+
+#: assets/js/knowledge.js:342
+#: assets/js/knowledge.js:392
+#: assets/js/visitor-chats.js:736
+msgid "Role"
+msgstr "Uloga"
+
+#: assets/js/knowledge.js:344
+msgid "Role description"
+msgstr "Opis uloge"
+
+#: assets/js/knowledge.js:344
+msgid "Describe the assistant’s purpose and responsibilities. Do not include secrets."
+msgstr "Opišite svrhu i odgovornosti asistenta. Ne unosite poverljive podatke."
+
+#: assets/js/knowledge.js:345
+#: assets/js/knowledge.js:393
+msgid "Tone"
+msgstr "Ton"
+
+#: assets/js/knowledge.js:346
+#: assets/js/knowledge.js:393
+msgid "Initiative"
+msgstr "Inicijativa"
+
+#: assets/js/knowledge.js:347
+#: assets/js/knowledge.js:394
+msgid "Recommendations"
+msgstr "Preporuke"
+
+#: assets/js/knowledge.js:352
+msgid "Explain the site and help visitors find what they need."
+msgstr "Objasnite šta sajt nudi i pomozite posetiocima da pronađu ono što im treba."
+
+#: assets/js/knowledge.js:353
+msgid "Ask about intended use, budget and constraints. Explain trade-offs and keep the shortlist short."
+msgstr "Pitajte za namenu, budžet i ograničenja. Objasnite prednosti i nedostatke i izdvojite nekoliko najboljih opcija."
+
+#: assets/js/knowledge.js:354
+msgid "Acknowledge the issue and offer the next practical step."
+msgstr "Potvrdite da razumete problem i predložite sledeći praktičan korak."
+
+#: assets/js/knowledge.js:355
+msgid "Clarify the environment and symptoms, then suggest one reversible check at a time."
+msgstr "Razjasnite okruženje i simptome, pa predlažite jednu po jednu proveru čije se izmene mogu poništiti."
+
+#: assets/js/knowledge.js:370
+msgid "Describe the custom role first."
+msgstr "Prvo opišite prilagođenu ulogu."
+
+#: assets/js/knowledge.js:375
+msgid "Test before saving"
+msgstr "Testiraj pre čuvanja"
+
+#: assets/js/knowledge.js:382
+msgid "Save behavior"
+msgstr "Sačuvaj ponašanje"
+
+#: assets/js/knowledge.js:387
+msgid "Visitor behavior saved."
+msgstr "Ponašanje u razgovoru sa posetiocima je sačuvano."
+
+#: assets/js/knowledge.js:392
+msgid "Agent profile"
+msgstr "Profil agenta"
+
+#: assets/js/knowledge.js:395
+msgid "Require in-stock products for recommendations"
+msgstr "Preporučuj samo proizvode na stanju"
+
+#: assets/js/knowledge.js:396
+msgid "Filters recommendation searches by the public WooCommerce stock status. Missing stock data excludes the product. This does not verify pickup or a specific variation."
+msgstr "Filtrira preporuke prema javnom WooCommerce podatku o zalihama. Proizvodi bez tog podatka se izostavljaju. Ovo ne potvrđuje mogućnost preuzimanja ni dostupnost konkretne varijante."
+
+#: assets/js/knowledge.js:397
+msgid "Discard changes"
+msgstr "Odbaci izmene"
+
+#: assets/js/knowledge.js:398
+msgid "Saving applies this profile to new visitor messages immediately."
+msgstr "Čim sačuvate profil, primenjivaće se na nove poruke posetilaca."
+
+#: assets/js/knowledge.js:399
+msgid "Add rule"
+msgstr "Dodaj pravilo"
+
+#: assets/js/knowledge.js:400
+msgid "Each active rule applies to every visitor message. For example, confirm a pickup date only when a source explicitly lists it."
+msgstr "Svako aktivno pravilo važi za svaku poruku posetioca. Na primer, potvrdite datum preuzimanja samo ako je izričito naveden u izvoru."
+
+#: assets/js/knowledge.js:402
+msgid "Conversation context"
+msgstr "Kontekst razgovora"
+
+#: assets/js/knowledge.js:402
+msgid "The assistant uses preferences and corrections in the current chat history. It checks claims against approved sources and avoids repeating declined offers."
+msgstr "Asistent uzima u obzir želje i ispravke iz tekućeg razgovora. Proverava tvrdnje u odobrenim izvorima i izbegava ponavljanje odbijenih ponuda."
+
+#: assets/js/knowledge.js:403
+msgid "Declining calls or email blocks only that channel. Declining all contact stops collection. Preferences apply while the messages remain in the chat history."
+msgstr "Ako posetilac odbije pozive ili e-poštu, blokira se samo taj kanal. Ako odbije svaki kontakt, prikupljanje podataka prestaje. Izbor važi dok su poruke u istoriji razgovora."
+
+#: assets/js/knowledge.js:421
+msgid "Unsaved behavior preview"
+msgstr "Pregled nesačuvanog ponašanja"
+
+#: assets/js/knowledge.js:421
+msgid "Return to profile"
+msgstr "Vrati se na profil"
+
+#: assets/js/knowledge.js:421
+msgid "Use saved behavior"
+msgstr "Koristi sačuvano ponašanje"
+
+#: assets/js/knowledge.js:423
+msgid "Active entries only"
+msgstr "Samo aktivni unosi"
+
+#: assets/js/knowledge.js:425
+#: assets/js/knowledge.js:474
+msgid "Include a draft"
+msgstr "Uključi nacrt"
+
+#: assets/js/knowledge.js:428
+msgid "Ask a visitor question"
+msgstr "Postavite pitanje kao posetilac"
+
+#: assets/js/knowledge.js:440
+#: assets/js/knowledge.js:875
+msgid "Run test"
+msgstr "Pokreni test"
+
+#: assets/js/knowledge.js:441
+msgid "Sent to the assistant"
+msgstr "Poslato asistentu"
+
+#: assets/js/knowledge.js:444
+msgid "Offered"
+msgstr "Ponuđen"
+
+#: assets/js/knowledge.js:444
+msgid "One channel declined"
+msgstr "Jedan kanal je odbijen"
+
+#: assets/js/knowledge.js:444
+msgid "Declined"
+msgstr "Odbijen"
+
+#: assets/js/knowledge.js:444
+msgid "Requested"
+msgstr "Zatražen"
+
+#: assets/js/knowledge.js:445
+#, js-format
+msgid "Contact preference: %s"
+msgstr "Odluka o kontaktu: %s"
+
+#: assets/js/knowledge.js:451
+msgid "Asked to recheck the previous answer"
+msgstr "Zatražena je ponovna provera prethodnog odgovora"
+
+#: assets/js/knowledge.js:454
+msgid "Review draft for activation"
+msgstr "Pregledaj nacrt pre aktiviranja"
+
+#: assets/js/knowledge.js:457
+msgid "Waiting for a channel choice"
+msgstr "Čeka se izbor kanala za kontakt"
+
+#: assets/js/knowledge.js:459
+msgid "Contact declined"
+msgstr "Kontakt je odbijen"
+
+#: assets/js/knowledge.js:463
+#, js-format
+msgid "Search query: %s"
+msgstr "Upit za pretragu: %s"
+
+#: assets/js/knowledge.js:463
+#: assets/js/knowledge.js:652
+msgid "In stock only"
+msgstr "Samo na stanju"
+
+#: assets/js/knowledge.js:466
+msgid "No knowledge entries or pages returned."
+msgstr "Nisu pronađeni unosi znanja ni stranice."
+
+#: assets/js/knowledge.js:468
+msgid "Save as a test"
+msgstr "Sačuvaj kao test"
+
+#: assets/js/knowledge.js:470
+msgid "A masked exchange is loaded as context. Sending a test shares it with the visitor model. Start over to remove it."
+msgstr "Učitane su poruke sa prikrivenim podacima. Pokretanjem testa šaljete ih modelu za posetioce. Počnite iznova da ih uklonite."
+
+#: assets/js/knowledge.js:472
+msgid "Pages, information and instructions for the latest turn will appear here."
+msgstr "Ovde će se prikazati stranice, informacije i uputstva za poslednju razmenu."
+
+#: assets/js/knowledge.js:474
+msgid "Start over"
+msgstr "Počni iznova"
+
+#: assets/js/knowledge.js:475
+msgid "Uses the visitor model and read-only built-in tools. No chats, leads or reports are saved. Changing the draft resets the conversation."
+msgstr "Koristi model za posetioce i ugrađene alate samo za čitanje. Razgovori, potencijalni klijenti i prijave se ne čuvaju. Promena nacrta pokreće razgovor iznova."
+
+#: assets/js/knowledge.js:479
+msgid "More choices than requested"
+msgstr "Više predloga nego što je traženo"
+
+#: assets/js/knowledge.js:480
+msgid "Numbers differ from an active rule"
+msgstr "Brojevi se razlikuju od aktivnog pravila"
+
+#: assets/js/knowledge.js:481
+msgid "Disputed price"
+msgstr "Osporena cena"
+
+#: assets/js/knowledge.js:482
+msgid "Contact offered after refusal"
+msgstr "Kontakt je ponovo ponuđen posle odbijanja"
+
+#: assets/js/knowledge.js:483
+msgid "Repeated question"
+msgstr "Ponovljeno pitanje"
+
+#: assets/js/knowledge.js:484
+msgid "Visitor correction or frustration"
+msgstr "Posetilac ispravlja odgovor ili izražava nezadovoljstvo"
+
+#: assets/js/knowledge.js:485
+msgid "Assistant changed its answer"
+msgstr "Asistent je promenio odgovor"
+
+#: assets/js/knowledge.js:486
+msgid "Possible claim of absence"
+msgstr "Moguća tvrdnja da nešto ne postoji"
+
+#: assets/js/knowledge.js:487
+msgid "Search returned no matches"
+msgstr "Pretraga nije dala rezultate"
+
+#: assets/js/knowledge.js:488
+msgid "Check product availability"
+msgstr "Proverite dostupnost proizvoda"
+
+#: assets/js/knowledge.js:489
+msgid "Visitor challenged this answer"
+msgstr "Posetilac je osporio ovaj odgovor"
+
+#: assets/js/knowledge.js:492
+msgid "No tool check recorded"
+msgstr "Nije zabeležena provera alatom"
+
+#: assets/js/knowledge.js:492
+msgid "Check whether the answer required a lookup and whether the relevant tool was enabled."
+msgstr "Proverite da li je odgovor zahtevao pretragu i da li je odgovarajući alat bio uključen."
+
+#: assets/js/knowledge.js:493
+msgid "Review text is admin-only"
+msgstr "Tekst recenzije je vidljiv samo administratoru"
+
+#: assets/js/knowledge.js:493
+msgid "Review the public field settings. Keep names and private content excluded. Sync the product after any approved change."
+msgstr "Pregledajte podešavanja javnih polja. Izostavite imena i privatni sadržaj. Posle odobrene izmene sinhronizujte proizvod."
+
+#: assets/js/knowledge.js:494
+msgid "Review text missing from both indexes"
+msgstr "Tekst recenzije nedostaje u oba indeksa"
+
+#: assets/js/knowledge.js:494
+msgid "The public count is positive. Check review permissions, field settings and index synchronization."
+msgstr "Javni broj recenzija je veći od nule. Proverite dozvole za recenzije, podešavanja polja i sinhronizaciju indeksa."
+
+#: assets/js/knowledge.js:495
+msgid "Conversation issue"
+msgstr "Problem u razgovoru"
+
+#: assets/js/knowledge.js:495
+msgid "Review the surrounding exchange. Check whether the assistant verified the correction and respected the visitor’s preferences."
+msgstr "Pregledajte okolne poruke. Proverite da li je asistent proverio ispravku i uvažio želje posetioca."
+
+#: assets/js/knowledge.js:496
+msgid "Possible rule violation"
+msgstr "Moguće kršenje pravila"
+
+#: assets/js/knowledge.js:496
+msgid "Compare the reply with the rule in effect at the time. Test the correction before applying it."
+msgstr "Uporedite odgovor sa pravilom koje je tada važilo. Testirajte ispravku pre primene."
+
+#: assets/js/knowledge.js:497
+msgid "Duplicate"
+msgstr "Duplikat"
+
+#: assets/js/knowledge.js:497
+msgid "Compare the wording and conditions. Keep one source if the two are equivalent."
+msgstr "Uporedite formulacije i uslove. Ako su izvori istovetni, zadržite samo jedan."
+
+#: assets/js/knowledge.js:498
+msgid "Possible conflict"
+msgstr "Moguća protivrečnost"
+
+#: assets/js/knowledge.js:498
+msgid "Check which rule applies to this product, date and region before editing either source."
+msgstr "Pre uređivanja izvora proverite koje pravilo važi za ovaj proizvod, datum i region."
+
+#: assets/js/knowledge.js:499
+msgid "Different numbers"
+msgstr "Različiti brojevi"
+
+#: assets/js/knowledge.js:499
+msgid "Related passages contain different numbers. Check the units, dates and conditions."
+msgstr "Srodni odlomci sadrže različite brojeve. Proverite jedinice, datume i uslove."
+
+#: assets/js/knowledge.js:500
+msgid "Similar text"
+msgstr "Sličan tekst"
+
+#: assets/js/knowledge.js:500
+msgid "These passages share many words. Check whether both are needed."
+msgstr "Odlomci imaju mnogo zajedničkih reči. Proverite da li su oba potrebna."
+
+#: assets/js/knowledge.js:501
+msgid "Possible knowledge gap"
+msgstr "Možda nedostaju informacije"
+
+#: assets/js/knowledge.js:501
+msgid "Check the public index. If the answer is missing, create a draft with verified facts."
+msgstr "Proverite javni indeks. Ako odgovor nedostaje, napravite nacrt sa proverenim činjenicama."
+
+#: assets/js/knowledge.js:502
+msgid "Possible search issue"
+msgstr "Moguć problem sa pretragom"
+
+#: assets/js/knowledge.js:502
+msgid "A matching source today was not recorded in this turn. Try the question in Test search."
+msgstr "Izvor koji danas odgovara upitu nije zabeležen u ovoj razmeni. Isprobajte pitanje u testu pretrage."
+
+#: assets/js/knowledge.js:503
+msgid "Check the answer"
+msgstr "Proverite odgovor"
+
+#: assets/js/knowledge.js:503
+msgid "A source was returned but the reply may not reflect it. Review the text and test the behavior."
+msgstr "Izvor je pronađen, ali odgovor možda ne odražava njegov sadržaj. Pregledajte tekst i testirajte ponašanje."
+
+#: assets/js/knowledge.js:504
+#: assets/js/knowledge.js:608
+#: assets/js/knowledge.js:858
+msgid "Needs review"
+msgstr "Potrebna provera"
+
+#: assets/js/knowledge.js:504
+msgid "There is not enough evidence to determine the cause. Review the sources manually."
+msgstr "Nema dovoljno dokaza da se utvrdi uzrok. Ručno pregledajte izvore."
+
+#: assets/js/knowledge.js:509
+msgid "Checking current sources locally…"
+msgstr "Lokalna provera trenutnih izvora…"
+
+#: assets/js/knowledge.js:515
+#, js-format
+msgid "Findings (%d)"
+msgstr "Nalazi (%d)"
+
+#: assets/js/knowledge.js:515
+#, js-format
+msgid "Saved tests (%d)"
+msgstr "Sačuvani testovi (%d)"
+
+#: assets/js/knowledge.js:516
+#: assets/js/knowledge.js:829
+msgid "Add test"
+msgstr "Dodaj test"
+
+#: assets/js/knowledge.js:516
+msgid "Run all tests…"
+msgstr "Pokreni sve testove…"
+
+#: assets/js/knowledge.js:516
+msgid "Run analysis…"
+msgstr "Pokreni analizu…"
+
+#: assets/js/knowledge.js:537
+msgid "Choose a review provider in Settings before sending conversation excerpts."
+msgstr "Pre slanja odlomaka razgovora izaberite provajdera za analizu u podešavanjima."
+
+#: assets/js/knowledge.js:541
+msgid "Monthly analysis limit reached. Results are partial."
+msgstr "Dostignut je mesečni limit analize. Rezultati su delimični."
+
+#: assets/js/knowledge.js:541
+msgid "No new or changed candidates to review."
+msgstr "Nema novih ili izmenjenih stavki za proveru."
+
+#: assets/js/knowledge.js:545
+msgid "WordPress automatic provider selection"
+msgstr "Automatski izbor provajdera u WordPressu"
+
+#: assets/js/knowledge.js:546
+#, js-format
+msgid "Pending items: %1$d. Review with %2$s? Maximum calls this run: %3$d. Calls left this month: %4$d."
+msgstr "Stavke na čekanju: %1$d. Pokrenuti proveru uz %2$s? Najviše poziva u ovoj analizi: %3$d. Preostalo poziva ovog meseca: %4$d."
+
+#: assets/js/knowledge.js:547
+#, js-format
+msgid "Includes masked text from up to %d recent visitor conversations. Free text may still contain personal data."
+msgstr "Obuhvata tekst sa prikrivenim podacima iz najviše %d poslednjih razgovora sa posetiocima. Slobodan tekst i dalje može da sadrži lične podatke."
+
+#: assets/js/knowledge.js:548
+#, js-format
+msgid "Also includes up to %d active facts for OpenAI embeddings."
+msgstr "Obuhvata i do %d aktivnih činjenica za generisanje vektora preko OpenAI servisa."
+
+#: assets/js/knowledge.js:549
+msgid "Selected public excerpts, active entries and visitor chat rules may be sent to the review provider."
+msgstr "Izabrani javni odlomci, aktivni unosi i pravila četa za posetioce mogu se poslati provajderu za analizu."
+
+#: assets/js/knowledge.js:553
+#, js-format
+msgid "Analyzing batch %1$d of %2$d…"
+msgstr "Analiza grupe %1$d od %2$d…"
+
+#: assets/js/knowledge.js:562
+msgid "Partial results. Some items are still awaiting review."
+msgstr "Delimični rezultati. Neke stavke još čekaju proveru."
+
+#: assets/js/knowledge.js:562
+msgid "Review complete."
+msgstr "Provera je završena."
+
+#: assets/js/knowledge.js:567
+msgid "Respect declined contact"
+msgstr "Poštujte odbijanje kontakta"
+
+#: assets/js/knowledge.js:567
+msgid "After a visitor declines contact, continue helping in chat. Wait for an explicit request before offering a callback or asking for details again."
+msgstr "Kada posetilac odbije kontakt, nastavite da mu pomažete u četu. Sačekajte izričit zahtev pre nego što ponovo ponudite poziv ili zatražite podatke."
+
+#: assets/js/knowledge.js:570
+msgid "Verify availability before recommending"
+msgstr "Proverite dostupnost pre preporuke"
+
+#: assets/js/knowledge.js:570
+msgid "Recommend only products with confirmed stock. Check the requested variant separately. Never promise pickup based on stock alone."
+msgstr "Preporučujte samo proizvode za koje je potvrđeno da su na stanju. Posebno proverite traženu varijantu. Samo na osnovu stanja zaliha nemojte obećavati preuzimanje."
+
+#: assets/js/knowledge.js:573
+msgid "Respect the requested number of choices"
+msgstr "Poštujte traženi broj predloga"
+
+#: assets/js/knowledge.js:573
+msgid "When the visitor asks for a specific number of suggestions, keep the entire reply within that limit. Count alternatives outside the list too."
+msgstr "Kada posetilac traži određen broj predloga, poštujte to ograničenje u celom odgovoru. Uračunajte i dodatne predloge van liste."
+
+#: assets/js/knowledge.js:576
+msgid "Check the quoted price"
+msgstr "Proverite navedenu cenu"
+
+#: assets/js/knowledge.js:576
+msgid "Verify the exact variant, currency, sale price and surcharges before quoting a total. Explain any missing price information."
+msgstr "Pre navođenja ukupnog iznosa proverite tačnu varijantu, valutu, akcijsku cenu i doplate. Objasnite koji podaci o ceni nedostaju."
+
+#: assets/js/knowledge.js:579
+msgid "Check the exact page"
+msgstr "Proverite tačnu stranicu"
+
+#: assets/js/knowledge.js:579
+msgid "Look up the exact item before claiming a detail is missing. Check counts separately from review text. Explain when only part of the page is available."
+msgstr "Potražite konkretan proizvod pre nego što kažete da neki podatak nedostaje. Proverite broj recenzija odvojeno od njihovog teksta. Objasnite kada je dostupan samo deo stranice."
+
+#: assets/js/knowledge.js:582
+msgid "Handle repeated questions"
+msgstr "Odgovorite na ponovljena pitanja"
+
+#: assets/js/knowledge.js:582
+msgid "When the visitor repeats a question, identify what the last reply missed. Answer that part directly or ask one clarifying question."
+msgstr "Kada posetilac ponovi pitanje, utvrdite šta je izostalo u prethodnom odgovoru. Odgovorite direktno na taj deo ili postavite jedno pitanje za razjašnjenje."
+
+#: assets/js/knowledge.js:585
+msgid "Verify corrections"
+msgstr "Proverite ispravke"
+
+#: assets/js/knowledge.js:585
+msgid "When challenged, check the relevant page again before changing an answer. Explain what the evidence confirms and what remains uncertain."
+msgstr "Kada posetilac ospori odgovor, ponovo proverite odgovarajuću stranicu pre izmene odgovora. Objasnite šta dokazi potvrđuju i šta ostaje neizvesno."
+
+#: assets/js/knowledge.js:588
+msgid "Retry incomplete searches"
+msgstr "Ponovite nepotpunu pretragu"
+
+#: assets/js/knowledge.js:588
+msgid "Try an alternative spelling or a shorter query before concluding a search. If no match is found, ask for clarification without claiming the item does not exist."
+msgstr "Pre završetka pretrage isprobajte drugi način pisanja ili kraći upit. Ako nema rezultata, zatražite pojašnjenje bez tvrdnje da tražena stavka ne postoji."
+
+#: assets/js/knowledge.js:591
+msgid "Check stated conditions"
+msgstr "Proverite navedene uslove"
+
+#: assets/js/knowledge.js:591
+msgid "Before offering the next step, check the relevant business conditions and the visitor’s latest constraints. Ask about any decisive missing detail."
+msgstr "Pre nego što predložite sledeći korak, proverite odgovarajuće uslove poslovanja i poslednja ograničenja koja je posetilac naveo. Pitajte za presudne detalje koji nedostaju."
+
+#: assets/js/knowledge.js:611
+#, js-format
+msgid "%d chat"
+msgid_plural "%d chats"
+msgstr[0] "%d razgovor"
+msgstr[1] "%d razgovora"
+msgstr[2] "%d razgovora"
+
+#: assets/js/knowledge.js:616
+msgid "AI review"
+msgstr "AI analiza"
+
+#: assets/js/knowledge.js:616
+msgid "Local check"
+msgstr "Lokalna provera"
+
+#: assets/js/knowledge.js:621
+#: assets/js/knowledge.js:655
+#, js-format
+msgid "Chat #%d"
+msgstr "Razgovor #%d"
+
+#: assets/js/knowledge.js:621
+#: assets/js/knowledge.js:628
+#, js-format
+msgid "Exchange %d"
+msgstr "Razmena %d"
+
+#: assets/js/knowledge.js:623
+msgid "Exchanges in this group"
+msgstr "Razmene u ovoj grupi"
+
+#: assets/js/knowledge.js:630
+msgid "Check the cited products and the original search. Current stock cannot prove availability at the time of the reply."
+msgstr "Proverite navedene proizvode i prvobitnu pretragu. Trenutno stanje zaliha ne dokazuje dostupnost u vreme odgovora."
+
+#: assets/js/knowledge.js:633
+msgid "Previous exchange"
+msgstr "Prethodna razmena"
+
+#: assets/js/knowledge.js:638
+msgid "The reply is not a source of facts. Current sources may differ from the originals."
+msgstr "Odgovor nije izvor činjenica. Trenutni izvori mogu se razlikovati od prvobitnih."
+
+#: assets/js/knowledge.js:640
+msgid "Next visitor message"
+msgstr "Sledeća poruka posetioca"
+
+#: assets/js/knowledge.js:643
+msgid "No search trace for this turn. The original cause is unknown."
+msgstr "Za ovu razmenu nema zapisa o pretrazi. Prvobitni uzrok nije poznat."
+
+#: assets/js/knowledge.js:646
+#, js-format
+msgid "Tools attempted: %s"
+msgstr "Pozvani alati: %s"
+
+#: assets/js/knowledge.js:649
+#, js-format
+msgid "Read page #%s (partial)"
+msgstr "Pročitana stranica #%s (delimično)"
+
+#: assets/js/knowledge.js:649
+#, js-format
+msgid "Read page #%s"
+msgstr "Pročitana stranica #%s"
+
+#: assets/js/knowledge.js:652
+#, js-format
+msgid "Query: %1$s · Returned page IDs: %2$s"
+msgstr "Upit: %1$s · ID oznake pronađenih stranica: %2$s"
+
+#: assets/js/knowledge.js:663
+msgid "Recheck"
+msgstr "Proveri ponovo"
+
+#: assets/js/knowledge.js:665
+msgid "Test in chat"
+msgstr "Testiraj u četu"
+
+#: assets/js/knowledge.js:669
+msgid "Test in-stock filter"
+msgstr "Testiraj filter zaliha"
+
+#: assets/js/knowledge.js:676
+msgid "Test with previous exchange"
+msgstr "Testiraj sa prethodnom razmenom"
+
+#: assets/js/knowledge.js:683
+msgid "Review behavior"
+msgstr "Pregledaj ponašanje"
+
+#: assets/js/knowledge.js:687
+msgid "Suggested guidance"
+msgstr "Predloženo uputstvo"
+
+#: assets/js/knowledge.js:687
+msgid "Review existing instructions before adding this suggestion. Nothing is saved automatically."
+msgstr "Pregledajte postojeća uputstva pre dodavanja ovog predloga. Ništa se ne čuva automatski."
+
+#: assets/js/knowledge.js:688
+msgid "Edit suggestion"
+msgstr "Uredi predlog"
+
+#: assets/js/knowledge.js:689
+msgid "Save draft and test"
+msgstr "Sačuvaj nacrt i testiraj"
+
+#: assets/js/knowledge.js:700
+msgid "Create draft"
+msgstr "Napravi nacrt"
+
+#: assets/js/knowledge.js:702
+msgid "Dismiss this exchange"
+msgstr "Odbaci ovu razmenu"
+
+#: assets/js/knowledge.js:702
+msgid "Dismiss finding"
+msgstr "Odbaci nalaz"
+
+#: assets/js/knowledge.js:709
+msgid "No current findings"
+msgstr "Trenutno nema nalaza"
+
+#: assets/js/knowledge.js:709
+msgid "The local check flags matching text and differing numbers. Run analysis to review pending candidates with AI."
+msgstr "Lokalna provera označava podudarne tekstove i različite brojeve. Pokrenite AI analizu da proverite stavke na čekanju."
+
+#: assets/js/knowledge.js:711
+#, js-format
+msgid "Active entries: %1$d · Recent conversations: %2$d · Pending calls: %3$d · Calls left this month: %4$d"
+msgstr "Aktivni unosi: %1$d · Nedavni razgovori: %2$d · Pozivi na čekanju: %3$d · Preostalo poziva ovog meseca: %4$d"
+
+#: assets/js/knowledge.js:713
+#, js-format
+msgid "Text exchanges scanned locally: %d. Flagged exchanges are prioritized for AI review."
+msgstr "Lokalno pregledane tekstualne razmene: %d. Označene razmene imaju prednost u AI analizi."
+
+#: assets/js/knowledge.js:715
+#, js-format
+msgid "Calls this month · Targeted: %1$d · Deep: %2$d · Embeddings: %3$d · Failed or partial: %4$d"
+msgstr "Pozivi ovog meseca · Ciljana analiza: %1$d · Dubinska analiza: %2$d · Vektori: %3$d · Neuspeli ili delimični: %4$d"
+
+#: assets/js/knowledge.js:717
+#, js-format
+msgid "Paused after errors: %d. Fix provider settings before retrying."
+msgstr "Pauzirano posle grešaka: %d. Pre ponovnog pokušaja ispravite podešavanja provajdera."
+
+#: assets/js/knowledge.js:720
+msgid "Return paused items to queue"
+msgstr "Vrati pauzirane stavke u red"
+
+#: assets/js/knowledge.js:726
+#, js-format
+msgid "Last provider request: %s"
+msgstr "Poslednji zahtev provajderu: %s"
+
+#: assets/js/knowledge.js:729
+msgid "Partial review. Showing up to 800 candidates and 25 public duplicate groups."
+msgstr "Delimična provera. Prikazano je do 800 stavki i 25 grupa duplikata javnih stranica."
+
+#: assets/js/knowledge.js:737
+msgid "Use visitor model (manual reviews only)"
+msgstr "Koristi model za posetioce (samo ručna analiza)"
+
+#: assets/js/knowledge.js:741
+msgid "Provider"
+msgstr "Provajder"
+
+#: assets/js/knowledge.js:762
+msgid "Load models"
+msgstr "Učitaj modele"
+
+#: assets/js/knowledge.js:765
+msgid "Choose a model in the model field."
+msgstr "Izaberite model u polju za model."
+
+#: assets/js/knowledge.js:774
+msgid "Targeted · flagged cases"
+msgstr "Ciljana · označeni slučajevi"
+
+#: assets/js/knowledge.js:774
+msgid "Deep · include routine exchanges and related sources"
+msgstr "Dubinska · uključi rutinske razmene i srodne izvore"
+
+#: assets/js/knowledge.js:774
+#: assets/js/knowledge.js:793
+msgid "AI review depth"
+msgstr "Dubina AI analize"
+
+#: assets/js/knowledge.js:775
+msgid "Daily"
+msgstr "Dnevno"
+
+#: assets/js/knowledge.js:775
+msgid "Weekly"
+msgstr "Nedeljno"
+
+#: assets/js/knowledge.js:775
+msgid "Monthly"
+msgstr "Mesečno"
+
+#: assets/js/knowledge.js:775
+#: assets/js/knowledge.js:797
+msgid "Scheduled AI review"
+msgstr "Zakazana AI analiza"
+
+#: assets/js/knowledge.js:790
+msgid "Analysis settings saved."
+msgstr "Podešavanja analize su sačuvana."
+
+#: assets/js/knowledge.js:792
+msgid "Analysis settings"
+msgstr "Podešavanja analize"
+
+#: assets/js/knowledge.js:793
+msgid "The local check runs without AI. Manual and scheduled AI reviews use the selected depth."
+msgstr "Lokalna provera radi bez AI poziva. Ručna i zakazana AI analiza koriste izabranu dubinu."
+
+#: assets/js/knowledge.js:794
+msgid "Review provider"
+msgstr "Provajder za analizu"
+
+#: assets/js/knowledge.js:794
+msgid "Choose a provider for scheduled reviews or to send conversation excerpts for AI review."
+msgstr "Izaberite provajdera za zakazane provere ili slanje odlomaka razgovora na AI analizu."
+
+#: assets/js/knowledge.js:795
+msgid "Model ID"
+msgstr "ID modela"
+
+#: assets/js/knowledge.js:795
+msgid "Leave empty for the provider default."
+msgstr "Ostavite prazno za podrazumevani model provajdera."
+
+#: assets/js/knowledge.js:797
+#, js-format
+msgid "Next scheduled run: %s"
+msgstr "Sledeće zakazano pokretanje: %s"
+
+#: assets/js/knowledge.js:798
+msgid "Monthly analysis call limit"
+msgstr "Mesečni limit poziva za analizu"
+
+#: assets/js/knowledge.js:798
+msgid "Includes manual and scheduled reviews, embedding batches and failed requests. Test chat, saved tests and search queries use separate calls."
+msgstr "Obuhvata ručne i zakazane provere, grupno generisanje vektora i neuspele zahteve. Test četa, sačuvani testovi i pretrage koriste zasebne pozive."
+
+#: assets/js/knowledge.js:799
+msgid "Analyze recent visitor conversations and record search traces"
+msgstr "Analiziraj nedavne razgovore sa posetiocima i beleži podatke o pretrazi"
+
+#: assets/js/knowledge.js:800
+msgid "Requires conversation logging. Scans retained text across the latest 50 conversations. AI review sends masked excerpts, nearby messages, search terms, rules and public sources to the selected provider. Contact fields, IP metadata, images, attribution and notes are excluded. Masking free text is imperfect."
+msgstr "Zahteva beleženje razgovora. Pregleda sačuvan tekst iz poslednjih 50 razgovora. AI analiza šalje izabranom provajderu odlomke sa prikrivenim podacima, okolne poruke, pojmove za pretragu, pravila i javne izvore. Izostavlja kontakt polja, IP podatke, slike, podatke o poreklu posete i beleške. Prikrivanje podataka u slobodnom tekstu nije uvek potpuno."
+
+#: assets/js/knowledge.js:801
+msgid "Send active information to OpenAI for embeddings during analysis"
+msgstr "Šalji aktivne informacije servisu OpenAI za generisanje vektora tokom analize"
+
+#: assets/js/knowledge.js:802
+msgid "Requires site embeddings. Drafts and instructions are excluded from embedding requests."
+msgstr "Zahteva uključene vektore sajta. Nacrti i uputstva se izostavljaju iz zahteva za generisanje vektora."
+
+#: assets/js/knowledge.js:815
+msgid "Delete this test and its results?"
+msgstr "Obrisati ovaj test i njegove rezultate?"
+
+#: assets/js/knowledge.js:829
+#: assets/js/knowledge.js:875
+msgid "Edit test"
+msgstr "Uredi test"
+
+#: assets/js/knowledge.js:829
+msgid "Saved tests"
+msgstr "Sačuvani testovi"
+
+#: assets/js/knowledge.js:830
+msgid "Question"
+msgstr "Pitanje"
+
+#: assets/js/knowledge.js:831
+msgid "Required phrase"
+msgstr "Obavezna fraza"
+
+#: assets/js/knowledge.js:831
+msgid "Use a short, exact phrase. Phrase checks ignore case and do not assess meaning."
+msgstr "Koristite kratku, tačnu frazu. Provera ne razlikuje velika i mala slova i ne procenjuje značenje."
+
+#: assets/js/knowledge.js:832
+msgid "Forbidden phrase (optional)"
+msgstr "Zabranjena fraza (opciono)"
+
+#: assets/js/knowledge.js:833
+msgid "Expected source title (optional)"
+msgstr "Očekivani naslov izvora (opciono)"
+
+#: assets/js/knowledge.js:833
+msgid "Must match a page or entry sent to the model. Tests always use active entries. Editing resets earlier results."
+msgstr "Mora da odgovara stranici ili unosu poslatom modelu. Testovi uvek koriste aktivne unose. Uređivanjem se brišu raniji rezultati."
+
+#: assets/js/knowledge.js:834
+msgid "Save test"
+msgstr "Sačuvaj test"
+
+#: assets/js/knowledge.js:843
+#, js-format
+msgid "Run %d tests with the visitor model? Each test can use up to six model calls plus embedding requests."
+msgstr "Pokrenuti testove (%d) sa modelom za posetioce? Svaki test može da koristi do šest poziva modelu i dodatne zahteve za vektore."
+
+#: assets/js/knowledge.js:847
+msgid "Tests completed."
+msgstr "Testovi su završeni."
+
+#: assets/js/knowledge.js:854
+msgid "No saved tests yet"
+msgstr "Još nema sačuvanih testova"
+
+#: assets/js/knowledge.js:854
+msgid "Save questions and the facts you expect to appear in replies."
+msgstr "Sačuvajte pitanja i činjenice koje očekujete u odgovorima."
+
+#: assets/js/knowledge.js:857
+msgid "Saved questions"
+msgstr "Sačuvana pitanja"
+
+#: assets/js/knowledge.js:858
+msgid "Passed"
+msgstr "Uspešno"
+
+#: assets/js/knowledge.js:858
+msgid "Not run yet"
+msgstr "Još nije pokrenut"
+
+#: assets/js/knowledge.js:862
+#, js-format
+msgid "Required phrase: %s"
+msgstr "Obavezna fraza: %s"
+
+#: assets/js/knowledge.js:864
+#, js-format
+msgid "Forbidden phrase: %s"
+msgstr "Zabranjena fraza: %s"
+
+#: assets/js/knowledge.js:867
+#, js-format
+msgid "Expected source: %s"
+msgstr "Očekivani izvor: %s"
+
+#: assets/js/knowledge.js:869
+msgid "Previous reply"
+msgstr "Prethodni odgovor"
+
+#: assets/js/knowledge.js:869
+msgid "Latest reply"
+msgstr "Poslednji odgovor"
+
+#: assets/js/knowledge.js:872
+#, js-format
+msgid "Sources: %s"
+msgstr "Izvori: %s"
+
+#: assets/js/knowledge.js:875
+msgid "Checks exact phrases and source titles using the visitor model. No conversations, leads or reports are saved."
+msgstr "Proverava tačne fraze i naslove izvora koristeći model za posetioce. Razgovori, potencijalni klijenti i prijave se ne čuvaju."
 
 #: assets/js/leads.js:197
 msgid "pts"
@@ -4906,14 +6546,268 @@ msgstr "Priloži sliku"
 msgid "Attach an image (you can also paste a screenshot)"
 msgstr "Priloži sliku (možete i nalepiti snimak ekrana)"
 
-#: assets/js/public-chat.js:740
+#: assets/js/public-chat.js:743
 msgid "Sorry, something went wrong. Please try again."
 msgstr "Došlo je do greške. Pokušajte ponovo."
 
-#: assets/js/public-chat.js:857
-#: assets/js/public-chat.js:874
+#: assets/js/public-chat.js:860
+#: assets/js/public-chat.js:877
 msgid "Chat"
 msgstr "Čet"
+
+#: assets/js/public-commerce.js:197
+msgid "Items before tax"
+msgstr "Proizvodi bez poreza"
+
+#: assets/js/public-commerce.js:199
+msgid "Discount"
+msgstr "Popust"
+
+#: assets/js/public-commerce.js:202
+msgid "Fees"
+msgstr "Naknade"
+
+#: assets/js/public-commerce.js:205
+msgid "Shipping before tax"
+msgstr "Dostava bez poreza"
+
+#: assets/js/public-commerce.js:205
+msgid "Not calculated"
+msgstr "Nije obračunata"
+
+#: assets/js/public-commerce.js:207
+msgid "Tax"
+msgstr "Porez"
+
+#: assets/js/public-commerce.js:208
+msgid "Estimated total"
+msgstr "Procenjeni iznos"
+
+#: assets/js/public-commerce.js:332
+msgid "Shipping methods"
+msgstr "Načini dostave"
+
+#: assets/js/public-commerce.js:333
+msgid "Select shipping method"
+msgstr "Izaberi način dostave"
+
+#: assets/js/public-commerce.js:334
+msgid "Continue to checkout"
+msgstr "Nastavi na poručivanje"
+
+#: assets/js/public-commerce.js:335
+msgid "Product options"
+msgstr "Opcije proizvoda"
+
+#: assets/js/public-commerce.js:338
+msgid "Product price"
+msgstr "Cena proizvoda"
+
+#: assets/js/public-commerce.js:339
+msgid "Availability"
+msgstr "Dostupnost"
+
+#: assets/js/public-commerce.js:344
+msgid "Your cart"
+msgstr "Vaša korpa"
+
+#: assets/js/public-commerce.js:345
+msgid "Cart totals"
+msgstr "Obračun korpe"
+
+#: assets/js/public-commerce.js:422
+msgid "The cart or price changed. Please review your cart and ask again."
+msgstr "Sadržaj korpe ili cena su promenjeni. Pregledajte korpu i ponovite zahtev."
+
+#: assets/js/public-commerce.js:423
+msgid "Please use the store controls for this item or quantity."
+msgstr "Za ovu stavku ili količinu koristite kontrole u prodavnici."
+
+#: assets/js/public-commerce.js:430
+#: assets/js/public-commerce.js:799
+msgid "Checking your cart…"
+msgstr "Proveravam korpu…"
+
+#: assets/js/public-commerce.js:456
+msgid "Opening checkout."
+msgstr "Otvaram stranicu za poručivanje."
+
+#: assets/js/public-commerce.js:503
+msgid "The store declined this coupon request."
+msgstr "Prodavnica je odbila ovaj zahtev za kupon."
+
+#: assets/js/public-commerce.js:508
+msgid "Cart updated."
+msgstr "Korpa je ažurirana."
+
+#: assets/js/public-commerce.js:508
+msgid "The requested change could not be verified. Check your cart before trying again."
+msgstr "Nije moguće potvrditi traženu izmenu. Proverite korpu pre nego što pokušate ponovo."
+
+#: assets/js/public-commerce.js:511
+#: assets/js/public-commerce.js:605
+msgid "Selected"
+msgstr "Izabrano"
+
+#: assets/js/public-commerce.js:515
+msgid "Open the cart to see the latest changes."
+msgstr "Otvorite korpu da biste videli najnovije izmene."
+
+#: assets/js/public-commerce.js:519
+msgid "The result is uncertain. Check your cart before trying again."
+msgstr "Ishod je neizvestan. Proverite korpu pre nego što pokušate ponovo."
+
+#: assets/js/public-commerce.js:532
+msgid "Coupon code"
+msgstr "Kod kupona"
+
+#: assets/js/public-commerce.js:542
+msgid "This coupon is already applied."
+msgstr "Ovaj kupon je već primenjen."
+
+#: assets/js/public-commerce.js:547
+msgid "Please wait a minute before trying another code."
+msgstr "Sačekajte minut pre nego što isprobate drugi kod."
+
+#: assets/js/public-commerce.js:554
+msgid "No coupons are applied."
+msgstr "Nema primenjenih kupona."
+
+#: assets/js/public-commerce.js:585
+msgid "No shipping required."
+msgstr "Dostava nije potrebna."
+
+#: assets/js/public-commerce.js:587
+msgid "Complete your address in the store to check shipping."
+msgstr "Dopunite adresu u prodavnici da biste proverili dostavu."
+
+#: assets/js/public-commerce.js:590
+msgid "Shipping"
+msgstr "Dostava"
+
+#: assets/js/public-commerce.js:593
+msgid "No rates available. Check your address in the store."
+msgstr "Nema dostupnih načina dostave. Proverite adresu u prodavnici."
+
+#: assets/js/public-commerce.js:603
+msgid "including tax"
+msgstr "sa porezom"
+
+#: assets/js/public-commerce.js:643
+msgid "New items added. The original quantity has not been reduced."
+msgstr "Nove stavke su dodate. Prvobitna količina još nije smanjena."
+
+#: assets/js/public-commerce.js:649
+msgid "Keep both"
+msgstr "Zadrži obe stavke"
+
+#: assets/js/public-commerce.js:650
+msgid "Reduce original quantity"
+msgstr "Smanji prvobitnu količinu"
+
+#: assets/js/public-commerce.js:656
+msgid "New items kept. The original quantity was not reduced."
+msgstr "Nove stavke su zadržane. Prvobitna količina nije smanjena."
+
+#: assets/js/public-commerce.js:659
+msgid "Canceled. Your cart was not changed."
+msgstr "Otkazano. Korpa nije promenjena."
+
+#: assets/js/public-commerce.js:672
+msgid "New quantity"
+msgstr "Nova količina"
+
+#: assets/js/public-commerce.js:676
+#: assets/js/public-commerce.js:773
+msgid "Shop price including tax, before shipping."
+msgstr "Cena sa porezom, bez dostave."
+
+#: assets/js/public-commerce.js:676
+#: assets/js/public-commerce.js:773
+msgid "Shop price before tax and shipping."
+msgstr "Cena bez poreza i dostave."
+
+#: assets/js/public-commerce.js:679
+msgid "Quantity in cart"
+msgstr "Količina u korpi"
+
+#: assets/js/public-commerce.js:700
+msgid "Checking the product…"
+msgstr "Proveravam proizvod…"
+
+#: assets/js/public-commerce.js:726
+msgid "Select the required options on the page."
+msgstr "Izaberite obavezne opcije na stranici."
+
+#: assets/js/public-commerce.js:727
+msgid "Unavailable for this selection or quantity."
+msgstr "Nije dostupno za ovaj izbor ili količinu."
+
+#: assets/js/public-commerce.js:750
+msgid "Original item"
+msgstr "Prvobitna stavka"
+
+#: assets/js/public-commerce.js:755
+msgid "Remove the original item only after a second confirmation."
+msgstr "Prvobitna stavka biće uklonjena tek posle druge potvrde."
+
+#: assets/js/public-commerce.js:757
+msgid "Keep on original line after a second confirmation"
+msgstr "Količina koja ostaje na prvobitnoj stavci posle druge potvrde"
+
+#: assets/js/public-commerce.js:766
+msgid "Available for this quantity"
+msgstr "Dostupno za ovu količinu"
+
+#: assets/js/public-commerce.js:768
+msgid "Base price"
+msgstr "Osnovna cena"
+
+#: assets/js/public-commerce.js:769
+msgid "Extra per unit"
+msgstr "Doplata po komadu"
+
+#: assets/js/public-commerce.js:771
+msgid "Unit price"
+msgstr "Cena po komadu"
+
+#: assets/js/public-commerce.js:772
+msgid "Subtotal"
+msgstr "Međuzbir"
+
+#: assets/js/public-commerce.js:776
+msgid "Add new items first"
+msgstr "Prvo dodaj nove stavke"
+
+#: assets/js/public-commerce.js:781
+msgid "Check your choices and quantity on the product page. Use the store controls if a choice is missing or ambiguous."
+msgstr "Proverite opcije i količinu na stranici proizvoda. Ako opcija nedostaje ili odgovara većem broju izbora, izaberite je ručno."
+
+#: assets/js/public-commerce.js:789
+msgid "Review product changes"
+msgstr "Pregledajte izmene proizvoda"
+
+#: assets/js/public-commerce.js:792
+msgid "Apply on page"
+msgstr "Primeni na stranici"
+
+#: assets/js/public-commerce.js:807
+#: assets/js/public-commerce.js:812
+#: assets/js/public-commerce.js:866
+msgid "Your cart is empty."
+msgstr "Vaša korpa je prazna."
+
+#: assets/js/public-commerce.js:832
+msgid "Choose the original item to configure on this page."
+msgstr "Izaberite prvobitnu stavku koju želite da podesite na ovoj stranici."
+
+#: assets/js/public-commerce.js:884
+msgid "Choose an item to review the change."
+msgstr "Izaberite stavku da biste pregledali izmenu."
+
+#: assets/js/public-commerce.js:892
+msgid "Cart unavailable. Please use the store cart."
+msgstr "Korpa trenutno nije dostupna u četu. Otvorite korpu u prodavnici."
 
 #: assets/js/settings.js:96
 msgid "Without tool calling"
@@ -5182,10 +7076,6 @@ msgstr "Potencijalni klijent od"
 msgid "%1$s · score %2$d"
 msgstr "%1$s · broj poena: %2$d"
 
-#: assets/js/visitor-chats.js:736
-msgid "Role"
-msgstr "Uloga"
-
 #: assets/js/visitor-chats.js:740
 msgid "Why"
 msgstr "Razlog"
@@ -5213,10 +7103,6 @@ msgstr "ID kampanje"
 #: assets/js/visitor-chats.js:783
 msgid "Term"
 msgstr "Pojam"
-
-#: assets/js/visitor-chats.js:784
-msgid "Content"
-msgstr "Sadržaj"
 
 #: assets/js/visitor-chats.js:790
 #, js-format
@@ -5413,515 +7299,3 @@ msgstr "Izbrisati ovaj razgovor? Ova radnja je nepovratna."
 #: assets/js/visitor-chats.js:1179
 msgid "Conversation deleted."
 msgstr "Razgovor je izbrisan."
-
-#: src/Indexing/Extractors/ThemeCompleteExtractor.php:26
-msgid "ThemeComplete Extra Product Options"
-msgstr "ThemeComplete Extra Product Options"
-
-#: src/Indexing/Extractors/ThemeCompleteExtractor.php:32
-msgid "Product choices, material descriptions and fixed surcharges"
-msgstr "Opcije proizvoda, opisi materijala i fiksne doplate"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:54
-msgid "WooCommerce"
-msgstr "WooCommerce"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:59
-msgid "SKU"
-msgstr "Šifra proizvoda (SKU)"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:60
-msgid "Current price"
-msgstr "Trenutna cena"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:61
-msgid "Regular price"
-msgstr "Redovna cena"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:62
-msgid "Active sale price"
-msgstr "Aktuelna akcijska cena"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:63
-msgid "Currency"
-msgstr "Valuta"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:64
-msgid "Stock status"
-msgstr "Stanje zaliha"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:65
-msgid "Visible attributes"
-msgstr "Vidljivi atributi"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:67
-msgid "Weight"
-msgstr "Težina"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:68
-msgid "Visible variations with SKU, price and stock status"
-msgstr "Vidljive varijacije sa šifrom proizvoda (SKU), cenom i stanjem zaliha"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:69
-msgid "Average rating"
-msgstr "Prosečna ocena"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:70
-msgid "Review count"
-msgstr "Broj recenzija"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:71
-msgid "Approved reviews, ratings and verified purchase labels"
-msgstr "Odobrene recenzije, ocene i oznake potvrđene kupovine"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:72
-msgid "Review display names"
-msgstr "Prikazana imena autora recenzija"
-
-#: src/Indexing/Extractors/WooCommerceExtractor.php:75
-msgid "YITH published questions and answers"
-msgstr "Objavljena pitanja i odgovori iz dodatka YITH"
-
-#: src/Admin/SettingsPage.php:1307
-msgid "WooCommerce cart"
-msgstr "WooCommerce korpa"
-
-#: src/Admin/SettingsPage.php:1308
-msgid "Let visitors view and manage their cart in chat"
-msgstr "Omogući posetiocima da pregledaju i menjaju korpu u četu"
-
-#: src/Chat/Tools/Public/AddToCart.php:24
-#: assets/js/public-commerce.js:340
-msgid "Add to cart"
-msgstr "Dodaj u korpu"
-
-#: src/Chat/Tools/Public/CartTool.php:27
-msgid "Requires Visitor chat > Assistant actions > WooCommerce cart."
-msgstr "Potrebno je uključiti opciju Čet za posetioce > Radnje asistenta > WooCommerce korpa."
-
-#: src/Chat/Tools/Public/ClearCart.php:24
-#: assets/js/public-commerce.js:343
-msgid "Empty cart"
-msgstr "Isprazni korpu"
-
-#: src/Chat/Tools/Public/GetCart.php:24
-#: assets/js/public-commerce.js:395
-msgid "View cart"
-msgstr "Pogledaj korpu"
-
-#: src/Chat/Tools/Public/GetCartTotals.php:24
-msgid "View cart totals"
-msgstr "Prikaži obračun korpe"
-
-#: src/Chat/Tools/Public/RemoveCartItem.php:24
-#: assets/js/public-commerce.js:342
-msgid "Remove cart item"
-msgstr "Ukloni stavku iz korpe"
-
-#: src/Chat/Tools/Public/UpdateCartQuantity.php:24
-#: assets/js/public-commerce.js:341
-msgid "Change cart quantity"
-msgstr "Promeni količinu u korpi"
-
-#: assets/js/public-commerce.js:676
-#: assets/js/public-commerce.js:773
-msgid "Shop price including tax, before shipping."
-msgstr "Cena sa porezom, bez dostave."
-
-#: assets/js/public-commerce.js:676
-#: assets/js/public-commerce.js:773
-msgid "Shop price before tax and shipping."
-msgstr "Cena bez poreza i dostave."
-
-#: assets/js/public-commerce.js:197
-msgid "Items before tax"
-msgstr "Proizvodi bez poreza"
-
-#: assets/js/public-commerce.js:199
-msgid "Discount"
-msgstr "Popust"
-
-#: assets/js/public-commerce.js:202
-msgid "Fees"
-msgstr "Naknade"
-
-#: assets/js/public-commerce.js:590
-msgid "Shipping"
-msgstr "Dostava"
-
-#: assets/js/public-commerce.js:205
-msgid "Not calculated"
-msgstr "Nije obračunata"
-
-#: assets/js/public-commerce.js:207
-msgid "Tax"
-msgstr "Porez"
-
-#: assets/js/public-commerce.js:208
-msgid "Estimated total"
-msgstr "Procenjeni iznos"
-
-#: assets/js/public-commerce.js:344
-msgid "Your cart"
-msgstr "Vaša korpa"
-
-#: assets/js/public-commerce.js:345
-msgid "Cart totals"
-msgstr "Obračun korpe"
-
-#: assets/js/public-commerce.js:422
-msgid "The cart or price changed. Please review your cart and ask again."
-msgstr "Sadržaj korpe ili cena su promenjeni. Pregledajte korpu i ponovite zahtev."
-
-#: assets/js/public-commerce.js:423
-msgid "Please use the store controls for this item or quantity."
-msgstr "Za ovu stavku ili količinu koristite kontrole u prodavnici."
-
-#: assets/js/public-commerce.js:430
-#: assets/js/public-commerce.js:799
-msgid "Checking your cart…"
-msgstr "Proveravam korpu…"
-
-#: assets/js/public-commerce.js:508
-msgid "Cart updated."
-msgstr "Korpa je ažurirana."
-
-#: assets/js/public-commerce.js:508
-msgid "The requested change could not be verified. Check your cart before trying again."
-msgstr "Nije moguće potvrditi traženu izmenu. Proverite korpu pre nego što pokušate ponovo."
-
-#: assets/js/public-commerce.js:515
-msgid "Open the cart to see the latest changes."
-msgstr "Otvorite korpu da biste videli najnovije izmene."
-
-#: assets/js/public-commerce.js:519
-msgid "The result is uncertain. Check your cart before trying again."
-msgstr "Ishod je neizvestan. Proverite korpu pre nego što pokušate ponovo."
-
-#: assets/js/public-commerce.js:659
-msgid "Canceled. Your cart was not changed."
-msgstr "Otkazano. Korpa nije promenjena."
-
-#: assets/js/public-commerce.js:672
-msgid "New quantity"
-msgstr "Nova količina"
-
-#: assets/js/public-commerce.js:679
-msgid "Quantity in cart"
-msgstr "Količina u korpi"
-
-#: assets/js/public-commerce.js:807
-#: assets/js/public-commerce.js:812
-#: assets/js/public-commerce.js:866
-msgid "Your cart is empty."
-msgstr "Vaša korpa je prazna."
-
-#: assets/js/public-commerce.js:884
-msgid "Choose an item to review the change."
-msgstr "Izaberite stavku da biste pregledali izmenu."
-
-#: assets/js/public-commerce.js:892
-msgid "Cart unavailable. Please use the store cart."
-msgstr "Korpa trenutno nije dostupna u četu. Otvorite korpu u prodavnici."
-
-#: src/Admin/SettingsPage.php:1683
-msgid "Show items, selected options and totals in the visitor’s browser."
-msgstr "Prikaži stavke, izabrane opcije i iznose u pregledaču posetioca."
-
-#: src/Admin/SettingsPage.php:1684
-msgid "Show the current cost breakdown, including tax and shipping."
-msgstr "Prikaži trenutni obračun, uključujući porez i dostavu."
-
-#: src/Admin/SettingsPage.php:1686
-msgid "Ask the visitor to confirm a new quantity for one item."
-msgstr "Zatraži potvrdu nove količine za jednu stavku."
-
-#: src/Admin/SettingsPage.php:1687
-msgid "Ask the visitor to confirm removal of one item."
-msgstr "Zatraži potvrdu uklanjanja jedne stavke."
-
-#: src/Admin/SettingsPage.php:1688
-msgid "Show the entire cart and ask before removing all items."
-msgstr "Prikaži celu korpu i zatraži potvrdu pre uklanjanja svih stavki."
-
-#: src/Admin/SettingsPage.php:1317
-msgid "Product configuration"
-msgstr "Podešavanje proizvoda"
-
-#: src/Admin/SettingsPage.php:1318
-msgid "Let visitors configure the current product in chat"
-msgstr "Dozvoli posetiocima da u ćaskanju podese proizvod na otvorenoj stranici"
-
-#: src/Admin/SettingsPage.php:1320
-msgid "Ask before changing product options or quantity on the page"
-msgstr "Traži potvrdu pre promene opcija ili količine na stranici proizvoda"
-
-#: src/Admin/SettingsPage.php:1321
-msgid "Requires cart assistance and a publicly indexed product. Enable variations or ThemeComplete options in the public field settings to use them. Adding to the cart always requires confirmation."
-msgstr "Zahteva pomoć sa korpom i proizvod u javnom indeksu. Za korišćenje varijacija ili ThemeComplete opcija omogućite odgovarajuća polja u javnom indeksu. Dodavanje u korpu uvek zahteva potvrdu."
-
-#: src/Admin/SettingsPage.php:1673
-msgid "Show available choices and the current selection on the open product page."
-msgstr "Prikazuje dostupne opcije i trenutni izbor na otvorenoj stranici proizvoda."
-
-#: src/Admin/SettingsPage.php:1674
-msgid "Select choices on the product page without adding to the cart."
-msgstr "Bira opcije na stranici proizvoda bez dodavanja u korpu."
-
-#: src/Admin/SettingsPage.php:1675
-msgid "Set the quantity on the product page without changing the cart."
-msgstr "Podešava količinu na stranici proizvoda bez promene korpe."
-
-#: src/Admin/SettingsPage.php:1676
-msgid "Show the current configuration price before shipping."
-msgstr "Prikazuje cenu proizvoda sa izabranim opcijama bez dostave."
-
-#: src/Admin/SettingsPage.php:1677
-msgid "Check availability of the current configuration on the product page."
-msgstr "Proverava dostupnost izabrane kombinacije na stranici proizvoda."
-
-#: src/Admin/SettingsPage.php:1685
-msgid "Offer to add a simple product or the configuration on the current page."
-msgstr "Nudi dodavanje jednostavnog proizvoda ili kombinacije izabrane na otvorenoj stranici."
-
-#: src/Chat/Tools/Public/CheckAvailability.php:24
-msgid "Check availability"
-msgstr "Proveri dostupnost"
-
-#: src/Chat/Tools/Public/GetProductOptions.php:24
-msgid "View product options"
-msgstr "Prikaži opcije proizvoda"
-
-#: src/Chat/Tools/Public/GetProductPrice.php:24
-msgid "View product price"
-msgstr "Prikaži cenu proizvoda"
-
-#: src/Chat/Tools/Public/ProductTool.php:28
-msgid "Requires product configuration on a public product page."
-msgstr "Zahteva omogućeno podešavanje proizvoda na javnoj stranici proizvoda."
-
-#: src/Chat/Tools/Public/SelectProductOptions.php:24
-#: assets/js/public-commerce.js:336
-msgid "Select product options"
-msgstr "Izaberi opcije proizvoda"
-
-#: src/Chat/Tools/Public/SetProductQuantity.php:24
-#: assets/js/public-commerce.js:337
-msgid "Set product quantity"
-msgstr "Podesi količinu proizvoda"
-
-#: assets/js/public-commerce.js:335
-msgid "Product options"
-msgstr "Opcije proizvoda"
-
-#: assets/js/public-commerce.js:338
-msgid "Product price"
-msgstr "Cena proizvoda"
-
-#: assets/js/public-commerce.js:339
-msgid "Availability"
-msgstr "Dostupnost"
-
-#: assets/js/public-commerce.js:700
-msgid "Checking the product…"
-msgstr "Proveravam proizvod…"
-
-#: assets/js/public-commerce.js:726
-msgid "Select the required options on the page."
-msgstr "Izaberite obavezne opcije na stranici."
-
-#: assets/js/public-commerce.js:727
-msgid "Unavailable for this selection or quantity."
-msgstr "Nije dostupno za ovaj izbor ili količinu."
-
-#: assets/js/public-commerce.js:766
-msgid "Available for this quantity"
-msgstr "Dostupno za ovu količinu"
-
-#: assets/js/public-commerce.js:768
-msgid "Base price"
-msgstr "Osnovna cena"
-
-#: assets/js/public-commerce.js:769
-msgid "Extra per unit"
-msgstr "Doplata po komadu"
-
-#: assets/js/public-commerce.js:771
-msgid "Unit price"
-msgstr "Cena po komadu"
-
-#: assets/js/public-commerce.js:772
-msgid "Subtotal"
-msgstr "Međuzbir"
-
-#: assets/js/public-commerce.js:781
-msgid "Check your choices and quantity on the product page. Use the store controls if a choice is missing or ambiguous."
-msgstr "Proverite opcije i količinu na stranici proizvoda. Ako opcija nedostaje ili odgovara većem broju izbora, izaberite je ručno."
-
-#: assets/js/public-commerce.js:789
-msgid "Review product changes"
-msgstr "Pregledajte izmene proizvoda"
-
-#: assets/js/public-commerce.js:792
-msgid "Apply on page"
-msgstr "Primeni na stranici"
-
-#: src/Admin/SettingsPage.php:1310
-msgid "Allow changes to configured cart items from the open product page"
-msgstr "Dozvoli izmene podešenih stavki u korpi sa otvorene stranice proizvoda"
-
-#: src/Admin/SettingsPage.php:1312
-msgid "Let visitors apply and remove coupons in the cart widget"
-msgstr "Dozvoli posetiocima da primene i uklone kupone u vidžetu korpe"
-
-#: src/Admin/SettingsPage.php:1314
-msgid "Show delivery options and let visitors choose a shipping method"
-msgstr "Prikaži opcije dostave i omogući posetiocima da izaberu način dostave"
-
-#: src/Admin/SettingsPage.php:1315
-msgid "Enable cart assistance first. Editing requires product configuration and public ThemeComplete choices. Coupon tools require store coupons. Visitors confirm each change."
-msgstr "Prvo uključite pomoć za korpu. Za izmene su potrebni podešavanje proizvoda i javno dostupne ThemeComplete opcije. Za rad sa kuponima uključite kupone u prodavnici. Posetioci potvrđuju svaku izmenu."
-
-#: src/Admin/SettingsPage.php:1678
-msgid "Enter a coupon directly in the browser."
-msgstr "Unesite kupon direktno u pregledaču."
-
-#: src/Admin/SettingsPage.php:1679
-msgid "Choose a coupon to remove."
-msgstr "Izaberite kupon koji želite da uklonite."
-
-#: src/Admin/SettingsPage.php:1680
-msgid "Show current shipping packages and rates."
-msgstr "Prikaži trenutne pošiljke i cene dostave."
-
-#: src/Admin/SettingsPage.php:1681
-msgid "Choose a shipping rate for one package."
-msgstr "Izaberite način dostave za jednu pošiljku."
-
-#: src/Admin/SettingsPage.php:1682
-msgid "Review a configuration change or split one cart line."
-msgstr "Pregledajte izmene opcija ili podelite jednu stavku korpe."
-
-#: src/Chat/Tools/Public/ApplyCoupon.php:30
-#: assets/js/public-commerce.js:330
-msgid "Apply coupon"
-msgstr "Primeni kupon"
-
-#: src/Chat/Tools/Public/EditCartItem.php:35
-#: assets/js/public-commerce.js:329
-msgid "Edit cart item"
-msgstr "Izmeni stavku korpe"
-
-#: src/Chat/Tools/Public/GetShippingMethods.php:30
-msgid "View shipping methods"
-msgstr "Prikaži načine dostave"
-
-#: src/Chat/Tools/Public/RemoveCoupon.php:30
-#: assets/js/public-commerce.js:331
-msgid "Remove coupon"
-msgstr "Ukloni kupon"
-
-#: src/Chat/Tools/Public/SelectShippingMethod.php:38
-msgid "Choose shipping method"
-msgstr "Izaberi način dostave"
-
-#: src/Plugin.php:127
-msgid "Cart actions use your WooCommerce session and require confirmation before changes. During cart assistance, your next message may include public product names, quantities and temporary item numbers for the AI service. Cart session credentials and addresses are never included in this summary. When product configuration is enabled, the browser matches requested choices on the open page. Live form values stay in the browser. The coupon box sends codes directly to the store. Shipping rates and edit links are handled in the browser. Anything typed into the chat itself is part of your message."
-msgstr "Za rad sa korpom koristi se vaša WooCommerce sesija. Svaku izmenu morate da potvrdite. Dok koristite pomoć za korpu, uz sledeću poruku AI servisu mogu biti poslati javni nazivi proizvoda, količine i privremeni brojevi stavki. Ovaj sažetak nikada ne sadrži podatke za pristup sesiji korpe ni adrese. Kada je uključeno podešavanje proizvoda, pregledač pronalazi tražene opcije na otvorenoj stranici. Vrednosti iz obrasca ostaju u pregledaču. Polje za kupon šalje kod direktno prodavnici. Pregledač obrađuje cene dostave i veze za izmene. Sve što unesete u sam razgovor deo je vaše poruke."
-
-#: assets/js/public-commerce.js:205
-msgid "Shipping before tax"
-msgstr "Dostava bez poreza"
-
-#: assets/js/public-commerce.js:332
-msgid "Shipping methods"
-msgstr "Načini dostave"
-
-#: assets/js/public-commerce.js:333
-msgid "Select shipping method"
-msgstr "Izaberi način dostave"
-
-#: assets/js/public-commerce.js:334
-msgid "Continue to checkout"
-msgstr "Nastavi na poručivanje"
-
-#: assets/js/public-commerce.js:456
-msgid "Opening checkout."
-msgstr "Otvaram stranicu za poručivanje."
-
-#: assets/js/public-commerce.js:503
-msgid "The store declined this coupon request."
-msgstr "Prodavnica je odbila ovaj zahtev za kupon."
-
-#: assets/js/public-commerce.js:511
-#: assets/js/public-commerce.js:605
-msgid "Selected"
-msgstr "Izabrano"
-
-#: assets/js/public-commerce.js:532
-msgid "Coupon code"
-msgstr "Kod kupona"
-
-#: assets/js/public-commerce.js:542
-msgid "This coupon is already applied."
-msgstr "Ovaj kupon je već primenjen."
-
-#: assets/js/public-commerce.js:547
-msgid "Please wait a minute before trying another code."
-msgstr "Sačekajte minut pre nego što isprobate drugi kod."
-
-#: assets/js/public-commerce.js:554
-msgid "No coupons are applied."
-msgstr "Nema primenjenih kupona."
-
-#: assets/js/public-commerce.js:585
-msgid "No shipping required."
-msgstr "Dostava nije potrebna."
-
-#: assets/js/public-commerce.js:587
-msgid "Complete your address in the store to check shipping."
-msgstr "Dopunite adresu u prodavnici da biste proverili dostavu."
-
-#: assets/js/public-commerce.js:593
-msgid "No rates available. Check your address in the store."
-msgstr "Nema dostupnih načina dostave. Proverite adresu u prodavnici."
-
-#: assets/js/public-commerce.js:603
-msgid "including tax"
-msgstr "sa porezom"
-
-#: assets/js/public-commerce.js:643
-msgid "New items added. The original quantity has not been reduced."
-msgstr "Nove stavke su dodate. Prvobitna količina još nije smanjena."
-
-#: assets/js/public-commerce.js:649
-msgid "Keep both"
-msgstr "Zadrži obe stavke"
-
-#: assets/js/public-commerce.js:650
-msgid "Reduce original quantity"
-msgstr "Smanji prvobitnu količinu"
-
-#: assets/js/public-commerce.js:656
-msgid "New items kept. The original quantity was not reduced."
-msgstr "Nove stavke su zadržane. Prvobitna količina nije smanjena."
-
-#: assets/js/public-commerce.js:750
-msgid "Original item"
-msgstr "Prvobitna stavka"
-
-#: assets/js/public-commerce.js:755
-msgid "Remove the original item only after a second confirmation."
-msgstr "Prvobitna stavka biće uklonjena tek posle druge potvrde."
-
-#: assets/js/public-commerce.js:757
-msgid "Keep on original line after a second confirmation"
-msgstr "Količina koja ostaje na prvobitnoj stavci posle druge potvrde"
-
-#: assets/js/public-commerce.js:776
-msgid "Add new items first"
-msgstr "Prvo dodaj nove stavke"
-
-#: assets/js/public-commerce.js:832
-msgid "Choose the original item to configure on this page."
-msgstr "Izaberite prvobitnu stavku koju želite da podesite na ovoj stranici."

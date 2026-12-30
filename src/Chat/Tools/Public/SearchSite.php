@@ -33,7 +33,7 @@ final class SearchSite extends PublicTool {
 	 * @param ToolContext $context Turn context.
 	 */
 	public function description( ToolContext $context ): string {
-		return 'Searches the published content of this website (keyword and semantic search), optionally only content by one author. Returns pages with id, title, type, author, date, URL and a matching snippet. Use it for every question about the site, its offer or its content. Pass a query, an author or both.';
+		return 'Searches the published content of this website (keyword and semantic search), optionally only content by one author. Returns pages with id, title, type, author, date, URL and a matching snippet. An unfiltered query may also return owner-approved information without a link. Use it for every question about the site, its offer or its content. Pass a query, an author or both.';
 	}
 
 	/**
@@ -73,6 +73,13 @@ final class SearchSite extends PublicTool {
 			);
 		}
 
+		if ( $this->visitor( $context )->stock_filter() && in_array( 'product', $types, true ) ) {
+			$search['properties']['recommend'] = array(
+				'type'        => 'boolean',
+				'description' => 'Set true for product recommendations. Returns only products indexed as in stock. Leave false for general information and explicit product lookups.',
+			);
+		}
+
 		return $search;
 	}
 
@@ -83,16 +90,20 @@ final class SearchSite extends PublicTool {
 	 * @return string[]
 	 */
 	public function instructions( ToolContext $context ): array {
-		return array(
+		$lines = array(
 			'Use search_site to find the pages relevant to the question.',
 			'To find content written by someone (for example "posts by Jane Doe"), call search_site with the author parameter and an empty query; a text query also matches pages that only mention the name. Every result carries its author. The matching authors are listed with their total number of posts and whether they have an author page.',
 		);
+		if ( $this->visitor( $context )->stock_filter() && in_array( 'product', $this->visitor( $context )->post_types(), true ) ) {
+			$lines[] = 'Before recommending products call search_site with recommend=true. An empty result may mean the shop has no public stock data. Do not present general results as in-stock alternatives.';
+		}
+		return $lines;
 	}
 
 	/**
 	 * Searches the public index.
 	 *
-	 * @param array       $args    Arguments: query, author, limit, post_type.
+	 * @param array       $args    Arguments: query, author, limit, post_type, recommend.
 	 * @param ToolContext $context Turn context.
 	 * @return array<string, mixed>
 	 */
@@ -106,7 +117,7 @@ final class SearchSite extends PublicTool {
 		}
 
 		$types = $visitor->post_types();
-		if ( ! $types ) {
+		if ( ! $types && '' === $query ) {
 			return array(
 				'results' => array(),
 				'total'   => 0,
@@ -129,8 +140,25 @@ final class SearchSite extends PublicTool {
 			$search['post_types'] = array( $type );
 		}
 
+		$in_stock = $visitor->stock_filter() && true === ( $args['recommend'] ?? false );
+		if ( $in_stock ) {
+			if ( ! in_array( 'product', $types, true ) ) {
+				return array( 'error' => 'No public product index. Availability cannot be verified.' );
+			}
+			$type = 'product';
+			$search['post_types'] = array( $type );
+			$search['filters'] = array(
+				array(
+					'source' => 'woocommerce',
+					'name'   => 'stock_status',
+					'op'     => 'eq',
+					'value'  => 'instock',
+				),
+			);
+		}
+
 		try {
-			$rows = $visitor->search()->search( mb_substr( $query, 0, 500 ), $search );
+			$rows = $types ? $visitor->search()->search( mb_substr( $query, 0, 500 ), $search ) : array();
 		} catch ( \Throwable $e ) {
 			return array( 'error' => 'Search is not available.' );
 		}
@@ -158,6 +186,14 @@ final class SearchSite extends PublicTool {
 			'results' => $results,
 			'total'   => count( $results ),
 		);
+
+		if ( $in_stock ) {
+			$payload['availability'] = 'Only products marked in stock in the public index. Pickup and specific variations require separate confirmation.';
+		}
+		$facts = $visitor->search_knowledge( mb_substr( $query, 0, 500 ), $results, '' !== $author || '' !== $type, $in_stock );
+		if ( $facts ) {
+			$payload['information'] = $facts;
+		}
 
 		if ( '' !== $author ) {
 			$payload['authors'] = array_map(

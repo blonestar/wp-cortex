@@ -8,6 +8,8 @@
 namespace WPCortex\Chat\Tools\Public;
 
 use WPCortex\Chat\Tools\ToolContext;
+use WPCortex\Knowledge\Behavior;
+use WPCortex\Knowledge\Library;
 use WPCortex\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -40,6 +42,20 @@ final class PublicContext extends ToolContext {
 	 * @var array|null|false
 	 */
 	private $current = false;
+
+	/** Selected rows and search evidence, never returned to the widget. */
+	private array $entries = array();
+	private array $queries = array();
+	private array $excerpts = array();
+	public array $state = array( 'contact' => 'unknown' );
+	public array $tools = array();
+	public array $reads = array();
+	public bool $contact_declined = false;
+	public string $phone_check = '';
+	public ?ContactConsent $consent = null;
+	public bool $challenged = false;
+	public array $behavior;
+	public array $custom;
 
 	/**
 	 * One browser operation per turn, separate from the logged transcript.
@@ -88,11 +104,33 @@ final class PublicContext extends ToolContext {
 	 * @param bool       $advanced_cart Support for advanced shopping cards.
 	 */
 	public function __construct( private int $chat_id, private int $post_id, private string $page_url, private string $image_name, private ?array $cart = null, private bool $product_form = false, private bool $advanced_cart = false ) {
-		$current = $this->current();
+		$this->behavior = Behavior::settings();
+		$this->custom   = Library::with_custom_instructions( array() );
+		$current        = $this->current();
 
 		if ( $current ) {
 			$this->seen[ $current['id'] ] = $current;
 		}
+	}
+
+	/**
+	 * Exclude refused channels even when another channel remains available.
+	 */
+	public function allowed_contact_fields( array $fields, bool $saved = false ): array {
+		if ( $saved && in_array( $this->phone_check, array( 'renewal', 'qualified', 'prior' ), true ) && 'allow' !== ( $this->consent?->decisions()['phone'] ?? '' ) ) {
+			unset( $fields['phone'] );
+		}
+		foreach ( $this->state['channels'] ?? array() as $channel => $choice ) {
+			if ( 'declined' === $choice ) {
+				unset( $fields[ $channel ] );
+			}
+		}
+		foreach ( $this->consent?->decisions() ?? array() as $channel => $decision ) {
+			if ( 'allow' !== $decision ) {
+				unset( $fields[ $channel ] );
+			}
+		}
+		return $fields;
 	}
 
 	/**
@@ -110,6 +148,69 @@ final class PublicContext extends ToolContext {
 
 	public function scope(): string {
 		return self::PUBLIC;
+	}
+
+	/**
+	 * Prepare standing instructions and the initial matches.
+	 */
+	public function prepare_knowledge( string $message, ?array $preview = null ): void {
+		$this->entries = Library::rules( Library::rows() );
+		$this->challenged = Behavior::challenged( $message );
+		if ( $preview ) {
+			$this->entries[ $preview['id'] ] = $preview;
+		}
+		$this->entries += Library::match( $message );
+	}
+
+	/**
+	 * The optional stock filter is tied to recommendation mode, including previews.
+	 */
+	public function stock_filter(): bool {
+		return 'off' !== $this->behavior['recommendations'] && $this->behavior['stock'];
+	}
+
+	/**
+	 * A tool can rephrase a question. Return only facts, never rules or internal keys.
+	 */
+	public function search_knowledge( string $query, array $pages, bool $filtered, bool $in_stock = false ): array {
+		$matches = ! $filtered && Library::rows() ? Library::match( $query, $this->search(), 'hybrid' ) : array();
+		$this->entries += $matches;
+		foreach ( $pages as $page ) {
+			$this->excerpts[ $page['id'] ][] = hash( 'sha256', $page['title'] . "\n" . $page['snippet'] );
+		}
+		$this->queries[] = array(
+			'in_stock' => $in_stock,
+			'query'    => mb_substr( Library::redact( $query ), 0, 500 ),
+			'pages'   => array_column( $pages, 'id' ),
+			'entries' => array_keys( $matches ),
+		);
+		return array_values( array_map( static fn( $row ) => array( 'title' => $row['title'], 'text' => $row['text'] ), $matches ) );
+	}
+
+	/**
+	 * The initial prompt and admin preview use the same selected rows.
+	 */
+	public function knowledge(): array {
+		return $this->entries;
+	}
+
+	/**
+	 * Keep a bounded trace only with opted-in logged conversations or test results.
+	 */
+	public function trace(): array {
+		return array(
+			'state'    => $this->state,
+			'tools'    => array_keys( $this->tools ),
+			'reads'    => $this->reads,
+			'behavior' => $this->behavior['revision'] ?? '',
+			'declined' => $this->contact_declined,
+			'consent'  => $this->consent?->decisions() ?? array(),
+			'recheck'  => $this->challenged,
+			'queries'  => array_slice( $this->queries, 0, 10 ),
+			'pages'    => array_keys( $this->seen ),
+			'excerpts' => $this->excerpts,
+			'entries' => array_column( $this->entries + $this->custom, 'revision', 'id' ),
+		);
 	}
 
 	/**

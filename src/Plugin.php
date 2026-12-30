@@ -24,10 +24,12 @@ use WPCortex\Indexing\IndexWorker;
 use WPCortex\Indexing\PostSync;
 use WPCortex\Integrations\Dispatcher;
 use WPCortex\Integrations\IntegrationRegistry;
+use WPCortex\Knowledge\Analyzer;
 use WPCortex\Rest\ChatController;
 use WPCortex\Rest\IndexController;
 use WPCortex\Rest\IssueReportController;
 use WPCortex\Rest\IntegrationController;
+use WPCortex\Rest\KnowledgeController;
 use WPCortex\Rest\LeadController;
 use WPCortex\Rest\PublicChatController;
 use WPCortex\Rest\SkillController;
@@ -51,6 +53,8 @@ final class Plugin {
 		( new IndexController() )->register();
 		( new ChatController() )->register();
 		( new PublicChatController() )->register();
+		add_action( 'rest_api_init', array( new KnowledgeController(), 'register_routes' ) );
+		add_action( Analyzer::HOOK, array( Analyzer::class, 'scheduled' ) );
 		( new SkillController() )->register();
 		( new VisitorChatController() )->register();
 		( new IssueReportController() )->register();
@@ -138,6 +142,14 @@ final class Plugin {
 		if ( Settings::get( 'public_chat_log' ) ) {
 			$text .= '<p>' . esc_html__( 'Chat conversations are stored on this site so that the site team can read them. If you choose to leave contact details in the chat (such as your name, email address, phone number, address or website URL(s)), they are stored with the conversation and used only to get back to you. No cookie is stored.', 'wp-cortex' ) . '</p>';
 
+			if ( Settings::get( 'public_chat_contact' ) ) {
+				$text .= '<p>' . esc_html__( 'Before saving contact details, we may send proposed contact values, ambiguous numbers and recent chat messages to the same AI service to check which details you offered for contact and distinguish phone numbers from other information.', 'wp-cortex' ) . '</p>';
+			}
+
+			if ( Analyzer::chats_enabled() ) {
+				$text .= '<p>' . esc_html__( 'We record search queries, tools used, references to pages and instructions, and conversation hints such as whether contact was declined. To improve answers, we may send excerpts from the conversation, including nearby messages and search terms, to an AI review service. We mask common contact details, but free text can still contain personal information.', 'wp-cortex' ) . '</p>';
+			}
+
 			if ( Settings::get( 'public_chat_store_ip' ) ) {
 				$text .= '<p>' . esc_html__( 'Your IP address is stored with the conversation to protect the chat from abuse and to help the site team handle your request.', 'wp-cortex' ) . '</p>';
 			}
@@ -189,6 +201,7 @@ final class Plugin {
 	public static function activate(): void {
 		$fresh = add_option( Settings::OPTION, Settings::defaults(), '', false );
 		Storage::ensure_data_dir();
+		Analyzer::schedule();
 		ConversationStore::install();
 		SkillStore::install();
 		VisitorChatStore::install();
@@ -208,6 +221,7 @@ final class Plugin {
 	 * Deactivation: stop background work. Data is kept until uninstall.
 	 */
 	public static function deactivate(): void {
+		wp_clear_scheduled_hook( Analyzer::HOOK );
 		wp_clear_scheduled_hook( IndexRun::INITIAL_HOOK );
 		wp_unschedule_hook( PostSync::RETRY_HOOK );
 		wp_clear_scheduled_hook( PostSync::CRON_HOOK );

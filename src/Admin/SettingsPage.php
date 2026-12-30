@@ -106,7 +106,7 @@ final class SettingsPage {
 					'appearance' => array( __( 'Appearance', 'wp-cortex' ), __( 'Preview changes to the chat text, buttons and layout. Save settings to update the site.', 'wp-cortex' ), array( $this, 'fields_public_chat_appearance' ) ),
 					'assistant'  => array( __( 'AI assistant', 'wp-cortex' ), __( 'Choose the model, instructions and conversation memory for visitor replies.', 'wp-cortex' ), array( $this, 'fields_public_chat_assistant' ) ),
 					'actions'    => array( __( 'Assistant actions', 'wp-cortex' ), __( 'What the visitor chat may do beyond answering questions.', 'wp-cortex' ), array( $this, 'fields_public_chat_actions' ) ),
-					'tools'      => array( __( 'Tools & limits', 'wp-cortex' ), __( 'Choose the tools available to visitors and how many times each can run per message. Set a limit of 0 for unlimited calls. Only the public index is available to these tools.', 'wp-cortex' ), array( $this, 'fields_tools_public' ) ),
+					'tools'      => array( __( 'Tools & limits', 'wp-cortex' ), __( 'Choose the tools available to visitors and how many times each can run per message. Set a limit of 0 for unlimited calls. These tools can read public pages and active Knowledge information.', 'wp-cortex' ), array( $this, 'fields_tools_public' ) ),
 					'privacy'    => array( __( 'Conversations & privacy', 'wp-cortex' ), __( 'What is stored about visitor conversations and for how long.', 'wp-cortex' ), array( $this, 'fields_public_chat_privacy' ) ),
 					'summary'    => array( __( 'Conversation summaries', 'wp-cortex' ), __( 'How the AI summary of a visitor conversation is written (Summarize under Cortex > Visitor chats and forwarded emails).', 'wp-cortex' ), array( $this, 'fields_public_chat_summary' ) ),
 				),
@@ -892,7 +892,7 @@ final class SettingsPage {
 	public function fields_public_chat(): void {
 		$this->row_start( __( 'Enabled', 'wp-cortex' ) );
 		$this->checkbox( 'public_chat_enabled', __( 'Show a chat assistant to visitors on the front end of the site', 'wp-cortex' ), (bool) Settings::get( 'public_chat_enabled' ) );
-		$this->row_end( __( 'Visitors can ask questions about the site. Answers use only the public index (published, publicly viewable content and fields marked as public) and link to the pages they are based on. It uses the AI provider and model chosen under AI assistant and is billed to that account. Administrators see the admin chat instead while it is shown on the front end.', 'wp-cortex' ) );
+		$this->row_end( __( 'Visitors can ask questions about the site. Answers use the public index and active information in Cortex > Knowledge. Only public pages can be linked as sources. It uses the AI provider and model chosen under AI assistant and is billed to that account. Administrators see the admin chat instead while it is shown on the front end.', 'wp-cortex' ) );
 
 		$this->row_start( __( 'Message limit', 'wp-cortex' ) );
 		$this->number( 'public_chat_rate_limit', 1, 1000 );
@@ -1302,7 +1302,7 @@ final class SettingsPage {
 		$this->checkbox( 'public_chat_navigation', __( 'Take visitors to a page when they ask or confirm', 'wp-cortex' ), (bool) Settings::get( 'public_chat_navigation' ) );
 		echo '<br />';
 		$this->checkbox( 'public_chat_contact', __( 'Collect contact details from visitors who want to be contacted', 'wp-cortex' ), (bool) Settings::get( 'public_chat_contact' ) );
-		$this->row_end( __( 'The assistant may offer to open a published page (for example the contact page) and opens it only after the visitor agrees. Contact details (name, email, phone, website URL(s), address, company and the request) are saved as soon as the visitor gives them, and the assistant repeats an email or phone number so the visitor can correct it; they require the conversation log.', 'wp-cortex' ) );
+		$this->row_end( __( 'The assistant opens a published page only after the visitor agrees. Saving contact details requires the conversation log. Checking contact details and ambiguous numbers can use at most one additional visitor model call per message.', 'wp-cortex' ) );
 
 		$this->row_start( __( 'WooCommerce cart', 'wp-cortex' ) );
 		$this->checkbox( 'public_chat_cart', __( 'Let visitors view and manage their cart in chat', 'wp-cortex' ), (bool) Settings::get( 'public_chat_cart' ) );

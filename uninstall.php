@@ -27,6 +27,10 @@ foreach ( array( 'wp_cortex_settings', 'wp_cortex_initial_index', 'wp_cortex_ind
 delete_transient( 'wp_cortex_update_release' );
 delete_transient( 'wp_cortex_hubspot_schema' );
 
+foreach ( array( 'wp_cortex_knowledge', 'wp_cortex_knowledge_behavior', 'wp_cortex_knowledge_tests', 'wp_cortex_knowledge_settings', 'wp_cortex_knowledge_review', 'wp_cortex_knowledge_usage', 'wp_cortex_knowledge_vectors' ) as $option ) {
+	delete_option( $option );
+}
+wp_clear_scheduled_hook( 'wp_cortex_analyze_knowledge' );
 wp_clear_scheduled_hook( 'wp_cortex_initial_index' );
 wp_unschedule_hook( 'wp_cortex_retry_enqueue' );
 wp_clear_scheduled_hook( 'wp_cortex_process_queue' );

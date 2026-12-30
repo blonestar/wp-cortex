@@ -479,6 +479,26 @@ final class SearchService {
 	}
 
 	/**
+	 * Compare a query with a packed embedding from the current model.
+	 */
+	public static function similarity( array $query_vector, string $blob, ?float $norm = null ): ?float {
+		$dims = count( $query_vector );
+		$norm ??= sqrt( array_sum( array_map( static fn( $v ) => $v * $v, $query_vector ) ) );
+		if ( $norm <= 0 || strlen( $blob ) !== $dims * 4 ) {
+			return null;
+		}
+		$vector = VectorCodec::unpack( $blob );
+		$dot    = 0.0;
+		$sum    = 0.0;
+		for ( $i = 0; $i < $dims; $i++ ) {
+			$dot += $query_vector[ $i ] * $vector[ $i ];
+			$sum += $vector[ $i ] * $vector[ $i ];
+		}
+
+		return $sum > 0 ? $dot / ( $norm * sqrt( $sum ) ) : null;
+	}
+
+	/**
 	 * Brute-force cosine similarity over chunks with a current-signature embedding.
 	 *
 	 * @param float[]                           $query_vector Query embedding.
@@ -511,18 +531,10 @@ final class SearchService {
 				continue;
 			}
 
-			$vector = VectorCodec::unpack( $blob );
-			$dot    = 0.0;
-			$sum    = 0.0;
-			for ( $i = 0; $i < $dims; $i++ ) {
-				$dot += $query_vector[ $i ] * $vector[ $i ];
-				$sum += $vector[ $i ] * $vector[ $i ];
-			}
-			if ( $sum <= 0 ) {
+			$score = self::similarity( $query_vector, $blob, $norm );
+			if ( null === $score ) {
 				continue;
 			}
-
-			$score = $dot / ( $norm * sqrt( $sum ) );
 			if ( ! isset( $top[ $document_id ] ) || $score > $top[ $document_id ][0] ) {
 				$top[ $document_id ] = array( $score, $chunk_id );
 			}
@@ -723,7 +735,7 @@ final class SearchService {
 	 * @param string $query Query text.
 	 * @return float[]|null
 	 */
-	private function embed_query( string $query ): ?array {
+	public function embed_query( string $query ): ?array {
 		if ( isset( $this->queries[ $query ] ) ) {
 			return $this->queries[ $query ];
 		}

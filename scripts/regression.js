@@ -10,7 +10,7 @@ function load( file, names, context ) {
 	const code = names.map( function ( name ) {
 		const start = source.indexOf( 'function ' + name + '(' );
 		assert.ok( start >= 0, name );
-		return source.slice( start, source.indexOf( '\n\t}', start ) + 3 );
+		return source.slice( source.lastIndexOf( '\n', start ) + 1, source.indexOf( '\n\t}', start ) + 3 );
 	} ).join( '\n' );
 	vm.runInNewContext( code, context );
 	return context;
@@ -89,6 +89,90 @@ images.checked = true;
 listeners.change();
 assert.equal( attach.hidden, false );
 console.log( 'Visitor chat preview regressions passed.' );
+
+const turns = load( 'public-chat', [ 'history' ], {
+	MAX_HISTORY: 2,
+	cartReplies: new WeakMap(),
+	state: { items: [
+		{ role: 'user', text: 'Old message' },
+		{ role: 'user', text: 'Blue', labels: [ 'refusal' ] },
+		{ role: 'assistant', text: 'OK', labels: [ 'preference' ], knowledge_trace: { private: true } }
+	] }
+} );
+assert.deepEqual( JSON.parse( JSON.stringify( turns.history() ) ), [
+	{ role: 'user', text: 'Blue' },
+	{ role: 'assistant', text: 'OK', labels: [ 'preference' ] }
+] );
+const knowledge = load( 'knowledge', [ 'suggestion' ], { __: text => text } );
+const signalMap = fs.readFileSync( 'assets/js/knowledge.js', 'utf8' ).match( /const signals = (\{[^}]+\});/ )[1];
+const labels = vm.runInNewContext( '(' + signalMap + ')', { __: text => text } );
+const evidence = fs.readFileSync( 'src/Knowledge/Evidence.php', 'utf8' );
+const emitted = [ ...evidence.matchAll( /(?:\$signals|\['signals'\])\[\] = '(\w+)'/g ) ].map( match => match[1] );
+assert.ok( emitted.includes( 'count' ) );
+for ( const key of emitted ) {
+	assert.ok( labels[ key ], 'Missing signal label for ' + key );
+}
+assert.equal( knowledge.suggestion( { signals: [ 'count' ] } ).type, 'instruction' );
+assert.equal( knowledge.suggestion( { signals: [ 'stock' ] } ).type, 'rule' );
+assert.equal( knowledge.suggestion( { signals: [], status: 'unchecked' } ).type, 'instruction' );
+assert.equal( knowledge.suggestion( { signals: [], status: 'gap' } ), null );
+console.log( 'Knowledge history and suggestion regressions passed.' );
+
+async function checkFindingDetails() {
+	const exchanges = { selected: { chat: 10 }, related: { chat: 11 } };
+	const report = { findings: [ { kind: 'turn', id: 'selected', exchanges } ] };
+	const requests = [];
+	const review = load( 'knowledge', [ 'openFinding' ], {
+		report,
+		post( route, data ) {
+			assert.equal( route, 'analyze' );
+			assert.equal( data.action, 'detail' );
+			requests.push( data.ids[0] );
+			return { finding: { kind: 'turn', id: data.ids[0], sources: [] } };
+		},
+		findings( index ) {
+			assert.equal( index, 0 );
+			assert.equal( report.findings[ index ].exchanges, exchanges );
+		}
+	} );
+	await review.openFinding( 0 );
+	await review.openFinding( 0 );
+	await review.openFinding( 0, 'related' );
+	assert.deepEqual( requests, [ 'selected', 'related' ] );
+	assert.equal( report.findings[0].id, 'related' );
+	console.log( 'Knowledge finding detail regressions passed.' );
+}
+
+async function checkProviderOutage() {
+	let requests = 0;
+	let refreshed = false;
+	const report = { pending: 20, remaining: 30, pairs: 100 };
+	const ui = load( 'knowledge', [ 'review' ], {
+		state: { settings: { provider: 'fixture' }, reasoning: {} },
+		report,
+		window: { confirm: () => true },
+		__: text => text,
+		sprintf: text => text,
+		message: () => {},
+		analyze: () => { refreshed = true; },
+		post() {
+			requests++;
+			return Promise.reject( new Error( 'Unavailable' ) );
+		}
+	} );
+	await assert.rejects( ui.review(), /Unavailable/ );
+	assert.equal( requests, 1 );
+	assert.ok( refreshed );
+	report.blocked = true;
+	await ui.review();
+	assert.equal( requests, 1 );
+	console.log( 'Knowledge provider outage regressions passed.' );
+}
+
+Promise.all( [ checkFindingDetails(), checkProviderOutage() ] ).catch( error => {
+	console.error( error );
+	process.exitCode = 1;
+} );
 
 // Cart checks use two configurations with the same product ID and different line keys.
 const cart = load( 'public-commerce', [ 'validQuantity', 'verified', 'snapshot', 'plainForm', 'choices', 'optionMatch' ], { text: value => value.trim() } );
