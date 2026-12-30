@@ -4,6 +4,8 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-30
+
 ### Added
 
 - Optional Search & Relevance for the main WordPress search form. Compare native, draft and published results, tune synonyms and ranking rules, run weighted quality tests and restore previous settings. Run Sync after upgrading to populate the new public search table.
