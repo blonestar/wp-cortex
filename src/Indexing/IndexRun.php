@@ -8,6 +8,7 @@
 namespace WPCortex\Indexing;
 
 use WPCortex\Settings;
+use WPCortex\Search\SearchIndex;
 use WPCortex\Storage\Database;
 use WPCortex\Storage\Lock;
 use WPCortex\Storage\Storage;
@@ -154,6 +155,14 @@ final class IndexRun {
 			'finished_at'     => 0,
 		);
 
+		// Only a previously complete, policy-compatible index can survive an interrupted sync.
+		if ( 'sync' === $mode ) {
+			try {
+				$state['search_ready'] = SearchIndex::ready();
+			} catch ( \Throwable $error ) {
+				$state['search_ready'] = false;
+			}
+		}
 		if ( 'initial' === $mode ) {
 			$state['storage'] = Storage::initial_location();
 		}

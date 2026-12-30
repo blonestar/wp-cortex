@@ -6,6 +6,10 @@ All notable changes to WP Cortex. The format follows [Keep a Changelog](https://
 
 ### Added
 
+- Optional Search & Relevance for the main WordPress search form. Compare native, draft and published results, tune synonyms and ranking rules, run weighted quality tests and restore previous settings. Run Sync after upgrading to populate the new public search table.
+- Product search supports exact SKUs, visible variation choices, measurements, Serbian spelling variants and product name rules. Stock, featured status and sales popularity bonuses require public fields and separate ranking controls.
+- Optional local search statistics, consent-based conversion suggestions, AI analysis and vector matching. All start disabled. Vector comparisons require confirmation and have a separate daily allowance.
+
 - Visitor chat can reconfigure supported ThemeComplete cart items, split a quantity or combine matching lines with separate confirmations. Optional coupon and shipping controls work in the shopper's browser. A request to open the indexed checkout shows the current cart for review before navigation.
 - Optional product configuration in visitor chat for classic WooCommerce forms. Shoppers can inspect options, select variations or supported ThemeComplete choices, set quantity and review availability and price before a confirmed addition.
 

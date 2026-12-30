@@ -32,7 +32,9 @@ use WPCortex\Rest\IntegrationController;
 use WPCortex\Rest\KnowledgeController;
 use WPCortex\Rest\LeadController;
 use WPCortex\Rest\PublicChatController;
+use WPCortex\Rest\SearchController;
 use WPCortex\Rest\SkillController;
+use WPCortex\Search\SiteSearch;
 use WPCortex\Rest\VisitorChatController;
 use WPCortex\Storage\Storage;
 
@@ -48,6 +50,8 @@ final class Plugin {
 	 */
 	public static function boot(): void {
 		InterfaceLanguage::register();
+		( new SiteSearch() )->register();
+		add_action( 'rest_api_init', array( new SearchController(), 'register_routes' ) );
 		( new PostSync() )->register();
 		( new IndexWorker() )->register();
 		( new IndexController() )->register();
@@ -118,10 +122,31 @@ final class Plugin {
 	}
 
 	/**
-	 * Suggested privacy policy text (Settings > Privacy) while the visitor chat is on.
+	 * Suggested policy text for each enabled visitor service.
 	 */
 	public static function privacy_policy_content(): void {
-		if ( ! function_exists( 'wp_add_privacy_policy_content' ) || ! Settings::get( 'public_chat_enabled' ) ) {
+		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+			return;
+		}
+
+		$search = Search\Rules::current();
+		if ( $search['enabled'] ) {
+			$policy = '';
+			if ( $search['stats'] ) {
+				/* translators: %d: number of retention days. */
+				$policy .= '<p>' . esc_html( sprintf( __( 'We keep normalized search phrases and daily counts on this site for up to %d days. We do not include account IDs or IP addresses in these counts.', 'wp-cortex' ), $search['days'] ) ) . '</p>';
+				if ( $search['events'] ) {
+					$policy .= '<p>' . esc_html__( 'With statistics consent, signed search links help us count clicks. A WooCommerce session connects a clicked product to cart additions and paid returns for 30 minutes.', 'wp-cortex' ) . '</p>';
+				}
+			}
+			if ( 'keyword' !== $search['mode'] ) {
+				$policy .= '<p>' . esc_html__( 'We may send descriptive search phrases to OpenAI to find related results.', 'wp-cortex' ) . '</p>';
+			}
+			if ( $policy ) {
+				wp_add_privacy_policy_content( __( 'Search & Relevance', 'wp-cortex' ), wp_kses_post( $policy ) );
+			}
+		}
+		if ( ! Settings::get( 'public_chat_enabled' ) ) {
 			return;
 		}
 
@@ -199,6 +224,7 @@ final class Plugin {
 	 * Activation: prepare the protected data directory and default settings.
 	 */
 	public static function activate(): void {
+		SiteSearch::schedule();
 		$fresh = add_option( Settings::OPTION, Settings::defaults(), '', false );
 		Storage::ensure_data_dir();
 		Analyzer::schedule();
@@ -222,6 +248,8 @@ final class Plugin {
 	 */
 	public static function deactivate(): void {
 		wp_clear_scheduled_hook( Analyzer::HOOK );
+		wp_clear_scheduled_hook( 'wp_cortex_search_daily' );
+		wp_clear_scheduled_hook( 'wp_cortex_search_weekly' );
 		wp_clear_scheduled_hook( IndexRun::INITIAL_HOOK );
 		wp_unschedule_hook( PostSync::RETRY_HOOK );
 		wp_clear_scheduled_hook( PostSync::CRON_HOOK );

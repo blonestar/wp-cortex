@@ -72,6 +72,7 @@ final class PostSync {
 			add_action( 'added_comment_meta', array( $this, 'on_review_meta' ), 10, 3 );
 			add_action( 'updated_comment_meta', array( $this, 'on_review_meta' ), 10, 3 );
 			add_action( 'deleted_comment_meta', array( $this, 'on_review_meta' ), 10, 3 );
+			add_action( 'woocommerce_updated_product_sales', array( $this, 'queue_product' ) );
 			add_action( 'woocommerce_product_set_stock_status', array( $this, 'on_post_change' ) );
 			add_action( 'woocommerce_variation_set_stock_status', array( $this, 'on_post_change' ) );
 			add_action( 'before_delete_post', array( $this, 'on_post_change' ) );
@@ -188,7 +189,7 @@ final class PostSync {
 		if ( str_starts_with( (string) $key, '_yoast_wpseo_' )
 			|| in_array( $key, (array) Settings::get( 'meta_keys' ), true )
 			|| ( function_exists( 'wc_get_product' ) && (
-				in_array( $key, array( '_sku', '_price', '_regular_price', '_sale_price', '_stock_status', '_weight', '_length', '_width', '_height', '_product_attributes', '_ywqa_type', '_tax_class', '_tax_status' ), true )
+				in_array( $key, array( 'total_sales', '_sku', '_price', '_regular_price', '_sale_price', '_stock_status', '_weight', '_length', '_width', '_height', '_product_attributes', '_ywqa_type', '_tax_class', '_tax_status' ), true )
 				|| str_starts_with( $key, 'attribute_' ) || str_starts_with( $key, 'tm_meta' )
 			) )
 			|| $this->is_acf_meta( (int) $post_id, (string) $key )

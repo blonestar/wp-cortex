@@ -1,0 +1,53 @@
+.wp-cortex-search { max-width: 1280px; }
+.wp-cortex-search section { background: white; border: 1px solid #c3c4c7; margin: 16px 0; padding: 18px; overflow: auto; }
+.wp-cortex-search h2 { margin-top: 0; }
+.wp-cortex-search .nav-tab { cursor: pointer; margin-top: 4px; }
+.wp-cortex-search-row { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; padding: 12px 0; }
+.wp-cortex-search-row + .wp-cortex-search-row, .wp-cortex-search li + li { border-top: 1px solid #ddd; padding-top: 14px; }
+.wp-cortex-search label { display: block; margin: 6px 0; font-weight: 500; }
+.wp-cortex-search-row label { margin: 0; }
+.wp-cortex-search input:not([type=checkbox]), .wp-cortex-search select { display: block; margin: 4px 0 0; min-width: 115px; max-width: 100%; }
+.wp-cortex-search input[type=number] { width: 105px; }
+.wp-cortex-search input[type=checkbox] { margin-left: 8px; }
+.wp-cortex-search-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; }
+.wp-cortex-search [aria-busy=true] { opacity: .7; cursor: progress; }
+.wp-cortex-search [role=status]:not(:empty) { padding: 12px; background: white; border-inline-start: 4px solid var(--wp-admin-theme-color); }
+.wp-cortex-search pre { max-height: 200px; overflow: auto; }
+.wp-cortex-search .wp-cortex-search-grid { align-items: start; }
+.wp-cortex-search-grid > * { min-width: 0; overflow-wrap: anywhere; }
+.wp-cortex-search-grid ol { margin: 12px 0 0 22px; }
+.wp-cortex-search-grid ol li::marker { font-weight: 600; }
+.wp-cortex-search details { margin: 10px 0; }
+.wp-cortex-search summary { color: var(--wp-admin-theme-color, #2271b1); cursor: pointer; font-weight: 500; }
+.wp-cortex-search summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.wp-cortex-search .wp-cortex-result-title { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.wp-cortex-result-title small { color: #50575e; }
+.wp-cortex-search .wp-cortex-result-title input { margin: 0; }
+.wp-cortex-rating { background: #f0f0f1; padding: 2px 6px; border-radius: 3px; }
+.wp-cortex-search .wp-cortex-test { border-top: 1px solid #dcdcde; padding: 4px 14px 16px; }
+.wp-cortex-test strong { font-size: 15px; overflow-wrap: anywhere; margin-right: auto; align-self: center; }
+.wp-cortex-search .wp-cortex-test details { margin: 0; }
+.wp-cortex-search .wp-cortex-gain { border-inline-start: 4px solid #008a20; background: #edfaef; }
+.wp-cortex-search .wp-cortex-loss { border-inline-start: 4px solid #d63638; background: #fcf0f1; }
+.wp-cortex-search-row > details { flex: 1 1 390px; align-self: start; min-width: 0; }
+.wp-cortex-search table.wp-cortex-totals { margin: 8px 0; font-variant-numeric: tabular-nums; }
+.wp-cortex-search .wp-cortex-totals :is(th,td) { text-align: end; padding: 7px 8px; overflow-wrap: anywhere; }
+.wp-cortex-search .wp-cortex-totals :is(th,td):first-child { text-align: start; width: 39%; }
+.wp-cortex-search .wp-cortex-totals tr:last-child td { font-weight: 600; }
+.wp-cortex-search .wp-cortex-search-row > label { min-width: 0; max-width: 100%; }
+.wp-cortex-play-output section > h2 { overflow-wrap: anywhere; }
+.wp-cortex-search .wp-cortex-play-output li .wp-cortex-search-row { padding-bottom: 4px; gap: 8px; }
+.wp-cortex-search .wp-cortex-play-output section:has(ol) > .wp-cortex-search-row { background: #f6f7f7; padding: 10px; }
+@media (max-width: 960px) {
+	.wp-cortex-search-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+	.wp-cortex-search .wp-cortex-totals :is(th,td) { padding: 6px 3px; font-size: 12px; }
+	.wp-cortex-search section { padding: 12px; }
+	.wp-cortex-search .wp-cortex-search-row { gap: 8px; }
+}
+.wp-cortex-search .button.wp-cortex-switch-side { display: none; }
+@media (max-width: 960px) {
+	.wp-cortex-search .button.wp-cortex-switch-side { display: inline-block; }
+	.wp-cortex-play-output .wp-cortex-search-grid:not(.wp-cortex-show-base) > section:first-child,
+	.wp-cortex-play-output .wp-cortex-show-base > section:last-child { display: none; }
+}
+.wp-cortex-search-row > strong:is(.wp-cortex-gain,.wp-cortex-loss) { padding: 6px 10px; }

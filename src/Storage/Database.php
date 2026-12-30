@@ -9,6 +9,7 @@ namespace WPCortex\Storage;
 
 use PDO;
 use WPCortex\Indexing\Document;
+use WPCortex\Search\SearchIndex;
 use WPCortex\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -23,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Database {
 
-	private const SCHEMA_VERSION = 1;
+	private const SCHEMA_VERSION = 2;
 
 	/**
 	 * Open connections, keyed by scope.
@@ -195,6 +196,12 @@ final class Database {
 			);
 			$document_id = (int) $this->pdo->lastInsertId();
 
+			if ( Storage::SCOPE_PUBLIC === $this->scope ) {
+				$data = SearchIndex::fields( $doc );
+				$this->pdo->prepare( 'INSERT INTO search_fts (rowid, tokens, data, policy) VALUES (?, ?, ?, ?)' )
+					->execute( array( $document_id, SearchIndex::tokens( $data ), wp_json_encode( $data ), SearchIndex::signature() ) );
+			}
+
 			$field_stmt = $this->pdo->prepare( 'INSERT INTO fields (document_id, source, name, value) VALUES (?, ?, ?, ?)' );
 			foreach ( $doc->fields as $field ) {
 				$field_stmt->execute( array( $document_id, $field['source'], $field['name'], $field['value'] ) );
@@ -317,6 +324,9 @@ final class Database {
 	 * @param int $document_id Document row ID.
 	 */
 	private function delete_rows( int $document_id ): void {
+		if ( Storage::SCOPE_PUBLIC === $this->scope ) {
+			$this->pdo->prepare( 'DELETE FROM search_fts WHERE rowid = ?' )->execute( array( $document_id ) );
+		}
 		$this->pdo->prepare( 'DELETE FROM chunks_fts WHERE rowid IN (SELECT id FROM chunks WHERE document_id = ?)' )->execute( array( $document_id ) );
 		$this->pdo->prepare( 'DELETE FROM chunks WHERE document_id = ?' )->execute( array( $document_id ) );
 		$this->pdo->prepare( 'DELETE FROM fields WHERE document_id = ?' )->execute( array( $document_id ) );
@@ -381,6 +391,10 @@ final class Database {
 				tokenize = 'unicode61 remove_diacritics 2'
 			);"
 		);
+
+		if ( $version < 2 && Storage::SCOPE_PUBLIC === $this->scope ) {
+			$this->pdo->exec( 'CREATE VIRTUAL TABLE IF NOT EXISTS search_fts USING fts5(tokens, data UNINDEXED, policy UNINDEXED)' );
+		}
 
 		$this->pdo->exec( 'PRAGMA user_version = ' . self::SCHEMA_VERSION );
 	}

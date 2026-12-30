@@ -77,6 +77,11 @@ try {
 		$check( 403 === $response->get_status(), 'Deny delegated editor access to ' . $route );
 	}
 
+	foreach ( array( 'state', 'preview', 'evaluate', 'titles', 'draft', 'publish', 'analyze', 'dismiss' ) as $route ) {
+		$request = new WP_REST_Request( 'POST', '/wp-cortex/v1/search-relevance/' . $route );
+		$check( 403 === rest_do_request( $request )->get_status(), 'Protect search-relevance/' . $route );
+	}
+
 	$knowledge = static function ( string $route, array $data = array() ) {
 		$request = new WP_REST_Request( 'POST', '/wp-cortex/v1/knowledge/' . $route );
 		$request->set_body_params( $data );

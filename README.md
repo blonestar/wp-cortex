@@ -1,14 +1,16 @@
 # WP Cortex
 
-WP Cortex is a memory layer for WordPress. It indexes site content into a local SQLite store (structured fields, FTS5 full-text search and vector embeddings) so that AI search and chat features can be built on top of it. Everything is stored locally; the only external call is the optional OpenAI embeddings request.
+WP Cortex is a memory layer for WordPress. It indexes site content into a local SQLite store (structured fields, FTS5 full-text search and vector embeddings) so that AI search and chat features can be built on top of it. Indexes are stored locally. Optional embeddings, AI analysis, chat and integrations can send data to configured providers.
 
 - Version: 0.17.0
 - Author: Bojan
 - License: GPL-2.0-or-later
 
-> Status: the **indexing layer**, the **hybrid search service**, the **admin chat assistant** (in the admin and optionally on the front end) and the **visitor chat** are implemented. MCP access is on the [roadmap](#roadmap).
+> Status: the **indexing layer**, the **hybrid search service**, **Search & Relevance**, the **admin chat assistant** (in the admin and optionally on the front end) and the **visitor chat** are implemented. MCP access is on the [roadmap](#roadmap).
 
 ## Features (current)
+
+- **[Search & Relevance](docs/search-relevance.md)** adds an optional main-query adapter for existing WordPress search forms, independent of chat. Compare local draft and published results alongside eligible WordPress hits, choose a product-only scope per test, tune fields, synonyms and rules, rate multiple results by name, filter weighted quality reports for regressions and restore earlier settings. For queries about parts, you can restrict automatic product matches to names to avoid unrelated mentions in descriptions. Optional WooCommerce fields, local counters, consent-based conversion suggestions, provider analysis and vector search have separate controls. Run Sync after upgrading to regenerate normalized public search fields before enabling the adapter. Vector comparisons require separate confirmation and have their own daily allowance. Visitor pagination can reuse the query vector for five minutes. Variable products share lists of wildcard options and check each match against current choices. Ranking can use public stock status, featured status and a sales popularity band after a product qualifies. Quality reports preserve the original positions of eligible WordPress results.
 
 - **Personal interface language** (Cortex > Settings > My interface language). Automatic follows the administrator's WordPress profile, using Serbian in Latin script for `sr_RS` and English as the fallback. Choose English or Serbian (Latin) and click Apply to override it for your account on this site. The plugin includes both PHP and JavaScript translations. This preference leaves the WordPress dashboard, visitor widget, AI answer language and indexed content unchanged. Release notes, user content and descriptions supplied by other plugins keep their original language.
 - **Two isolated indexes**
@@ -280,6 +282,7 @@ Namespace `wp-cortex/v1`. All routes require the site administrator role and the
 
 | Method | Route | Description |
 | --- | --- | --- |
+| POST | `/search-relevance/<operation>` | Private workspace. Operations are `state`, `titles`, `preview`, `evaluate`, `draft`, `publish`, `analyze` and `dismiss`. |
 | GET | `/index` | Run state, per-scope stats, eligible post count. Restarts a stalled background run. |
 | POST | `/index/start` | Start a run in the background. Param `mode`: `sync` (default) or `rebuild`. |
 | POST | `/index/batch` | Process one batch of the running run in this request (not needed with the background worker). Response includes `locked: true` if another request holds the lock. |
@@ -326,11 +329,12 @@ Namespace `wp-cortex/v1`. All routes require the site administrator role and the
 
 ## Data model
 
-Both databases share one schema (`PRAGMA user_version` = 1; WAL mode, foreign keys on):
+Both databases use `PRAGMA user_version` 2, WAL mode and foreign keys.
 
 - `documents`: one row per object (`object_type`, `object_id`, `subtype`, `status`, `title`, `url`, `excerpt`, author, `published_at`, `modified_at`, `content_hash`, `indexed_at`, `run_id`), unique on `(object_type, object_id)`.
-- `fields`: structured key/value rows (`document_id`, `source`, `name`, `value`). Sources: `core`, `taxonomy`, `yoast`, `acf`, `meta`, `media`.
+- `fields`: structured key/value rows (`document_id`, `source`, `name`, `value`). Sources include `core`, `taxonomy`, `yoast`, `acf`, `meta`, `media` and `woocommerce`.
 - `chunks`: `document_id`, `position`, `heading`, `content`, `content_hash`, `embedding` BLOB, `embedding_model`.
+- `search_fts` (public only) stores normalized tokens, the scoped evidence for ranking and a policy signature with `rowid = documents.id`.
 - `chunks_fts`: FTS5 virtual table (`title`, `heading`, `content`; tokenizer `unicode61 remove_diacritics 2`) with `rowid = chunks.id`.
 
 **Vectors** are little-endian float32 BLOBs (PHP `pack( 'g*' )`), the same layout sqlite-vec uses.

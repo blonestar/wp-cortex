@@ -25,29 +25,81 @@ final class WooCommerceExtractor implements Extractor, DescribesFields {
 		return function_exists( 'wc_get_product' );
 	}
 
-	/**
-	 * Do not offer hidden catalog items, including during a pending sync.
-	 */
-	public static function visible( int $id ): bool {
+	/** Shared public eligibility. Catalog-only items are additionally vetoed by site search. */
+	public static function visible( int $id, &$product = null ): bool {
 		if ( ! function_exists( 'wc_get_product' ) ) {
 			return true;
 		}
-
 		$user = get_current_user_id();
-		wp_set_current_user( 0 );
+		if ( $user ) {
+			wp_set_current_user( 0 );
+		}
 		try {
 			$product = wc_get_product( $id );
-			// Core is_visible() selects either catalog or search using the current request.
-			// Workers and REST requests serve both. Keep the stock and extension vetoes.
-			if ( ! $product || 'publish' !== $product->get_status() || 'hidden' === $product->get_catalog_visibility()
-				|| ( method_exists( $product, 'is_publicly_viewable' ) && ! $product->is_publicly_viewable() )
-				|| ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) && ! $product->is_in_stock() ) ) {
-				return false;
-			}
-			return (bool) apply_filters( 'woocommerce_product_is_visible', true, $id );
+			return $product && 'publish' === $product->get_status()
+				&& 'hidden' !== $product->get_catalog_visibility()
+				&& ( ! method_exists( $product, 'is_publicly_viewable' ) || $product->is_publicly_viewable() )
+				&& ( 'yes' !== get_option( 'woocommerce_hide_out_of_stock_items' ) || $product->is_in_stock() )
+				&& apply_filters( 'woocommerce_product_is_visible', true, $id );
 		} finally {
-			wp_set_current_user( $user );
+			if ( $user ) {
+				wp_set_current_user( $user );
+			}
 		}
+	}
+
+	/** An independently hidden or password-protected variation must never contribute a hit. */
+	public static function variations( $product, bool $catalog = false ): array {
+		$rows = array();
+		if ( ! $product->is_type( 'variable' ) ) {
+			return $rows;
+		}
+		// WooCommerce materializes all available children in one call. Check headroom first.
+		$limit = wp_convert_hr_to_bytes( ini_get( 'memory_limit' ) );
+		if ( $limit > 0 && memory_get_usage( true ) + 16 * MB_IN_BYTES + count( $product->get_children() ) * 64 * KB_IN_BYTES >= $limit ) {
+			throw new \RuntimeException( 'Insufficient memory for variations.' );
+		}
+		foreach ( $product->get_available_variations( 'objects' ) as $variation ) {
+			$id = $variation->get_id();
+			if ( 'publish' !== $variation->get_status() || ! $variation->variation_is_visible()
+				|| '' !== get_post_field( 'post_password', $id, 'raw' )
+				|| ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) && ! $variation->is_in_stock() ) ) {
+				continue;
+			}
+			$rows[ $id ] = array(
+				'sku'     => wc_product_sku_enabled() ? $variation->get_sku( 'edit' ) : '',
+				'options' => wp_strip_all_tags( wc_get_formatted_variation( $variation, true ) ),
+				'any'     => array_keys( $variation->get_attributes(), '', true ),
+			);
+			if ( $catalog ) {
+				$rows[ $id ]['price'] = wc_get_price_to_display( $variation );
+				$rows[ $id ]['stock'] = $variation->get_stock_status();
+			}
+		}
+		return $rows;
+	}
+
+	/** Store the offered values once per wildcard axis, independently of child count. */
+	public static function choices( $product, array $rows ): array {
+		$needed = array();
+		foreach ( $rows as $row ) {
+			foreach ( $row['any'] as $name ) {
+				$needed[ $name ] = true;
+			}
+		}
+		if ( ! $needed ) {
+			return array();
+		}
+		$choices = array();
+		foreach ( $product->get_variation_attributes() as $label => $values ) {
+			$name = sanitize_title( $label );
+			if ( isset( $needed[ $name ] ) ) {
+				foreach ( $values as $value ) {
+					$choices[ $name ][] = wp_strip_all_tags( wc_get_formatted_variation( array( $name => $value ), true ) );
+				}
+			}
+		}
+		return $choices;
 	}
 
 	public function fields_label(): string {
@@ -56,6 +108,8 @@ final class WooCommerceExtractor implements Extractor, DescribesFields {
 
 	public function fields(): array {
 		$labels = array(
+			'popularity'     => __( 'Sales popularity band', 'wp-cortex' ),
+			'featured'       => __( 'Featured product', 'wp-cortex' ),
 			'sku'            => __( 'SKU', 'wp-cortex' ),
 			'price'          => __( 'Current price', 'wp-cortex' ),
 			'regular_price'  => __( 'Regular price', 'wp-cortex' ),
@@ -134,27 +188,32 @@ final class WooCommerceExtractor implements Extractor, DescribesFields {
 		}
 		$this->add( $doc, 'stock_status', $product->get_stock_status() );
 		$this->add( $doc, 'currency', get_woocommerce_currency() );
+		$doc->add_field( 'woocommerce', 'popularity', (int) log10( 1 + max( 0, $product->get_total_sales() ) ) );
+		$doc->add_field( 'woocommerce', 'featured', $product->get_featured() );
 		if ( $product->is_type( 'variable' ) ) {
-			$prices = array();
-			foreach ( $product->get_available_variations( 'objects' ) as $variation ) {
-				if ( ! $variation->variation_is_visible() || '' !== get_post_field( 'post_password', $variation->get_id() ) ) {
-					continue;
-				}
-				$price    = wc_get_price_to_display( $variation );
-				$prices[] = $price;
-				$sku      = wc_product_sku_enabled() && '' !== $variation->get_sku( 'edit' ) ? $variation->get_sku() : '';
-				if ( '' !== $sku ) {
-					// Inherits the variations field policy, including its private default.
-					$doc->add_field( 'woocommerce', 'variations.sku', $sku );
+			$rows = self::variations( $product, true );
+			foreach ( $rows as $id => $row ) {
+				if ( '' !== $row['sku'] ) {
+					$doc->add_field( 'woocommerce', 'variations.sku', $row['sku'] );
+					$doc->fields[ array_key_last( $doc->fields ) ]['child'] = $id;
 				}
 				$details = array(
-					Chunker::html_to_text( wc_get_formatted_variation( $variation, true ) ),
-					'' !== $sku ? 'SKU ' . $sku : '',
-					$price . ' ' . get_woocommerce_currency(),
-					$variation->get_stock_status(),
+					$row['options'],
+					'' !== $row['sku'] ? 'SKU ' . $row['sku'] : '',
+					$row['price'] . ' ' . get_woocommerce_currency(),
+					$row['stock'],
 				);
 				$this->add( $doc, 'variations', implode( ' | ', array_filter( $details ) ) );
+				// Only choice text is evidence for matching. Price and stock remain structured catalog data.
+				$doc->fields[ array_key_last( $doc->fields ) ] += array( 'child' => $id, 'any' => $row['any'], 'options' => $row['options'] );
 			}
+			foreach ( self::choices( $product, $rows ) as $axis => $values ) {
+				foreach ( $values as $value ) {
+					$doc->add_field( 'woocommerce', 'variations.axes', $value );
+					$doc->fields[ array_key_last( $doc->fields ) ]['axis'] = $axis;
+				}
+			}
+			$prices = array_column( $rows, 'price' );
 			if ( $prices ) {
 				$this->add( $doc, 'price', implode( ' - ', array_unique( array( min( $prices ), max( $prices ) ) ) ) );
 			}
@@ -169,10 +228,23 @@ final class WooCommerceExtractor implements Extractor, DescribesFields {
 			}
 		}
 
-		foreach ( $product->get_attributes() as $attribute ) {
+		// Preserve taxonomy fields for their configured scopes, but not as independent choices in ranking.
+		$attributes = $product->get_attributes();
+		$variable   = $product->is_type( 'variable' );
+		foreach ( $doc->fields as $i => $field ) {
+			$attribute = $attributes[ $field['name'] ] ?? null;
+			if ( $variable && 'taxonomy' === $field['source'] && $attribute instanceof \WC_Product_Attribute && $attribute->get_variation() ) {
+				$doc->fields[ $i ]['variation_axis'] = true;
+			}
+		}
+		foreach ( $attributes as $attribute ) {
 			if ( $attribute instanceof \WC_Product_Attribute && $attribute->get_visible() ) {
 				$name = $attribute->get_name();
+				if ( '' === $name ) {
+					continue;
+				}
 				$this->add( $doc, 'attributes', wc_attribute_label( $name, $product ) . ': ' . $product->get_attribute( $name ) );
+				$doc->fields[ array_key_last( $doc->fields ) ] += array( 'attribute_name' => $name, 'variation_axis' => $variable && $attribute->get_variation() );
 			}
 		}
 		if ( wc_product_dimensions_enabled() && $product->has_dimensions() ) {
@@ -225,8 +297,10 @@ final class WooCommerceExtractor implements Extractor, DescribesFields {
 			if ( 'yes' === get_option( 'woocommerce_review_rating_verification_label' ) && get_comment_meta( $id, 'verified', true ) ) {
 				$parts[] = 'Verified purchase';
 			}
-			$parts[] = $this->discussion_text( $comment->comment_content );
+			$text    = $this->discussion_text( $comment->comment_content );
+			$parts[] = $text;
 			$this->add( $doc, 'review', implode( ' | ', $parts ) );
+			$doc->fields[ array_key_last( $doc->fields ) ]['review_text'] = $text;
 			$name = trim( wp_strip_all_tags( get_comment_author( $comment ) ) );
 			if ( '' !== $name && ! str_contains( $name, '@' ) ) {
 				$this->add( $doc, 'review_author', 'Review ' . $id . ': ' . $name );

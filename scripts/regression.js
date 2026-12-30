@@ -273,3 +273,43 @@ assert.throws( () => formTools.applyChecks( checks, [ 'A', 'B', 'C' ] ) );
 formTools.applyChecks( checks, [ 'B', 'C' ] );
 assert.deepEqual( checks.options.map( choice => choice.node.checked ), [ false, true, true ] );
 console.log( 'Product configuration regressions passed.' );
+
+// Exercise the actual grading and preview invalidation code without WordPress.
+const workspace = load( 'search', [ 'grade', 'change', 'clearPreview', 'rate', 'phrase' ], {
+	__: text => text, labels: { expected: 'Expected', acceptable: 'Acceptable', unwanted: 'Unwanted' },
+	unavailable: 'Unavailable', unrated: 'Unrated', checkpoint: () => {}, limit: 'Limit', matches: [ 1 ], lookup: 'code',
+	results: { after: [ 1 ] }, expanded: true,
+	root: { querySelectorAll: () => [ { remove: () => { workspace.removed = true; } } ] }
+} );
+assert.equal( workspace.phrase( 'galaxy 5 networkg' ), 'galaxy 5G' );
+assert.equal( workspace.phrase( 'vijak millimeters3p5 millimeters35' ), 'vijak 3.5 mm 35 mm' );
+workspace.clearPreview();
+assert.equal( workspace.results, null );
+assert.equal( workspace.matches.length, 0 );
+assert.equal( workspace.lookup, '' );
+assert.ok( workspace.removed );
+const judgment = { query: 'sample', expected: [], acceptable: [], unwanted: [], empty: false, share: true };
+assert.equal( workspace.grade( judgment, [] ).eligible, false );
+workspace.rate( judgment, [ 1, 2 ], 'expected' );
+workspace.rate( judgment, [ 2 ], 'acceptable' );
+assert.equal( workspace.grade( judgment, [ null, 1 ] ).expected, 2 );
+assert.equal( workspace.grade( judgment, [ null ] ).empty, true );
+assert.equal( judgment.share, false );
+assert.equal( judgment.expected.join(), '1' );
+assert.equal( judgment.acceptable.join(), '2' );
+assert.throws( () => workspace.rate( judgment, Array.from( { length: 501 }, ( _, i ) => i + 1 ), 'expected' ), /Limit/ );
+const improvement = workspace.change( judgment, { before: [ 2 ], after: [ 1 ] } );
+assert.ok( improvement.gain && ! improvement.loss );
+assert.ok( workspace.change( judgment, { before: [ 1 ], after: [ 3, 1 ] } ).loss );
+assert.ok( workspace.change( judgment, { before: [], after: [ 1 ] } ).notes.includes( 'Now has results' ) );
+const absent = { ...judgment, expected: [], acceptable: [], empty: true };
+const removed = workspace.change( absent, { before: [ 3 ], after: [] } );
+assert.ok( removed.gain && removed.notes.includes( 'Now empty' ) );
+assert.ok( workspace.change( { ...judgment, unwanted: [ 3 ] }, { before: [ 1 ], after: [ 1, 3 ] } ).loss );
+console.log( 'Search preview and quality regressions passed.' );
+
+const multi = { ...judgment, expected: [ 1, 2, 3 ], acceptable: [], unwanted: [ 8, 9 ] };
+assert.ok( workspace.change( multi, { before: [ 1, 2, 3 ], after: [ 1 ] } ).loss );
+assert.ok( workspace.change( multi, { before: [ 1, 8 ], after: [ 1, 8, 9 ] } ).loss );
+assert.ok( workspace.change( multi, { before: [ 1, 4, 5, 6, 8 ], after: [ 1, 8 ] } ).loss );
+assert.ok( ! workspace.change( multi, { before: [ 1 ], after: [], unavailable: true } ).loss );

@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: wp-cortex.php
 #: src/Abilities/Abilities.php:43
-#: src/Plugin.php:171
+#: src/Plugin.php:196
 msgid "WP Cortex"
 msgstr "WP Cortex"
 
@@ -114,8 +114,8 @@ msgid "Security"
 msgstr "Bezbednost"
 
 #: src/Admin/DashboardWidget.php:54
-#: src/Admin/Menu.php:87
-#: src/Admin/Menu.php:88
+#: src/Admin/Menu.php:90
+#: src/Admin/Menu.php:91
 #: src/Admin/SettingsPage.php:201
 #: src/Admin/SettingsPage.php:1707
 #: assets/js/chat.js:1970
@@ -124,7 +124,7 @@ msgstr "Cortex"
 
 #: src/Admin/DashboardWidget.php:88
 #: src/Admin/DashboardWidget.php:110
-#: src/Admin/Menu.php:101
+#: src/Admin/Menu.php:104
 msgid "Visitor chats"
 msgstr "Razgovori sa posetiocima"
 
@@ -134,16 +134,17 @@ msgid "Indexing"
 msgstr "Indeksiranje"
 
 #: src/Admin/DashboardWidget.php:92
-#: src/Admin/Menu.php:138
-#: src/Admin/Menu.php:319
+#: src/Admin/Menu.php:154
+#: src/Admin/Menu.php:341
 #: src/Admin/SettingsPage.php:201
 #: assets/js/knowledge.js:516
+#: assets/js/search.js:12
 msgid "Settings"
 msgstr "Podešavanja"
 
 #: src/Admin/DashboardWidget.php:94
 #: src/Admin/DashboardWidget.php:214
-#: src/Admin/Menu.php:120
+#: src/Admin/Menu.php:123
 #: src/Admin/SettingsPage.php:1323
 msgid "Issue reports"
 msgstr "Prijave problema"
@@ -157,6 +158,7 @@ msgstr "Nepročitano"
 #: src/Admin/DashboardWidget.php:121
 #: src/Admin/DashboardWidget.php:220
 #: assets/js/public-commerce.js:208
+#: assets/js/search.js:501
 msgid "Total"
 msgstr "Ukupno"
 
@@ -379,7 +381,7 @@ msgstr "Izmeni podešavanja"
 #: src/Admin/IndexStatus.php:101
 #: src/Admin/IssueReportsPage.php:101
 #: src/Admin/LeadsPage.php:155
-#: src/Admin/Menu.php:150
+#: src/Admin/Menu.php:166
 #: src/Admin/SkillsPage.php:92
 #: src/Admin/VisitorChatsPage.php:96
 #: assets/js/visitor-chats.js:1051
@@ -497,11 +499,13 @@ msgstr "Srpski (latinica)"
 #: src/Admin/InterfaceLanguage.php:106
 #: src/Admin/IssueReportsPage.php:79
 #: src/Admin/VisitorChatsPage.php:74
+#: assets/js/search.js:251
+#: assets/js/search.js:624
 msgid "Apply"
 msgstr "Primeni"
 
 #: src/Admin/IssueReportsPage.php:40
-#: src/Admin/Menu.php:119
+#: src/Admin/Menu.php:122
 msgid "Cortex Issue Reports"
 msgstr "Cortex – prijave problema"
 
@@ -516,7 +520,7 @@ msgid "Visitors cannot report issues right now: the visitor chat or issue report
 msgstr "Posetioci trenutno ne mogu da prijave probleme jer je čet ili prijavljivanje problema isključeno u odeljku %s."
 
 #: src/Admin/IssueReportsPage.php:53
-#: src/Admin/Menu.php:137
+#: src/Admin/Menu.php:153
 #: src/Admin/SettingsPage.php:253
 #: src/Admin/VisitorChatsPage.php:48
 msgid "Cortex Settings"
@@ -545,6 +549,7 @@ msgstr "Označi kao rešeno"
 #: src/Admin/IssueReportsPage.php:75
 #: assets/js/chat.js:517
 #: assets/js/issue-reports.js:316
+#: assets/js/search.js:677
 msgid "Dismiss"
 msgstr "Odbaci"
 
@@ -645,7 +650,7 @@ msgid "All time"
 msgstr "Od početka"
 
 #: src/Admin/LeadsPage.php:56
-#: src/Admin/Menu.php:109
+#: src/Admin/Menu.php:112
 msgid "Cortex Leads"
 msgstr "Cortex – potencijalni klijenti"
 
@@ -712,7 +717,7 @@ msgid "Top landing pages"
 msgstr "Vodeće odredišne stranice"
 
 #: src/Admin/LeadsPage.php:131
-#: src/Admin/Menu.php:110
+#: src/Admin/Menu.php:113
 #: src/Admin/SettingsPage.php:115
 #: src/Admin/SettingsPage.php:1353
 #: assets/js/leads.js:210
@@ -730,6 +735,8 @@ msgstr "Pretraži potencijalne klijente"
 
 #: src/Admin/LeadsPage.php:140
 #: assets/js/leads.js:630
+#: assets/js/search.js:333
+#: assets/js/search.js:623
 msgid "Rating"
 msgstr "Ocena"
 
@@ -774,18 +781,18 @@ msgstr "Podaci obuhvataju izabrani period i poređenje sa prethodnim. Razgovor s
 msgid "The channel is that of the visit that led to the chat (last touch); each conversation also shows the first visit."
 msgstr "Kanal se određuje prema poseti koja je dovela do četa (poslednji kontakt). Uz svaki razgovor prikazana je i prva poseta."
 
-#: src/Admin/Menu.php:100
+#: src/Admin/Menu.php:103
 #: src/Admin/VisitorChatsPage.php:35
 msgid "Cortex Visitor Chats"
 msgstr "Cortex – razgovori sa posetiocima"
 
-#: src/Admin/Menu.php:128
-#: src/Admin/Menu.php:150
+#: src/Admin/Menu.php:131
+#: src/Admin/Menu.php:166
 #: assets/js/knowledge.js:137
 msgid "Cortex Knowledge"
 msgstr "Cortex znanje"
 
-#: src/Admin/Menu.php:129
+#: src/Admin/Menu.php:132
 #: assets/js/knowledge.js:323
 msgid "Knowledge"
 msgstr "Znanje"
@@ -1016,6 +1023,7 @@ msgid "Statuses"
 msgstr "Statusi"
 
 #: src/Admin/SettingsPage.php:457
+#: assets/js/search.js:29
 msgid "Published"
 msgstr "Objavljeno"
 
@@ -1025,6 +1033,7 @@ msgstr "Zakazano"
 
 #: src/Admin/SettingsPage.php:459
 #: assets/js/knowledge.js:21
+#: assets/js/search.js:29
 msgid "Draft"
 msgstr "Nacrt"
 
@@ -1240,11 +1249,12 @@ msgstr "Generiši vektore za semantičku pretragu"
 #: src/Admin/SettingsPage.php:769
 #: src/Admin/SettingsPage.php:1060
 #: src/Admin/SettingsPage.php:1072
+#: assets/js/search.js:15
 msgid "Model"
 msgstr "Model"
 
 #: src/Admin/SettingsPage.php:784
-#: src/Indexing/Extractors/WooCommerceExtractor.php:66
+#: src/Indexing/Extractors/WooCommerceExtractor.php:120
 msgid "Dimensions"
 msgstr "Broj dimenzija"
 
@@ -2270,6 +2280,7 @@ msgid "No other plugin has registered abilities yet. The abilities of Cortex its
 msgstr "Drugi dodaci još nisu registrovali funkcije. Cortex funkcije su navedene u odeljku Administratorski čet > Alati i ograničenja."
 
 #: src/Admin/SettingsPage.php:1810
+#: assets/js/search.js:16
 msgid "Category"
 msgstr "Kategorija"
 
@@ -3707,63 +3718,64 @@ msgstr "ThemeComplete Extra Product Options"
 msgid "Product choices, material descriptions and fixed surcharges"
 msgstr "Opcije proizvoda, opisi materijala i fiksne doplate"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:54
+#: src/Indexing/Extractors/WooCommerceExtractor.php:106
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:59
+#: src/Indexing/Extractors/WooCommerceExtractor.php:113
+#: assets/js/search.js:15
 msgid "SKU"
 msgstr "Šifra proizvoda (SKU)"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:60
+#: src/Indexing/Extractors/WooCommerceExtractor.php:114
 msgid "Current price"
 msgstr "Trenutna cena"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:61
+#: src/Indexing/Extractors/WooCommerceExtractor.php:115
 msgid "Regular price"
 msgstr "Redovna cena"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:62
+#: src/Indexing/Extractors/WooCommerceExtractor.php:116
 msgid "Active sale price"
 msgstr "Aktuelna akcijska cena"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:63
+#: src/Indexing/Extractors/WooCommerceExtractor.php:117
 msgid "Currency"
 msgstr "Valuta"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:64
+#: src/Indexing/Extractors/WooCommerceExtractor.php:118
 msgid "Stock status"
 msgstr "Stanje zaliha"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:65
+#: src/Indexing/Extractors/WooCommerceExtractor.php:119
 msgid "Visible attributes"
 msgstr "Vidljivi atributi"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:67
+#: src/Indexing/Extractors/WooCommerceExtractor.php:121
 msgid "Weight"
 msgstr "Težina"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:68
+#: src/Indexing/Extractors/WooCommerceExtractor.php:122
 msgid "Visible variations with SKU, price and stock status"
 msgstr "Vidljive varijacije sa šifrom proizvoda (SKU), cenom i stanjem zaliha"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:69
+#: src/Indexing/Extractors/WooCommerceExtractor.php:123
 msgid "Average rating"
 msgstr "Prosečna ocena"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:70
+#: src/Indexing/Extractors/WooCommerceExtractor.php:124
 msgid "Review count"
 msgstr "Broj recenzija"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:71
+#: src/Indexing/Extractors/WooCommerceExtractor.php:125
 msgid "Approved reviews, ratings and verified purchase labels"
 msgstr "Odobrene recenzije, ocene i oznake potvrđene kupovine"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:72
+#: src/Indexing/Extractors/WooCommerceExtractor.php:126
 msgid "Review display names"
 msgstr "Prikazana imena autora recenzija"
 
-#: src/Indexing/Extractors/WooCommerceExtractor.php:75
+#: src/Indexing/Extractors/WooCommerceExtractor.php:129
 msgid "YITH published questions and answers"
 msgstr "Objavljena pitanja i odgovori iz dodatka YITH"
 
@@ -3831,47 +3843,47 @@ msgstr "Opis za X (Twitter)"
 msgid "Primary terms"
 msgstr "Primarni termini"
 
-#: src/Indexing/Indexer.php:120
+#: src/Indexing/Indexer.php:121
 msgid "Could not read eligible post IDs. Index cleanup was skipped."
 msgstr "Nije moguće pročitati identifikatore objava za indeksiranje. Čišćenje indeksa je preskočeno."
 
-#: src/Indexing/Indexer.php:153
+#: src/Indexing/Indexer.php:154
 msgid "OpenAI API key is not configured; documents were indexed without embeddings."
 msgstr "OpenAI API ključ nije podešen. Dokumenti su indeksirani bez vektorizacije."
 
-#: src/Indexing/Indexer.php:241
+#: src/Indexing/Indexer.php:242
 msgid "Could not load the post."
 msgstr "Učitavanje objave nije uspelo."
 
-#: src/Indexing/Indexer.php:366
+#: src/Indexing/Indexer.php:368
 msgid "The embedding provider returned an incomplete batch."
 msgstr "Provajder za vektorizaciju vratio je nepotpunu grupu rezultata."
 
-#: src/Indexing/IndexRun.php:110
+#: src/Indexing/IndexRun.php:111
 msgid "An indexing batch is in progress. Try again when it finishes."
 msgstr "Indeksiranje grupe objava je u toku. Pokušajte ponovo kada se završi."
 
-#: src/Indexing/IndexRun.php:115
+#: src/Indexing/IndexRun.php:116
 msgid "Resume or cancel the current index run first."
 msgstr "Prvo nastavite ili otkažite trenutno indeksiranje."
 
-#: src/Indexing/IndexRun.php:162
+#: src/Indexing/IndexRun.php:171
 msgid "Could not save the index run."
 msgstr "Čuvanje podataka o indeksiranju nije uspelo."
 
-#: src/Indexing/IndexRun.php:201
+#: src/Indexing/IndexRun.php:210
 msgid "Storage changed after verification. Check the directory before starting a manual sync."
 msgstr "Skladište se promenilo posle provere. Proverite direktorijum pre ručne sinhronizacije."
 
-#: src/Indexing/IndexRun.php:208
+#: src/Indexing/IndexRun.php:217
 msgid "Some posts failed. Stale cleanup was skipped. Fix the errors and run Sync again."
 msgstr "Obrada nekih objava nije uspela. Čišćenje zastarelih zapisa je preskočeno. Otklonite greške i ponovo pokrenite sinhronizaciju."
 
-#: src/Indexing/IndexRun.php:218
+#: src/Indexing/IndexRun.php:227
 msgid "Index lock lost. Cleanup stopped."
 msgstr "Indeks više nije zaključan. Čišćenje je zaustavljeno."
 
-#: src/Indexing/IndexRun.php:276
+#: src/Indexing/IndexRun.php:285
 msgid "Could not persist index progress. Check the WordPress database."
 msgstr "Čuvanje napretka indeksiranja nije uspelo. Proverite WordPress bazu podataka."
 
@@ -4405,57 +4417,57 @@ msgstr "U razgovoru nema poruka za ocenjivanje."
 msgid "The AI model did not return a valid rating. Try again."
 msgstr "AI model nije vratio ispravnu ocenu. Pokušajte ponovo."
 
-#: src/Plugin.php:128
+#: src/Plugin.php:153
 msgid "This site offers a chat assistant that answers questions using an AI service. The messages you send in the chat are sent to that service to generate the answers."
 msgstr "Ovaj sajt nudi asistenta za čet koji odgovara na pitanja pomoću AI usluge. Poruke iz četa šalju se toj usluzi radi generisanja odgovora."
 
-#: src/Plugin.php:131
+#: src/Plugin.php:156
 msgid "Cart actions use your WooCommerce session and require confirmation before changes. During cart assistance, your next message may include public product names, quantities and temporary item numbers for the AI service. Cart session credentials and addresses are never included in this summary. When product configuration is enabled, the browser matches requested choices on the open page. Live form values stay in the browser. The coupon box sends codes directly to the store. Shipping rates and edit links are handled in the browser. Anything typed into the chat itself is part of your message."
 msgstr "Za rad sa korpom koristi se vaša WooCommerce sesija. Svaku izmenu morate da potvrdite. Dok koristite pomoć za korpu, uz sledeću poruku AI servisu mogu biti poslati javni nazivi proizvoda, količine i privremeni brojevi stavki. Ovaj sažetak nikada ne sadrži podatke za pristup sesiji korpe ni adrese. Kada je uključeno podešavanje proizvoda, pregledač pronalazi tražene opcije na otvorenoj stranici. Vrednosti iz obrasca ostaju u pregledaču. Polje za kupon šalje kod direktno prodavnici. Pregledač obrađuje cene dostave i veze za izmene. Sve što unesete u sam razgovor deo je vaše poruke."
 
-#: src/Plugin.php:135
+#: src/Plugin.php:160
 msgid "If you report a problem with the site in the chat (for example a typo or a broken image), the report is stored on this site with the address of the page it is about, so that the site team can fix it."
 msgstr "Ako u četu prijavite problem sa sajtom (npr. grešku u kucanju ili neispravnu sliku), prijava se čuva na ovom sajtu sa adresom stranice na koju se odnosi kako bi tim mogao da otkloni problem."
 
-#: src/Plugin.php:139
+#: src/Plugin.php:164
 msgid "You can attach images to your chat messages, for example screenshots. They are sent to the AI service together with your message; if conversations are stored, they are stored with the conversation and deleted with it. Avoid sending images that show personal data you do not want to share."
 msgstr "Uz poruke možete priložiti slike, na primer snimke ekrana. Šalju se AI usluzi zajedno sa porukom. Ako se razgovori čuvaju, slike se čuvaju i brišu zajedno sa razgovorom. Izbegavajte slanje slika sa ličnim podacima koje ne želite da delite."
 
-#: src/Plugin.php:143
+#: src/Plugin.php:168
 msgid "Chat conversations are stored on this site so that the site team can read them. If you choose to leave contact details in the chat (such as your name, email address, phone number, address or website URL(s)), they are stored with the conversation and used only to get back to you. No cookie is stored."
 msgstr "Razgovori se čuvaju na ovom sajtu kako bi tim sajta mogao da ih pročita. Ako u četu ostavite podatke za kontakt (ime, adresu e-pošte, broj telefona, adresu ili veb-adrese), oni se čuvaju uz razgovor i koriste samo da bismo vam se javili. Kolačići se ne čuvaju."
 
-#: src/Plugin.php:146
+#: src/Plugin.php:171
 msgid "Before saving contact details, we may send proposed contact values, ambiguous numbers and recent chat messages to the same AI service to check which details you offered for contact and distinguish phone numbers from other information."
 msgstr "Pre čuvanja kontakt podataka možemo istom AI servisu poslati predložene kontakte, brojeve čije značenje nije jasno i poslednje poruke iz razgovora. Tako proveravamo koje ste podatke dali za kontakt i razlikujemo telefonske brojeve od ostalih podataka."
 
-#: src/Plugin.php:150
+#: src/Plugin.php:175
 msgid "We record search queries, tools used, references to pages and instructions, and conversation hints such as whether contact was declined. To improve answers, we may send excerpts from the conversation, including nearby messages and search terms, to an AI review service. We mask common contact details, but free text can still contain personal information."
 msgstr "Beležimo upite za pretragu, korišćene alate, reference na stranice i uputstva, kao i podatke o toku razgovora, na primer da li ste odbili kontakt. Radi poboljšanja odgovora možemo da pošaljemo odlomke razgovora, uključujući okolne poruke i pojmove za pretragu, AI servisu za analizu. Prikrivamo uobičajene kontakt podatke, ali slobodan tekst i dalje može da sadrži lične podatke."
 
-#: src/Plugin.php:154
+#: src/Plugin.php:179
 msgid "Your IP address is stored with the conversation to protect the chat from abuse and to help the site team handle your request."
 msgstr "Vaša IP adresa se čuva uz razgovor radi zaštite od zloupotrebe četa i da bi tim sajta lakše obradio vaš zahtev."
 
-#: src/Plugin.php:158
+#: src/Plugin.php:183
 msgid "If you leave contact details in the chat, they are passed on, with what you asked for and how you found the site, to the tools the site team uses to handle inquiries (for example its customer relationship management system)."
 msgstr "Ako u četu ostavite podatke za kontakt, oni se zajedno sa vašim upitom i podacima o tome kako ste pronašli sajt prosleđuju alatima koje tim sajta koristi za obradu upita (npr. sistemu za upravljanje odnosima sa klijentima)."
 
-#: src/Plugin.php:162
+#: src/Plugin.php:187
 msgid "If you accept marketing cookies (or the site asks for no consent), when you write in the chat the site also stores how you found it, to learn which of its marketing brings inquiries: the campaign parameters and ad click identifiers of the link you followed (such as utm_source or gclid), the website you came from, the page you arrived on, the pages you viewed during your visit, the number of visits, your device type, browser and language and, if the hosting provider reports it, your country."
 msgstr "Ako prihvatite marketinške kolačiće (ili sajt ne traži saglasnost), kada pišete u četu sajt beleži i kako ste ga pronašli da bi utvrdio koje marketinške aktivnosti donose upite. Čuvaju se parametri kampanje i identifikatori klikova na oglase iz veze koju ste pratili (npr. utm_source ili gclid), prethodni sajt, odredišna stranica, stranice pregledane tokom posete, broj poseta, vrsta uređaja, pregledač i jezik i, ako pružalac hostinga dostavi taj podatak, vaša država."
 
 #. translators: %d: number of days.
-#: src/Plugin.php:166
+#: src/Plugin.php:191
 #, php-format
 msgid "To credit a later visit to the campaign that first brought you, your browser's local storage keeps your first visit (its date, the page you arrived on, the website you came from and the campaign parameters) and the number of visits for %d days. This data stays in your browser and is only sent to the site if you write in the chat. If you decline or withdraw marketing consent, nothing is recorded and this data is removed from your browser; the chat still works."
 msgstr "Da bismo kasniju posetu pripisali kampanji koja vas je prvi put dovela na sajt, lokalno skladište pregledača čuva podatke o prvoj poseti (datum, odredišnu stranicu, prethodni sajt i parametre kampanje) i broj poseta tokom %d dana. Podaci ostaju u pregledaču i šalju se sajtu samo ako pišete u četu. Ako odbijete ili povučete saglasnost za marketing, ništa se ne beleži i ovi podaci se uklanjaju iz pregledača. Čet i dalje radi."
 
-#: src/Plugin.php:191
+#: src/Plugin.php:216
 msgid "WP Cortex paused automatic indexing because it could not verify private, writable storage. Check storage again or run Sync manually after verifying the directory."
 msgstr "WP Cortex je pauzirao automatsko indeksiranje jer nije mogao da potvrdi da je skladište privatno i da je upis dozvoljen. Ponovo proverite skladište ili ručno pokrenite sinhronizaciju nakon provere direktorijuma."
 
-#: src/Plugin.php:193
+#: src/Plugin.php:218
 msgid "Check storage"
 msgstr "Proveri skladište"
 
@@ -5175,6 +5187,7 @@ msgstr "Zahtev nije uspeo. Pokušajte ponovo."
 
 #: assets/js/knowledge.js:140
 #: assets/js/knowledge.js:268
+#: assets/js/search.js:366
 msgid "Add entry"
 msgstr "Dodaj unos"
 
@@ -5298,6 +5311,7 @@ msgstr "Tip unosa"
 
 #: assets/js/knowledge.js:263
 #: assets/js/knowledge.js:830
+#: assets/js/search.js:15
 msgid "Title"
 msgstr "Naslov"
 
@@ -5352,6 +5366,7 @@ msgid "Semantic search"
 msgstr "Semantička pretraga"
 
 #: assets/js/knowledge.js:316
+#: assets/js/search.js:646
 msgid "Search mode"
 msgstr "Način pretrage"
 
@@ -5795,6 +5810,7 @@ msgstr "Sačuvani testovi (%d)"
 
 #: assets/js/knowledge.js:516
 #: assets/js/knowledge.js:829
+#: assets/js/search.js:521
 msgid "Add test"
 msgstr "Dodaj test"
 
@@ -6196,6 +6212,7 @@ msgstr "Obrisati ovaj test i njegove rezultate?"
 
 #: assets/js/knowledge.js:829
 #: assets/js/knowledge.js:875
+#: assets/js/search.js:562
 msgid "Edit test"
 msgstr "Uredi test"
 
@@ -6253,6 +6270,7 @@ msgid "Saved questions"
 msgstr "Sačuvana pitanja"
 
 #: assets/js/knowledge.js:858
+#: assets/js/search.js:478
 msgid "Passed"
 msgstr "Uspešno"
 
@@ -7299,3 +7317,691 @@ msgstr "Izbrisati ovaj razgovor? Ova radnja je nepovratna."
 #: assets/js/visitor-chats.js:1179
 msgid "Conversation deleted."
 msgstr "Razgovor je izbrisan."
+
+#: src/Admin/Menu.php:140
+#: src/Admin/Menu.php:141
+#: src/Admin/Menu.php:146
+#: src/Plugin.php:146
+msgid "Search & Relevance"
+msgstr "Pretraga i relevantnost"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:111
+msgid "Sales popularity band"
+msgstr "Nivo popularnosti po prodaji"
+
+#: src/Indexing/Extractors/WooCommerceExtractor.php:112
+#: assets/js/search.js:24
+msgid "Featured product"
+msgstr "Istaknut proizvod"
+
+#. translators: %d: number of retention days.
+#: src/Plugin.php:137
+#, php-format
+msgid "We keep normalized search phrases and daily counts on this site for up to %d days. We do not include account IDs or IP addresses in these counts."
+msgstr "Na ovom sajtu čuvamo normalizovane upite za pretragu i dnevne zbirove do %d dana. Zbirovi ne sadrže ID brojeve naloga niti IP adrese."
+
+#: src/Plugin.php:139
+msgid "With statistics consent, signed search links help us count clicks. A WooCommerce session connects a clicked product to cart additions and paid returns for 30 minutes."
+msgstr "Uz saglasnost za statistiku, potpisane veze pretrage pomažu nam da brojimo klikove. WooCommerce sesija tokom 30 minuta povezuje izabrani proizvod sa dodavanjem u korpu i povratkom posle plaćanja."
+
+#: src/Plugin.php:143
+msgid "We may send descriptive search phrases to OpenAI to find related results."
+msgstr "Opisne upite za pretragu možemo da šaljemo servisu OpenAI kako bismo pronašli srodne rezultate."
+
+#: src/Rest/SearchController.php:57
+msgid "Sync the public index before testing search."
+msgstr "Sinhronizujte javni indeks pre provere pretrage."
+
+#: src/Rest/SearchController.php:62
+#: src/Rest/SearchController.php:141
+#: src/Search/Rules.php:62
+#: assets/js/search.js:38
+msgid "Use up to 500 entries per list."
+msgstr "Svaka lista može da sadrži do 500 stavki."
+
+#: src/Rest/SearchController.php:129
+msgid "Search request failed. Check the index and input."
+msgstr "Zahtev za pretragu nije uspeo. Proverite indeks i unos."
+
+#: src/Rest/SearchController.php:158
+msgid "Use unique queries and up to 500 items per rating. Check for conflicting labels."
+msgstr "Koristite jedinstvene upite i do 500 stavki po oceni. Proverite da li se oznake sukobljavaju."
+
+#: src/Rest/SearchController.php:175
+msgid "Search settings are busy. Try again."
+msgstr "Podešavanja pretrage su zauzeta. Pokušajte ponovo."
+
+#: src/Rest/SearchController.php:183
+msgid "Search settings changed in another window. Reload before saving."
+msgstr "Podešavanja pretrage su promenjena u drugom prozoru. Osvežite stranicu pre čuvanja."
+
+#: src/Search/Optimization.php:108
+msgid "Enable analysis, configure a provider and approve test queries first."
+msgstr "Prvo omogućite analizu, podesite provajdera i odobrite probne upite."
+
+#: src/Search/Optimization.php:118
+msgid "Daily analysis limit reached."
+msgstr "Dostignuto je dnevno ograničenje analiza."
+
+#: src/Search/Optimization.php:128
+msgid "Analysis failed. Your search settings have not changed."
+msgstr "Analiza nije uspela. Podešavanja pretrage su ostala nepromenjena."
+
+#: src/Search/Rules.php:70
+msgid "Invalid synonym type."
+msgstr "Nevažeći tip sinonima."
+
+#: src/Search/Rules.php:79
+msgid "Choose a valid target for this rule."
+msgstr "Izaberite važeći cilj za ovo pravilo."
+
+#: src/Search/Rules.php:82
+msgid "Conflicting rules. Use one action per target, one pin and one fallback per query."
+msgstr "Pravila se sukobljavaju. Koristite jednu radnju po cilju, jedan fiksirani rezultat i jednu rezervnu vezu po upitu."
+
+#: src/Search/Rules.php:96
+#: assets/js/search.js:455
+msgid "Enter a search phrase of 1–120 characters."
+msgstr "Unesite izraz za pretragu od 1 do 120 znakova."
+
+#: assets/js/search.js:9
+msgid "Search Overview"
+msgstr "Pregled pretrage"
+
+#: assets/js/search.js:9
+msgid "Search Playground"
+msgstr "Proba pretrage"
+
+#: assets/js/search.js:10
+msgid "Ranking"
+msgstr "Rangiranje"
+
+#: assets/js/search.js:10
+msgid "Synonyms"
+msgstr "Sinonimi"
+
+#: assets/js/search.js:11
+msgid "Search Rules"
+msgstr "Pravila pretrage"
+
+#: assets/js/search.js:11
+msgid "Quality tests"
+msgstr "Provera kvaliteta"
+
+#: assets/js/search.js:12
+msgid "AI Optimization"
+msgstr "AI optimizacija"
+
+#: assets/js/search.js:16
+msgid "Alternative name"
+msgstr "Alternativni naziv"
+
+#: assets/js/search.js:16
+msgid "Attributes"
+msgstr "Atributi"
+
+#: assets/js/search.js:17
+msgid "Short description"
+msgstr "Kratak opis"
+
+#: assets/js/search.js:17
+msgid "Body"
+msgstr "Sadržaj"
+
+#: assets/js/search.js:17
+msgid "Reviews"
+msgstr "Recenzije"
+
+#: assets/js/search.js:20
+msgid "Add missing result"
+msgstr "Dodaj propušteni rezultat"
+
+#: assets/js/search.js:20
+msgid "Pin to top"
+msgstr "Fiksiraj na vrh"
+
+#: assets/js/search.js:20
+msgid "Boost"
+msgstr "Podigni"
+
+#: assets/js/search.js:21
+msgid "Demote"
+msgstr "Spusti"
+
+#: assets/js/search.js:21
+msgid "Exclude"
+msgstr "Isključi"
+
+#: assets/js/search.js:21
+msgid "Link if empty"
+msgstr "Veza ako nema rezultata"
+
+#: assets/js/search.js:23
+msgid "One way"
+msgstr "Jednosmerno"
+
+#: assets/js/search.js:23
+msgid "Both ways"
+msgstr "Dvosmerno"
+
+#: assets/js/search.js:23
+msgid "Correction"
+msgstr "Ispravka"
+
+#: assets/js/search.js:24
+msgid "Sales popularity"
+msgstr "Popularnost po prodaji"
+
+#: assets/js/search.js:25
+msgid "Original spelling"
+msgstr "Izvorno pisanje"
+
+#: assets/js/search.js:25
+msgid "Inferred units"
+msgstr "Pretpostavljena jedinica mere"
+
+#: assets/js/search.js:25
+msgid "Size unverified"
+msgstr "Mera nije potvrđena"
+
+#: assets/js/search.js:25
+msgid "Exact title"
+msgstr "Tačan naslov"
+
+#: assets/js/search.js:25
+msgid "Spelling tolerance"
+msgstr "Tolerancija na greške u pisanju"
+
+#: assets/js/search.js:26
+msgid "Ambiguous SKU"
+msgstr "Višeznačna šifra"
+
+#: assets/js/search.js:26
+msgid "In stock"
+msgstr "Na stanju"
+
+#: assets/js/search.js:26
+msgid "Synonym"
+msgstr "Sinonim"
+
+#: assets/js/search.js:27
+msgid "Variation"
+msgstr "Varijacija"
+
+#: assets/js/search.js:27
+msgid "Semantic match"
+msgstr "Semantičko poklapanje"
+
+#: assets/js/search.js:27
+msgid "Missing offer"
+msgstr "Nedostatak u ponudi"
+
+#: assets/js/search.js:28
+msgid "Expected"
+msgstr "Očekivani"
+
+#: assets/js/search.js:28
+msgid "Acceptable"
+msgstr "Prihvatljivi"
+
+#: assets/js/search.js:28
+msgid "Unwanted"
+msgstr "Nepoželjni"
+
+#: assets/js/search.js:29
+msgid "Query"
+msgstr "Upit"
+
+#: assets/js/search.js:30
+msgid "Remove"
+msgstr "Ukloni"
+
+#: assets/js/search.js:30
+msgid "No results"
+msgstr "Nema rezultata"
+
+#: assets/js/search.js:30
+msgid "Searches"
+msgstr "Pretrage"
+
+#: assets/js/search.js:33
+msgid "WordPress top five (eligible items)"
+msgstr "Prvih pet u WordPress-u (dozvoljene stavke)"
+
+#: assets/js/search.js:34
+msgid "Vector search unavailable. Local results only. Excluded from comparison."
+msgstr "Vektorska pretraga nije dostupna. Prikazani su samo lokalni rezultati. Izuzeto iz poređenja."
+
+#: assets/js/search.js:35
+msgid "Send eligible queries to OpenAI for this comparison? This uses a separate daily preview allowance."
+msgstr "Poslati odgovarajuće upite servisu OpenAI za ovo poređenje? Za probu se koristi poseban dnevni limit."
+
+#: assets/js/search.js:36
+msgid "Products only"
+msgstr "Samo proizvodi"
+
+#: assets/js/search.js:39
+msgid "Unrated"
+msgstr "Neocenjeno"
+
+#: assets/js/search.js:40
+msgid "Remove expected and acceptable items before choosing an empty result."
+msgstr "Uklonite očekivane i prihvatljive stavke pre izbora prazne liste."
+
+#: assets/js/search.js:41
+msgid "Complete the query and its target before comparing or saving."
+msgstr "Dopunite upit i cilj pre poređenja ili čuvanja."
+
+#: assets/js/search.js:135
+msgid "Publish all draft settings, including any enabled tracking or external services?"
+msgstr "Objaviti sva podešavanja nacrta, uključujući omogućeno praćenje ili spoljne servise?"
+
+#: assets/js/search.js:137
+msgid "Search settings published."
+msgstr "Podešavanja pretrage su objavljena."
+
+#: assets/js/search.js:137
+msgid "Draft and tests saved."
+msgstr "Nacrt i testovi su sačuvani."
+
+#: assets/js/search.js:167
+msgid "Enter a query to compare results."
+msgstr "Unesite upit za poređenje rezultata."
+
+#: assets/js/search.js:183
+msgid "Replace the existing rules for this query?"
+msgstr "Zameniti postojeća pravila za ovaj upit?"
+
+#: assets/js/search.js:207
+msgid "Replace the empty result expectation?"
+msgstr "Zameniti očekivanje prazne liste?"
+
+#: assets/js/search.js:242
+msgid "Why this result?"
+msgstr "Zašto je ovaj rezultat prikazan?"
+
+#: assets/js/search.js:250
+#: assets/js/search.js:350
+msgid "Action"
+msgstr "Radnja"
+
+#: assets/js/search.js:260
+msgid "Select at least one result."
+msgstr "Izaberite bar jedan rezultat."
+
+#: assets/js/search.js:272
+msgid "Title or SKU"
+msgstr "Naslov ili šifra"
+
+#: assets/js/search.js:273
+msgid "Find"
+msgstr "Pronađi"
+
+#: assets/js/search.js:276
+msgid "Find a missing result"
+msgstr "Pronađite propušteni rezultat"
+
+#: assets/js/search.js:281
+msgid "Cortex baseline"
+msgstr "Polazna pretraga Cortexa"
+
+#: assets/js/search.js:284
+msgid "WordPress search is active. Both columns simulate Cortex."
+msgstr "Aktivna je WordPress pretraga. Obe kolone simuliraju Cortex pretragu."
+
+#: assets/js/search.js:285
+#: assets/js/search.js:561
+msgid "All public search content"
+msgstr "Sav javni sadržaj u pretrazi"
+
+#: assets/js/search.js:286
+msgid "Local comparison by default. WordPress results are limited to eligible public items."
+msgstr "Poređenje se podrazumevano obavlja lokalno. WordPress rezultati su ograničeni na dozvoljene javne stavke."
+
+#: assets/js/search.js:289
+msgid "Compare with vectors"
+msgstr "Uporedi pomoću vektora"
+
+#: assets/js/search.js:296
+msgid "Compare"
+msgstr "Uporedi"
+
+#: assets/js/search.js:307
+msgid "Show top five"
+msgstr "Prikaži prvih pet"
+
+#: assets/js/search.js:307
+msgid "Show up to 50"
+msgstr "Prikaži do 50"
+
+#: assets/js/search.js:330
+msgid "Select visible results"
+msgstr "Izaberi prikazane rezultate"
+
+#: assets/js/search.js:334
+msgid "Rate selected"
+msgstr "Oceni izabrano"
+
+#: assets/js/search.js:344
+msgid "Match product names only"
+msgstr "Pretraži samo nazive proizvoda"
+
+#: assets/js/search.js:346
+msgid "Whole phrases, one expansion only. Corrections replace the original phrase."
+msgstr "Koriste se cele fraze, bez lančanih zamena. Ispravke zamenjuju početnu frazu."
+
+#: assets/js/search.js:347
+msgid "Use a public post ID or leave it at zero and enter an indexed category name for boost, demote or exclude. Exclusions win. Unique SKUs outrank pins."
+msgstr "Unesite ID javne objave ili ostavite nulu i unesite naziv indeksirane kategorije za podizanje, spuštanje ili isključivanje. Isključenja imaju prednost. Jedinstvene šifre imaju prednost nad fiksiranim rezultatima."
+
+#: assets/js/search.js:356
+msgid "Target phrase"
+msgstr "Ciljna fraza"
+
+#: assets/js/search.js:357
+msgid "For this query, ignore product descriptions, categories and other fields. Exact SKUs and explicit product rules still apply."
+msgstr "Za ovaj upit zanemari opise proizvoda, kategorije i ostala polja. Tačne šifre i izričita pravila za proizvode i dalje važe."
+
+#: assets/js/search.js:358
+msgid "Post ID"
+msgstr "ID objave"
+
+#: assets/js/search.js:373
+msgid "Store"
+msgstr "Prodavnica"
+
+#: assets/js/search.js:373
+msgid "Blog"
+msgstr "Blog"
+
+#: assets/js/search.js:373
+msgid "Documentation"
+msgstr "Dokumentacija"
+
+#: assets/js/search.js:373
+msgid "Business"
+msgstr "Poslovni sajt"
+
+#: assets/js/search.js:374
+msgid "Choose a starting profile, then adjust priorities from 0 to 100. Each term uses its strongest field. Zero disables that signal."
+msgstr "Izaberite početni profil, pa podesite prioritete od 0 do 100. Za svaku reč računa se najjače polje. Nula isključuje taj signal."
+
+#: assets/js/search.js:375
+msgid "Profile"
+msgstr "Profil"
+
+#: assets/js/search.js:382
+msgid "Small in-stock bonus"
+msgstr "Mala prednost za proizvode na stanju"
+
+#: assets/js/search.js:383
+msgid "Favor featured products"
+msgstr "Daj prednost istaknutim proizvodima"
+
+#: assets/js/search.js:384
+msgid "Favor popular products"
+msgstr "Daj prednost popularnim proizvodima"
+
+#: assets/js/search.js:385
+msgid "Bonuses apply only to matching products. Select the corresponding public WooCommerce fields and run Sync first."
+msgstr "Dodatne poene dobijaju samo proizvodi koji odgovaraju upitu. Prvo izaberite odgovarajuća WooCommerce polja u javnom indeksu i pokrenite sinhronizaciju."
+
+#: assets/js/search.js:389
+#: assets/js/search.js:530
+msgid "All queries"
+msgstr "Svi upiti"
+
+#: assets/js/search.js:390
+msgid "Results without clicks"
+msgstr "Rezultati bez klikova"
+
+#: assets/js/search.js:399
+msgid "Review results"
+msgstr "Proverite rezultate"
+
+#: assets/js/search.js:401
+msgid "No click is a review signal, not a judgment. Only reviewed changes can affect ranking."
+msgstr "Izostanak klika je povod za proveru. Samo pregledane izmene mogu da utiču na rangiranje."
+
+#: assets/js/search.js:402
+#: assets/js/search.js:579
+msgid "Show"
+msgstr "Prikaži"
+
+#: assets/js/search.js:403
+msgid "Clicks"
+msgstr "Klikovi"
+
+#: assets/js/search.js:403
+msgid "Added to cart"
+msgstr "Dodavanja u korpu"
+
+#: assets/js/search.js:403
+msgid "Purchases"
+msgstr "Kupovine"
+
+#: assets/js/search.js:403
+msgid "Review"
+msgstr "Provera"
+
+#: assets/js/search.js:404
+msgid "Previous settings"
+msgstr "Prethodna podešavanja"
+
+#: assets/js/search.js:406
+msgid "Restore to draft"
+msgstr "Vrati u nacrt"
+
+#: assets/js/search.js:428
+msgid "Now empty"
+msgstr "Lista je sada prazna"
+
+#: assets/js/search.js:428
+msgid "Now has results"
+msgstr "Sada ima rezultata"
+
+#: assets/js/search.js:429
+msgid "Unwanted result entered top five"
+msgstr "Nepoželjan rezultat je ušao u prvih pet"
+
+#: assets/js/search.js:429
+msgid "Unwanted result left top five"
+msgstr "Nepoželjan rezultat je ispao iz prvih pet"
+
+#: assets/js/search.js:435
+msgid "Now passes"
+msgstr "Test sada prolazi"
+
+#: assets/js/search.js:435
+msgid "No longer passes"
+msgstr "Test više ne prolazi"
+
+#: assets/js/search.js:454
+msgid "This query already has a test."
+msgstr "Za ovaj upit već postoji test."
+
+#: assets/js/search.js:465
+#: assets/js/search.js:469
+msgid "Comparing queries"
+msgstr "Poređenje upita"
+
+#: assets/js/search.js:477
+msgid "Expected first"
+msgstr "Očekivani na prvom mestu"
+
+#: assets/js/search.js:477
+msgid "Expected in top 5"
+msgstr "Očekivani u prvih 5"
+
+#: assets/js/search.js:477
+msgid "Acceptable first"
+msgstr "Prihvatljivi na prvom mestu"
+
+#: assets/js/search.js:478
+msgid "Acceptable in top 5"
+msgstr "Prihvatljivi u prvih 5"
+
+#: assets/js/search.js:478
+msgid "Unwanted in top 5"
+msgstr "Nepoželjni u prvih 5"
+
+#: assets/js/search.js:501
+#: assets/js/search.js:503
+msgid "Unique queries"
+msgstr "Jedinstveni upiti"
+
+#: assets/js/search.js:522
+msgid "Run comparison"
+msgstr "Pokreni poređenje"
+
+#: assets/js/search.js:526
+msgid "Choose a query and mark expected results in the playground to start comparing."
+msgstr "Izaberite upit i označite očekivane rezultate u probi pretrage da biste pokrenuli poređenje."
+
+#: assets/js/search.js:537
+msgid "Regressions"
+msgstr "Pogoršanja"
+
+#: assets/js/search.js:538
+msgid "Improvements"
+msgstr "Poboljšanja"
+
+#: assets/js/search.js:554
+msgid "Previous"
+msgstr "Prethodna"
+
+#: assets/js/search.js:556
+msgid "Next"
+msgstr "Sledeća"
+
+#: assets/js/search.js:578
+msgid "Filter queries"
+msgstr "Filtriraj upite"
+
+#: assets/js/search.js:610
+msgid "Back to tests"
+msgstr "Nazad na testove"
+
+#: assets/js/search.js:613
+msgid "Expect no results"
+msgstr "Očekujem praznu listu"
+
+#: assets/js/search.js:615
+msgid "Only tests with a positive rating or an empty expectation count toward passes."
+msgstr "U prolaznost se računaju samo testovi sa očekivanim ili prihvatljivim stavkama ili očekivanom praznom listom."
+
+#: assets/js/search.js:617
+msgid "Share with AI"
+msgstr "Podeli sa AI"
+
+#: assets/js/search.js:619
+msgid "Review before sharing. Tests with more than 20 items in any rating stay local."
+msgstr "Pregledajte pre deljenja. Testovi sa više od 20 stavki u bilo kojoj oceni ostaju lokalni."
+
+#: assets/js/search.js:631
+msgid "Unavailable"
+msgstr "Nedostupno"
+
+#: assets/js/search.js:643
+msgid "Outside the general Cortex search"
+msgstr "Izvan opšte Cortex pretrage"
+
+#: assets/js/search.js:644
+msgid "Use Cortex for the main site search"
+msgstr "Koristi Cortex za glavnu pretragu sajta"
+
+#: assets/js/search.js:645
+msgid "Choose public post types and WooCommerce fields under Settings → Indexing, then run Sync. Theme autocomplete and Store API queries are unchanged."
+msgstr "Izaberite javne tipove objava i WooCommerce polja u Podešavanja → Indeksiranje, pa pokrenite sinhronizaciju. Automatski predlozi teme i upiti Store API-ja ostaju nepromenjeni."
+
+#: assets/js/search.js:647
+msgid "Local keywords"
+msgstr "Lokalne ključne reči"
+
+#: assets/js/search.js:647
+msgid "Hybrid"
+msgstr "Hibridna"
+
+#: assets/js/search.js:647
+msgid "Semantic fallback"
+msgstr "Rezervna semantička pretraga"
+
+#: assets/js/search.js:649
+msgid "Publishing a vector mode allows descriptive queries to be sent to OpenAI when embeddings are configured. Preview stays local until authorized."
+msgstr "Objavljivanjem vektorskog režima dozvoljavate slanje opisnih upita servisu OpenAI kada su vektori podešeni. Pregled ostaje lokalan do odobrenja."
+
+#: assets/js/search.js:650
+msgid "Daily embedding request limit"
+msgstr "Dnevno ograničenje zahteva za vektore"
+
+#: assets/js/search.js:651
+msgid "Local statistics"
+msgstr "Lokalna statistika"
+
+#: assets/js/search.js:652
+msgid "Store normalized queries and daily counts"
+msgstr "Čuvaj normalizovane upite i dnevne zbirove"
+
+#: assets/js/search.js:653
+msgid "Retention in days (1–90)"
+msgstr "Čuvanje u danima (1–90)"
+
+#: assets/js/search.js:654
+msgid "Measure clicks, cart additions and paid returns"
+msgstr "Meri klikove, dodavanja u korpu i povratke posle plaćanja"
+
+#: assets/js/search.js:655
+msgid "Events require local statistics and WP Consent API statistics consent. Product attribution uses a WooCommerce session for 30 minutes."
+msgstr "Za događaje je potrebna lokalna statistika i saglasnost za statistiku preko WP Consent API-ja. Povezivanje sa proizvodom koristi WooCommerce sesiju tokom 30 minuta."
+
+#: assets/js/search.js:658
+msgid "Allow external analysis of approved tests"
+msgstr "Dozvoli spoljnu analizu odobrenih testova"
+
+#: assets/js/search.js:659
+msgid "Analyze weekly"
+msgstr "Analiziraj nedeljno"
+
+#: assets/js/search.js:660
+msgid "Published settings apply. One request per day, up to 20 saved tests and 900 output tokens. Only the sample below and published weights are sent. Suggestions never publish automatically."
+msgstr "Važe objavljena podešavanja. Jedan zahtev dnevno, do 20 sačuvanih testova i 900 izlaznih tokena. Šalju se samo primeri prikazani ispod i objavljeni prioriteti. Predlozi se nikada ne objavljuju automatski."
+
+#: assets/js/search.js:661
+msgid "Default summary provider"
+msgstr "Podrazumevani provajder za sažetke"
+
+#: assets/js/search.js:663
+msgid "Analyze now"
+msgstr "Analiziraj sada"
+
+#: assets/js/search.js:667
+msgid "Edit in draft"
+msgstr "Izmeni u nacrtu"
+
+#: assets/js/search.js:696
+msgid "Site search enabled"
+msgstr "Pretraga sajta je uključena"
+
+#: assets/js/search.js:696
+msgid "WordPress search active"
+msgstr "WordPress pretraga je aktivna"
+
+#: assets/js/search.js:697
+msgid "Undo"
+msgstr "Poništi"
+
+#: assets/js/search.js:703
+msgid "Reset draft"
+msgstr "Vrati nacrt na objavljena podešavanja"
+
+#: assets/js/search.js:704
+msgid "Save draft and tests"
+msgstr "Sačuvaj nacrt i testove"
+
+#: assets/js/search.js:705
+msgid "Publish changes"
+msgstr "Objavi izmene"
+
+#: assets/js/search.js:707
+msgid "Public search index unavailable or outdated. Run Sync. WordPress handles site searches meanwhile."
+msgstr "Javni indeks pretrage nije dostupan ili je zastareo. Pokrenite sinhronizaciju. Do tada WordPress obrađuje pretrage sajta."
